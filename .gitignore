@@ -1,0 +1,31 @@
+# Unreal generated folders
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+Build/
+Plugins/**/Binaries/
+Plugins/**/Intermediate/
+
+# IDE / project files (regenerate from ProjectI.uproject)
+.vs/
+.vscode/
+.idea/
+*.sln
+*.suo
+*.opensdf
+*.sdf
+*.VC.db
+*.VC.opendb
+*.xcworkspace
+*.xcodeproj
+
+# Standalone ShipCore build
+build/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Copyrighted reference PDFs stay out of the repository (see Docs/References/README.md for links)
+Docs/References/*.pdf

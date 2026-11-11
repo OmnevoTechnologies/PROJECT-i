@@ -1,0 +1,60 @@
+{
+  "schema": "projecti-reference-v1",
+  "description": "Research references for PROJECT-i. Each entry records what the source establishes and how the game uses it. Machine-readable so Adom can index it.",
+  "references": [
+    {
+      "id": "tajmar-2021-emdrive",
+      "file": "tajmar-2021-emdrive-high-accuracy-thrust-measurements.pdf",
+      "type": "conference-paper",
+      "primary_source": true,
+      "title": "High-Accuracy Thrust Measurements of the EMDrive and Elimination of False-Positive Effects",
+      "authors": ["M. Tajmar", "O. Neunzig", "M. Weikert"],
+      "institution": "Institute of Aerospace Engineering, TU Dresden",
+      "venue": "Space Propulsion 2020+1 conference, paper SP2020_268",
+      "date": "2021-03-17",
+      "topics": ["propellantless-propulsion", "emdrive", "thrust-measurement", "false-positives", "experimental-method"],
+      "research_tracks": ["propellantless"],
+      "key_findings": [
+        "Rebuilt the NASA Eagleworks (White et al. 2017) EmDrive geometry: tapered copper cavity with HDPE dielectric, resonance near 1,914 MHz, unloaded Q about 23,000, about 11 W into the cavity.",
+        "Swept 1,850 to 2,000 MHz in 5 MHz steps through several resonances: all thrust values below 30 +/- 20 nN.",
+        "Any anomalous thrust must be at or below the photon-thrust limit (F/P = 1/c = 3.3 nN/W); claimed values are refuted by more than three orders of magnitude.",
+        "Reproduced the size of NASA's reported thrust (about 1.5 to 20 uN) as an artifact by changing only how the cavity was mounted; a bearing mount hanging below the suspension point removed it.",
+        "Pulsed operation at 300 Hz (suggested by Shawyer) made no difference."
+      ],
+      "benchmarks": {
+        "photon_thrust_n_per_w": 3.3e-9,
+        "shawyer_force_equation": "F = 2 * P * Qu * Df / c  (P input power, Qu unloaded quality factor, Df design factor 0.56 to 0.91, c speed of light)",
+        "white_2017_claim_n_per_w": 1.2e-6,
+        "this_work_limit_n_per_w": 3.0e-9
+      },
+      "false_positive_sources": [
+        {"id": "buoyancy-outgassing", "description": "In air, a 1 degree C rise in a 15 x 15 x 15 cm cavity gives about 150 uN of lift; in vacuum, trapped gas outgassing in one direction mimics thrust and can even flip sign with orientation.", "fix": "High vacuum; bake out; check orientation-dependence carefully."},
+        {"id": "magnetic-interaction", "description": "Amplifier currents of several amperes in imperfectly twisted cables interact with Earth's field or nearby magnets (damping magnets, gauges, pumps); high-frequency fields can induce currents in calibration voice-coils.", "fix": "Map the magnetic environment; remove or relocate magnets; twist cables; use software damping."},
+        {"id": "feedthrough-forces", "description": "Flexible cables add a temperature-dependent spring constant; liquid-metal contacts have current-dependent surface tension forces of several uN.", "fix": "Battery-powered 'black box' thruster so no power crosses to the balance."},
+        {"id": "thermal-drift", "description": "Heating expands the cavity and shifts the centre of gravity, moving the balance to a new zero point; the balance's own springs and arms also drift with temperature. The main cause of claimed EmDrive thrust.", "fix": "Inverted counterbalanced double pendulum; mount the thruster on a bearing below its suspension point; automated drift detection and removal."},
+        {"id": "no-null-test", "description": "Without a null measurement (thruster perpendicular to the measurement axis) a signal cannot be separated from an artifact.", "fix": "Always run null orientations and repeat with setup changes."}
+      ],
+      "game_use": "Basis for the propulsion test lab: the simulated test stand reproduces these five artifact sources, and a claimed thrust only counts if it survives every check and beats the photon-thrust benchmark."
+    },
+    {
+      "id": "physorg-2021-emdrive",
+      "file": "physorg-2021-emdrive-fails-comprehensive-test.pdf",
+      "type": "news-article",
+      "primary_source": false,
+      "title": "In a comprehensive new test, the EmDrive fails to generate any thrust",
+      "authors": ["Paul M. Sutter"],
+      "venue": "Phys.org (provided by Universe Today)",
+      "url": "https://phys.org/news/2021-04-comprehensive-emdrive.html",
+      "date": "2021-04-07",
+      "topics": ["propellantless-propulsion", "emdrive", "conservation-of-momentum"],
+      "research_tracks": ["propellantless"],
+      "key_findings": [
+        "Plain-language summary of the Tajmar et al. result: NASA Eagleworks' apparent thrust came from heating of the engine mount, not new physics.",
+        "Notes the 2016 Eagleworks result was not statistically significant and appeared to involve cherry-picking.",
+        "Explains why physicists were sceptical: conservation of momentum underlies almost every theory in physics and has been tested countless times."
+      ],
+      "game_use": "Player-facing explainer for the propulsion test lab and the warp research layer's honesty rule.",
+      "copyright_note": "Stored for private research reference only; do not redistribute."
+    }
+  ]
+}
