@@ -27,5 +27,5 @@ build/
 .DS_Store
 Thumbs.db
 
-# Copyrighted reference PDFs stay out of the repository (see Docs/References/README.md for links)
-Docs/References/*.pdf
+# Copyrighted reference PDFs stay out of the repository (see docs/references/README.md for links)
+docs/references/*.pdf

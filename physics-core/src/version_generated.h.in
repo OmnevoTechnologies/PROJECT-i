@@ -1,0 +1,4 @@
+// Filled in by CMake from the project() version in CMakeLists.txt.
+#pragma once
+
+#define PHYSICS_CORE_VERSION_STRING "@PROJECT_VERSION@"

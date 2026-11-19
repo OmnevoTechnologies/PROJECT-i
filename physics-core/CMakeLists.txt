@@ -1,0 +1,38 @@
+# PROJECT-i physics core: a standalone C++ library with no dependency on Unreal.
+#
+#   cmake -S . -B build
+#   cmake --build build
+#   ctest --test-dir build --output-on-failure
+cmake_minimum_required(VERSION 3.20)
+project(PhysicsCore VERSION 0.1.0 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+# Determinism: never let the compiler reorder or approximate floating-point maths.
+if (MSVC)
+  add_compile_options(/fp:strict /W4 /WX /permissive-)
+else()
+  add_compile_options(-ffp-contract=off -fno-fast-math -Wall -Wextra -Wshadow -Wconversion -Werror)
+endif()
+
+configure_file(
+  ${CMAKE_CURRENT_SOURCE_DIR}/src/version_generated.h.in
+  ${CMAKE_CURRENT_BINARY_DIR}/generated/version_generated.h)
+
+add_library(physics_core STATIC
+  src/version.cpp)
+target_include_directories(physics_core
+  PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include
+  PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/generated)
+
+# Tests (doctest, a single header kept in third_party so no download is needed).
+add_executable(physics_core_tests
+  tests/test_main.cpp
+  tests/test_setup.cpp)
+target_link_libraries(physics_core_tests PRIVATE physics_core)
+target_include_directories(physics_core_tests SYSTEM PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/third_party/doctest)
+
+enable_testing()
+add_test(NAME physics_core_tests COMMAND physics_core_tests)

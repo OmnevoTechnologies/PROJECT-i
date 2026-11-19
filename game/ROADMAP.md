@@ -1,0 +1,62 @@
+# Game roadmap
+
+The Unreal side of PROJECT-i. The physics core has its own roadmap in `../physics-core/ROADMAP.md`.
+Rules are in `CLAUDE.md`.
+
+Status key: **Done** (owner confirmed) · **Partly** · **Next** · **Planned** · **Gated** (waits for
+the owner's go-ahead).
+
+## Steps
+
+| # | Step | Status |
+| --- | --- | --- |
+| B1 | Install check and empty project: confirm the Unreal Engine 5 version, Visual Studio 2022 with the C++ game workload, and git. A C++ project that compiles and opens. README, ROADMAP.md, CLAUDE.md. | Partly — see below |
+| B2 | The hangar: a tall high-bay building sized for a ~120 m rocket, blocked out with basic shapes, lighting, a build pad in the centre, and a first-person character to walk around inside it. | Planned |
+| B3 | Plug in the physics core with the unit-converting adapter. Prove it with a test object falling under the core's gravity. | Gated: do not start until the owner says the core's tests pass |
+| B4 | Ship designer v1: stack parts on the build pad (engines, tanks, payload bay, nose). Add, remove, reorder. Save and load in the shared ship format. | Planned |
+| B5 | Live stats panel: mass, thrust-to-weight and delta-v from the core, updating during building. | Planned |
+| B6 | Roll out and launch: open the hangar doors, move to a pad, throttle up, the physics core drives the flight, every flight recorded. | Planned |
+| B7 | Visual pass: gritty "used future" materials, lighting, atmosphere. | Planned |
+
+## B1 status
+
+| Item | State |
+| --- | --- |
+| Project files (`ProjectI.uproject`, targets, config, modules) | Written. The step list calls the project "ProjectAtlas"; it was renamed PROJECT-i (`ProjectI` in code) on Nov 11. |
+| README, ROADMAP.md, CLAUDE.md | Done |
+| Unreal Engine 5.8 installed | Not confirmed. Last known: blocked by the Epic launcher's greyed-out install button. |
+| Visual Studio 2022 with the C++ game workload | Not confirmed |
+| Git and Git LFS | Not confirmed |
+| Project compiles and opens | Not done. The code has never been compiled in Unreal. |
+
+B1 can only be finished on the owner's Windows laptop.
+
+## How the physics-core plan changes these steps
+
+- **B3** also removes the embedded `Source/ShipCore` library; the physics core replaces it.
+- **B4** adds flight computer and gyro/IMU parts, and gimbal stats on engines, because the ship
+  format now includes them. It waits on the format's first version (physics core step 3).
+- **B5** reads its numbers from the core. Once the telemetry bus exists (physics core step 10),
+  live values come from the bus.
+- **B6** sends player input to the core's flight computer as commands. The flight HUD reads the
+  telemetry bus. Recording uses the core's flight recorder.
+
+### Existing code that must change
+
+- `ProjectITestFlightPawn` sets throttle and pitch directly on the simulation. At B6 it must send
+  commands to the flight computer and read telemetry for its display.
+- `ProjectIShipDesignComponent` converts to ShipCore's C++ types. At B4 it must produce the
+  physics-core ship JSON.
+- The engine workbench idea (injector, chamber, nozzle, pump) becomes a layer that calculates the
+  thrust and specific impulse written into the ship file's engine parts.
+
+## Later (do not build yet)
+
+- Test flight with a "gust" button.
+- Side-by-side replay of two designs, or two gain settings, through the same conditions.
+- Mission Control screen with live telemetry graphs.
+- Flight computer tuning UI: presets for beginners, gains for advanced players.
+- Designer stats showing how engine placement and nose weight change how quickly a ship can turn.
+- Engine workbench UI: build an engine from sub-components.
+- Save and share ship designs; feed designs and flights to Adom.
+- Moon base, shared online world, warp and propulsion labs (see the design doc).
