@@ -36,6 +36,22 @@ namespace physics_core
 				break; // the first flight computer is in charge
 			}
 		}
+
+		for (const Part& part : ship.parts)
+		{
+			if (part.type == PartType::Imu && part.stage >= config.firingStage)
+			{
+				ImuSettings settings;
+				settings.sampleRateHz = part.sampleRateHz;
+				settings.noiseDensity = part.noiseDensity;
+				settings.biasSigma = part.biasSigma;
+				settings.biasWalk = part.biasWalk;
+				settings.resolution = part.resolution;
+				settings.range = part.range;
+				m_imu.emplace(settings, config.timeStep, config.seed);
+				break; // the first gyro is the one the computer listens to
+			}
+		}
 	}
 
 	void Flight::setCommand(const FlightCommand& command)
@@ -52,7 +68,9 @@ namespace physics_core
 		if (m_computer)
 		{
 			// The computer sees only the sensor's report of the state.
-			m_lastControl = m_computer->update(m_imu.read(m_simulation.state()));
+			// With no gyro fitted, it is told the ship is not turning at all.
+			const ImuReading reading = m_imu ? m_imu->read(m_simulation.state()) : ImuReading{};
+			m_lastControl = m_computer->update(reading);
 		}
 		else
 		{

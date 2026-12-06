@@ -1,6 +1,6 @@
 {
   "format": "projecti-ship",
-  "version": 2,
+  "version": 3,
   "name": "Two-stage test ship (made-up round numbers, not a real rocket)",
   "parts": [
     { "id": "s1-engine", "type": "engine", "stage": 1, "position_m": [1.0, 0.0, 0.0],

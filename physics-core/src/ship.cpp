@@ -190,8 +190,15 @@ namespace physics_core
 				needNonNegative(part.gainP, "gain P");
 				needNonNegative(part.gainD, "gain D");
 				break;
-			case PartType::Structure:
 			case PartType::Imu:
+				needNonNegative(part.sampleRateHz, "sample rate");
+				needNonNegative(part.noiseDensity, "noise density");
+				needNonNegative(part.biasSigma, "bias");
+				needNonNegative(part.biasWalk, "bias walk");
+				needNonNegative(part.resolution, "resolution");
+				needNonNegative(part.range, "range");
+				break;
+			case PartType::Structure:
 				break;
 			}
 		}
@@ -303,8 +310,15 @@ namespace physics_core
 				in.number("gain_p", part.gainP, false);   // added in version 2
 				in.number("gain_d_s", part.gainD, false); // added in version 2
 				break;
+			case PartType::Imu: // all added in version 3
+				in.number("sample_rate_hz", part.sampleRateHz, false);
+				in.number("noise_density_rad_per_s_per_rthz", part.noiseDensity, false);
+				in.number("bias_rad_per_s", part.biasSigma, false);
+				in.number("bias_walk_rad_per_s_per_rts", part.biasWalk, false);
+				in.number("resolution_rad_per_s", part.resolution, false);
+				in.number("range_rad_per_s", part.range, false);
+				break;
 			case PartType::Structure:
-			case PartType::Imu:
 				break;
 			}
 			result.ship.parts.push_back(part);
@@ -356,8 +370,15 @@ namespace physics_core
 				item["gain_p"] = part.gainP;
 				item["gain_d_s"] = part.gainD;
 				break;
-			case PartType::Structure:
 			case PartType::Imu:
+				item["sample_rate_hz"] = part.sampleRateHz;
+				item["noise_density_rad_per_s_per_rthz"] = part.noiseDensity;
+				item["bias_rad_per_s"] = part.biasSigma;
+				item["bias_walk_rad_per_s_per_rts"] = part.biasWalk;
+				item["resolution_rad_per_s"] = part.resolution;
+				item["range_rad_per_s"] = part.range;
+				break;
+			case PartType::Structure:
 				break;
 			}
 			parts.push_back(std::move(item));

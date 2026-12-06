@@ -15,9 +15,9 @@ The game's step B3 (plugging in the core) waits until steps 2–4 pass and the o
 | 4 | Validation: compare the sim with the exact rocket equation and with published figures for at least one well-documented real rocket (sources cited). Plain-language report. | Done |
 | 5 | Gimballed engine actuator with limits; torque from offset or tilted thrust. | Done |
 | 6 | PD controller with perfect sensors holding the ship vertical through a full burn. | Done |
-| 7 | Wind gust, and a side-by-side test: same gust, same seed, P-only against PD. | Built |
-| 8 | Realistic gyro model (resolution, noise, drift) and a simple estimator. Show the degradation against perfect sensors. | Next |
-| 9 | Flight plan with phases: vertical rise, gradual pitch-over, engine cutoff. | Planned |
+| 7 | Wind gust, and a side-by-side test: same gust, same seed, P-only against PD. | Done |
+| 8 | Realistic gyro model (resolution, noise, drift) and a simple estimator. Show the degradation against perfect sensors. | Built |
+| 9 | Flight plan with phases: vertical rise, gradual pitch-over, engine cutoff. | Next |
 | 10 | Telemetry bus and flight recorder, in a versioned file format. | Planned |
 | 11 | Command-line launch tool: load a ship file, fly the plan, print a table. | Planned |
 
@@ -100,6 +100,32 @@ The game's step B3 (plugging in the core) waits until steps 2–4 pass and the o
   the swing grows until the ship tumbles past 150 degrees.
 - Why P-only grows instead of just swinging: the gimbal's delay and limited speed make each
   correction arrive late, which feeds the swing. The D term is what removes that energy.
+
+## Step 8 notes
+
+- `sensors.h`: the gyro now models sample rate, white noise, a constant bias drawn per flight, a
+  wandering bias, resolution and range. All settings at 0 is a perfect sensor.
+- Ship format version 3 stores these on the `imu` part. A flight computer with no `imu` part is
+  blind. `ShipSimulationConfig::seed` fixes all sensor randomness.
+- Degradation over the example ship's full burn (lopsided payload, seed 11):
+
+  | Gyro | Tilt at burn-out | Belief wrong by | Nozzle travel |
+  | --- | --- | --- | --- |
+  | Perfect | 0.07 deg | 0.00 deg | 5 deg |
+  | Good (ADIS16495-1 figures) | 0.11 deg | 0.05 deg | 748 deg |
+  | Poor (made-up cheap sensor) | 46 deg | 46 deg | 2574 deg |
+
+- **Source caveat:** the "good" figures (0.8 deg/hr bias stability, 0.09 deg/sqrt(hr) angle random
+  walk, +/-125 deg/s) come from Analog Devices' ADIS16495 product page as returned by a web
+  search. The datasheet could not be opened from the cloud session (the site refuses automated
+  downloads), so its table is unchecked. Treating "bias stability" as a constant offset is a
+  simplification. Verify against the datasheet before these figures go into a game part.
+- Finding: gyro noise passes straight through the D term and makes the nozzle fidget (748 deg of
+  travel against 5). A filter on the rate signal is the usual cure; not built.
+- The estimator is still "add up the gyro". Nothing corrects its drift; that needs a second
+  sensor and sensor blending (Later list).
+- The noise uses `log` and `cos`, whose last digit can differ between maths libraries. Same-machine
+  replays are exact; cross-machine replay of noisy flights is unproven.
 
 ## Notes for step 4
 

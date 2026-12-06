@@ -161,7 +161,7 @@ TEST_CASE("older ship files still load: version 1 had no controller gains")
 	CHECK(r.ship.parts[0].loopRateHz == 20);
 	CHECK(r.ship.parts[0].gainP == 0.0); // no gains: this computer will not steer until it is tuned
 	// Saved again, it is written in the current version.
-	CHECK(shipToJson(r.ship).find("\"version\": 2") != std::string::npos);
+	CHECK(shipToJson(r.ship).find("\"version\": 3") != std::string::npos);
 }
 
 TEST_CASE("ship rules: ids, actuator limits and flight computer rates")

@@ -1,11 +1,12 @@
 # Ship file format
 
-**Format version: 2.** The core writes version 2 and still reads version 1.
+**Format version: 3.** The core writes version 3 and still reads versions 1 and 2.
 
 | Version | Added | Physics core step |
 | --- | --- | --- |
 | 1 | First version | 3 |
 | 2 | Flight computer gains `gain_p` and `gain_d_s` | 6 |
+| 3 | Gyro (`imu`) settings | 8 |
 
 A ship file is a JSON text file describing a ship as a list of parts. The physics core owns this
 format; the game reads and writes it. A complete example is in
@@ -27,7 +28,7 @@ format; the game reads and writes it. A complete example is in
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `format` | text | Always `"projecti-ship"` |
-| `version` | whole number | Format version. This page describes `2` |
+| `version` | whole number | Format version. This page describes `3` |
 | `name` | text | The ship's name |
 | `parts` | list | The parts, below |
 
@@ -59,7 +60,12 @@ format; the game reads and writes it. A complete example is in
 | `flight_computer` | `loop_rate_hz` | no, default 100 | Control loop rate. Must divide evenly into 400 (20, 100 or 400) |
 | | `gain_p` | no, default 0 | Controller gain P: radians of engine swivel per radian the ship points wrong. Version 2 |
 | | `gain_d_s` | no, default 0 | Controller gain D: radians of engine swivel per radian-per-second of turning. Version 2 |
-| `imu` | (none yet) | | Gyro / inertial sensor |
+| `imu` | `sample_rate_hz` | no, default 0 | Readings per second. 0 means every physics step. Version 3 |
+| | `noise_density_rad_per_s_per_rthz` | no, default 0 | Random jitter, in rad/s per square-root-hertz (the datasheet's "angle random walk") |
+| | `bias_rad_per_s` | no, default 0 | Typical size of the constant hidden error; the actual error is drawn fresh each flight |
+| | `bias_walk_rad_per_s_per_rts` | no, default 0 | How fast that error wanders, in rad/s per square-root-second |
+| | `resolution_rad_per_s` | no, default 0 | Size of one step in the reading. 0 means perfectly fine |
+| | `range_rad_per_s` | no, default 0 | Fastest turn it can report. 0 means no limit |
 
 ## What the core checks
 
@@ -69,6 +75,9 @@ an id; a mass, length or radius is negative; an engine has no thrust or specific
 swivelling engine has no swivel speed; or a flight computer's rate does not divide into 400.
 
 Fields the core does not know are ignored, so the game may add its own (colour, mesh name).
+
+An `imu` with every setting at 0 is a perfect sensor. A flight computer on a ship with no `imu`
+part is blind: it believes the ship never turns. If a ship has several, the first is used.
 
 A flight computer with both gains at 0 never moves the engines: it must be tuned before it can
 steer. If a ship has several flight computers, the first in the list is in charge.
@@ -84,7 +93,6 @@ steer. If a ship has several flight computers, the first in the list is in charg
 ## Planned additions (each will raise the version)
 
 - Flight computer: axes controlled (today it always steers pitch and yaw, never roll).
-- Gyro / IMU: noise, bias drift, maximum range, sample rate, resolution (step 8).
 
 ## Change rules
 

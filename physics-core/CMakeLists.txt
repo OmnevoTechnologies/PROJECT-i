@@ -27,6 +27,7 @@ add_library(physics_core STATIC
   src/gimbal.cpp
   src/gust.cpp
   src/rigid_body.cpp
+  src/sensors.cpp
   src/ship.cpp
   src/ship_stats.cpp
   src/version.cpp)
@@ -43,6 +44,7 @@ add_executable(physics_core_tests
   tests/test_gust.cpp
   tests/test_main.cpp
   tests/test_rigid_body.cpp
+  tests/test_sensors.cpp
   tests/test_setup.cpp
   tests/test_ship.cpp
   tests/test_ship_stats.cpp

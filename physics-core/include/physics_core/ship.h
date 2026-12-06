@@ -13,7 +13,7 @@
 
 namespace physics_core
 {
-	inline constexpr int kShipFormatVersion = 2;          // written by shipToJson
+	inline constexpr int kShipFormatVersion = 3;          // written by shipToJson
 	inline constexpr int kOldestReadableShipFormatVersion = 1; // still accepted by loadShipFromJson
 	inline constexpr const char* kShipFormatName = "projecti-ship";
 
@@ -53,6 +53,14 @@ namespace physics_core
 		int loopRateHz = 100;           // FlightComputer: control loop runs this many times a second
 		double gainP = 0.0;             // FlightComputer: rad of swivel per rad of pointing error
 		double gainD = 0.0;             // FlightComputer: rad of swivel per rad/s of turning (seconds)
+
+		// Imu (gyro): see sensors.h. All zero means a perfect sensor.
+		double sampleRateHz = 0.0;      // readings per second (0 = every physics step)
+		double noiseDensity = 0.0;      // rad/s per square-root-hertz
+		double biasSigma = 0.0;         // rad/s, constant error drawn once per flight
+		double biasWalk = 0.0;          // rad/s per square-root-second
+		double resolution = 0.0;        // rad/s per step of the reading
+		double range = 0.0;             // rad/s, largest rate it can report (0 = no limit)
 	};
 
 	struct Ship

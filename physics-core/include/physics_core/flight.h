@@ -20,8 +20,10 @@ namespace physics_core
 	class Flight
 	{
 	public:
-		// The flight computer's settings come from the ship's flight_computer part. A ship
-		// without one has no steering: throttle still works, the engines stay centred.
+		// The flight computer's settings come from the ship's flight_computer part, and its gyro
+		// from the ship's imu part. A ship without a flight computer has no steering: throttle
+		// still works, the engines stay centred. A flight computer without a gyro is blind: it
+		// believes the ship never turns.
 		Flight(const Ship& ship, const ShipSimulationConfig& config, const RigidBodyState& initialState);
 
 		void setCommand(const FlightCommand& command);
@@ -39,12 +41,14 @@ namespace physics_core
 		const Simulation& truth() const { return m_simulation; }
 		bool hasFlightComputer() const { return m_computer.has_value(); }
 		const FlightComputer& computer() const { return *m_computer; }
+		bool hasImu() const { return m_imu.has_value(); }
+		const ImuSensor& imu() const { return *m_imu; }
 		// What the computer asked of the engines on the latest step.
 		const ControlInput& lastControl() const { return m_lastControl; }
 
 	private:
 		Simulation m_simulation;
-		ImuSensor m_imu;
+		std::optional<ImuSensor> m_imu;
 		std::optional<FlightComputer> m_computer;
 		FlightCommand m_command;
 		ControlInput m_lastControl;

@@ -35,8 +35,8 @@ B1 can only be finished on the owner's Windows laptop.
 
 - **B3** also removes the embedded `Source/ShipCore` library; the physics core replaces it.
 - **B4** adds flight computer and gyro/IMU parts, and gimbal stats on engines, because the ship
-  format now includes them. The format is at version 2 (flight computer gains added in physics core step 6); IMU stats
-  come in a later version.
+  format now includes them. The format is at version 3: flight computer gains (physics core step 6) and gyro settings
+  (step 8) are both in.
 - **B5** reads its numbers from the core. Once the telemetry bus exists (physics core step 10),
   live values come from the bus.
 - **B6** sends player input to the core's flight computer as commands, through the core's
