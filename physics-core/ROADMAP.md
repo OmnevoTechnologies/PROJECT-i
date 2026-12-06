@@ -21,6 +21,14 @@ The game's step B3 (plugging in the core) waits until steps 2–4 pass and the o
 | 10 | Telemetry bus and flight recorder, in a versioned file format. | Done |
 | 11 | Command-line launch tool: load a ship file, fly the plan, print a table. | Done |
 
+## Second machine (6 Dec 2026)
+
+The owner built the core on his Windows laptop with Visual Studio 2026 (18.12.1): it compiled with
+no errors or warnings on the first attempt and all tests passed (73 s in a Debug build). Until
+then it had only been built on Linux. This shows the code and its tests work on a second compiler;
+it does not yet show the two machines produce bit-identical flights, which needs their recordings
+compared.
+
 ## Step 2 notes
 
 - Result: a ship at rest 100 m above Earth's equatorial radius reaches 9.798 m/s after one second.
