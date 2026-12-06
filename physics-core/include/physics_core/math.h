@@ -70,4 +70,10 @@ namespace physics_core
 
 	// Turn a world-frame direction into a body-frame direction.
 	constexpr Vec3 rotateInverse(Quat q, Vec3 v) { return rotate(Quat{q.w, -q.x, -q.y, -q.z}, v); }
+
+	// A 3x3 matrix, used for the moment-of-inertia tensor. m[row][column].
+	struct Mat3
+	{
+		double m[3][3] = {{0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}};
+	};
 }

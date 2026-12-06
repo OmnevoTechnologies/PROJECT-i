@@ -10,9 +10,9 @@ The game's step B3 (plugging in the core) waits until steps 2–4 pass and the o
 | # | Step | Status |
 | --- | --- | --- |
 | 1 | Project setup: folders, CMake, doctest, git, README, ROADMAP.md, CLAUDE.md | Done |
-| 2 | RigidBody + thrust + gravity. Mass drops as propellant burns. Stable integrator. Test: a ship with no thrust falls at about 9.81 m/s² near the surface. | Built |
-| 3 | Design stats: total mass, dry mass, thrust-to-weight, centre of mass, moment of inertia, delta-v per stage. First version of the ship JSON format. | Next |
-| 4 | Validation: compare the sim with the exact rocket equation and with published figures for at least one well-documented real rocket (sources cited). Plain-language report. | Planned |
+| 2 | RigidBody + thrust + gravity. Mass drops as propellant burns. Stable integrator. Test: a ship with no thrust falls at about 9.81 m/s² near the surface. | Done |
+| 3 | Design stats: total mass, dry mass, thrust-to-weight, centre of mass, moment of inertia, delta-v per stage. First version of the ship JSON format. | Built |
+| 4 | Validation: compare the sim with the exact rocket equation and with published figures for at least one well-documented real rocket (sources cited). Plain-language report. | Next |
 | 5 | Gimballed engine actuator with limits; torque from offset or tilted thrust. | Planned |
 | 6 | PD controller with perfect sensors holding the ship vertical through a full burn. | Planned |
 | 7 | Wind gust, and a side-by-side test: same gust, same seed, P-only against PD. | Planned |
@@ -33,6 +33,21 @@ The game's step B3 (plugging in the core) waits until steps 2–4 pass and the o
 - Deliberately simple until later steps: inertia stays constant during a burn (step 3), one
   fixed engine with no gimbal (step 5).
 - The owner approved replacing ShipCore with the physics core (Dec 6).
+
+## Step 3 notes
+
+- Ship format version 1 is defined in `docs/ship-format.md`; example in `examples/`.
+- Design stats (`ship_stats.h`): total, dry, propellant and payload mass; centre of mass and full
+  inertia tensor, tanks full and tanks empty; per-stage delta-v, thrust-to-weight and burn time.
+- "Dry mass" means everything except propellant, payload included.
+- Cross-check: the designer's stage-1 delta-v for the example ship equals what the step 2
+  simulation flies (4734.96 m/s).
+- Not yet connected: the simulation still takes a fixed diagonal inertia. Feeding it the computed
+  centre of mass and inertia as the tanks drain belongs with step 5, when torque starts to matter.
+- Flight computer gains and IMU stats are not in the format yet; they are added with the steps
+  that build those modules (6 and 8).
+- JSON is read with nlohmann/json 3.11.3 (MIT), kept in `third_party/` and used only inside the
+  library.
 
 ## What carries over from ShipCore
 

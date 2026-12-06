@@ -72,7 +72,9 @@ orientation, dry mass and type-specific stats. The flight computer's loop rate i
 | `src/` | Implementation |
 | `tests/` | doctest tests, one file per module |
 | `docs/` | Ship format and validation reports |
+| `examples/` | Example ship files (made-up test ships unless a source is cited) |
 | `third_party/doctest/` | The test framework (single header, v2.4.11, MIT licence) |
+| `third_party/nlohmann/` | JSON reader (single header, v3.11.3, MIT licence); never exposed in public headers |
 
 ## Build and test
 

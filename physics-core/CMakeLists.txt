@@ -23,17 +23,24 @@ configure_file(
 
 add_library(physics_core STATIC
   src/rigid_body.cpp
+  src/ship.cpp
+  src/ship_stats.cpp
   src/version.cpp)
 target_include_directories(physics_core
   PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include
   PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/generated)
+# JSON reader (nlohmann/json 3.11.3, single header, MIT licence). Used inside the library only.
+target_include_directories(physics_core SYSTEM PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/third_party/nlohmann)
 
 # Tests (doctest, a single header kept in third_party so no download is needed).
 add_executable(physics_core_tests
   tests/test_main.cpp
   tests/test_rigid_body.cpp
-  tests/test_setup.cpp)
+  tests/test_setup.cpp
+  tests/test_ship.cpp
+  tests/test_ship_stats.cpp)
 target_link_libraries(physics_core_tests PRIVATE physics_core)
+target_compile_definitions(physics_core_tests PRIVATE PHYSICS_CORE_EXAMPLES_DIR="${CMAKE_CURRENT_SOURCE_DIR}/examples")
 target_include_directories(physics_core_tests SYSTEM PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/third_party/doctest)
 
 enable_testing()
