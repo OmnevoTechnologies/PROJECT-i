@@ -19,7 +19,7 @@ The game's step B3 (plugging in the core) waits until steps 2–4 pass and the o
 | 8 | Realistic gyro model (resolution, noise, drift) and a simple estimator. Show the degradation against perfect sensors. | Done |
 | 9 | Flight plan with phases: vertical rise, gradual pitch-over, engine cutoff. | Done |
 | 10 | Telemetry bus and flight recorder, in a versioned file format. | Done |
-| 11 | Command-line launch tool: load a ship file, fly the plan, print a table. | Built |
+| 11 | Command-line launch tool: load a ship file, fly the plan, print a table. | Done |
 
 ## Step 2 notes
 
