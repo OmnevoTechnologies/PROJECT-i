@@ -1,6 +1,6 @@
 {
   "format": "projecti-ship",
-  "version": 1,
+  "version": 2,
   "name": "Two-stage test ship (made-up round numbers, not a real rocket)",
   "parts": [
     { "id": "s1-engine", "type": "engine", "stage": 1, "position_m": [1.0, 0.0, 0.0],
@@ -17,7 +17,8 @@
       "dry_mass_kg": 700.0, "length_m": 6.0, "radius_m": 1.5,
       "propellant_mass_kg": 12000.0 },
     { "id": "computer", "type": "flight_computer", "stage": 2, "position_m": [30.25, 0.0, 0.0],
-      "dry_mass_kg": 50.0, "length_m": 0.5, "radius_m": 1.5, "loop_rate_hz": 100 },
+      "dry_mass_kg": 50.0, "length_m": 0.5, "radius_m": 1.5, "loop_rate_hz": 100,
+      "gain_p": 1.0, "gain_d_s": 0.7 },
     { "id": "imu", "type": "imu", "stage": 2, "position_m": [30.25, 0.0, 0.0],
       "dry_mass_kg": 5.0, "length_m": 0.0, "radius_m": 0.0 },
     { "id": "payload", "type": "payload_bay", "stage": 2, "position_m": [32.5, 0.0, 0.0],

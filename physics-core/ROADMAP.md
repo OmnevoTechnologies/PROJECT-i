@@ -13,9 +13,9 @@ The game's step B3 (plugging in the core) waits until steps 2–4 pass and the o
 | 2 | RigidBody + thrust + gravity. Mass drops as propellant burns. Stable integrator. Test: a ship with no thrust falls at about 9.81 m/s² near the surface. | Done |
 | 3 | Design stats: total mass, dry mass, thrust-to-weight, centre of mass, moment of inertia, delta-v per stage. First version of the ship JSON format. | Done |
 | 4 | Validation: compare the sim with the exact rocket equation and with published figures for at least one well-documented real rocket (sources cited). Plain-language report. | Done |
-| 5 | Gimballed engine actuator with limits; torque from offset or tilted thrust. | Built |
-| 6 | PD controller with perfect sensors holding the ship vertical through a full burn. | Next |
-| 7 | Wind gust, and a side-by-side test: same gust, same seed, P-only against PD. | Planned |
+| 5 | Gimballed engine actuator with limits; torque from offset or tilted thrust. | Done |
+| 6 | PD controller with perfect sensors holding the ship vertical through a full burn. | Built |
+| 7 | Wind gust, and a side-by-side test: same gust, same seed, P-only against PD. | Next |
 | 8 | Realistic gyro model (resolution, noise, drift) and a simple estimator. Show the degradation against perfect sensors. | Planned |
 | 9 | Flight plan with phases: vertical rise, gradual pitch-over, engine cutoff. | Planned |
 | 10 | Telemetry bus and flight recorder, in a versioned file format. | Planned |
@@ -71,6 +71,22 @@ The game's step B3 (plugging in the core) waits until steps 2–4 pass and the o
   swivelling nozzle's own mass and the "jet damping" of flowing propellant are ignored.
 - Sign convention: with an engine behind the centre of mass, a positive `gimbalZ` swings the nose
   towards -Y (a negative turn about Z). The step 6 controller must account for this.
+
+## Step 6 notes
+
+- New modules: `sensors.h` (IMU, perfect mode only), `flight_computer.h` (attitude estimator and
+  PD controller), `flight.h` (`Flight`: the ship, its sensors and its computer wired together;
+  this is the interface the game will use).
+- The pilot gives a `FlightCommand` (throttle and target orientation). The computer steers.
+- The computer runs at its own loop rate and holds its output between ticks. Its estimate of
+  orientation comes only from adding up gyro readings.
+- Result: the example ship with its payload 0.3 m off-centre, starting 2 degrees off vertical,
+  tumbles with no control and is held within 0.07 degrees with gains P = 1.0, D = 0.7 s.
+- Those gains were chosen by calculation for the example ship and are not tuned for any other.
+- PD has no integral term, so a constant disturbance leaves a small steady lean (the 0.07
+  degrees above). Add the I term if a later step needs it removed.
+- Ship format is now version 2 (gains on the flight computer part). Version 1 files still load.
+- Not built: roll control, throttle control, more than one sensor.
 
 ## Notes for step 4
 

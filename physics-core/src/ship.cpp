@@ -187,6 +187,8 @@ namespace physics_core
 				{
 					fail("loop rate must divide evenly into the physics rate of " + std::to_string(kDefaultPhysicsRateHz) + " Hz (for example 20, 100 or 400)");
 				}
+				needNonNegative(part.gainP, "gain P");
+				needNonNegative(part.gainD, "gain D");
 				break;
 			case PartType::Structure:
 			case PartType::Imu:
@@ -217,9 +219,10 @@ namespace physics_core
 			top.fail(std::string("\"format\" must be \"") + kShipFormatName + "\"");
 			return result;
 		}
-		if (version != kShipFormatVersion)
+		if (version < kOldestReadableShipFormatVersion || version > kShipFormatVersion)
 		{
-			top.fail("this file is format version " + std::to_string(version) + "; this physics core reads version " + std::to_string(kShipFormatVersion));
+			top.fail("this file is format version " + std::to_string(version) + "; this physics core reads versions "
+			         + std::to_string(kOldestReadableShipFormatVersion) + " to " + std::to_string(kShipFormatVersion));
 			return result;
 		}
 		top.text("name", result.ship.name, true);
@@ -297,6 +300,8 @@ namespace physics_core
 				break;
 			case PartType::FlightComputer:
 				in.integer("loop_rate_hz", part.loopRateHz, false);
+				in.number("gain_p", part.gainP, false);   // added in version 2
+				in.number("gain_d_s", part.gainD, false); // added in version 2
 				break;
 			case PartType::Structure:
 			case PartType::Imu:
@@ -348,6 +353,8 @@ namespace physics_core
 				break;
 			case PartType::FlightComputer:
 				item["loop_rate_hz"] = part.loopRateHz;
+				item["gain_p"] = part.gainP;
+				item["gain_d_s"] = part.gainD;
 				break;
 			case PartType::Structure:
 			case PartType::Imu:

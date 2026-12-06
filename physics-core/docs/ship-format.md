@@ -1,6 +1,11 @@
 # Ship file format
 
-**Format version: 1** (first version, physics core step 3).
+**Format version: 2.** The core writes version 2 and still reads version 1.
+
+| Version | Added | Physics core step |
+| --- | --- | --- |
+| 1 | First version | 3 |
+| 2 | Flight computer gains `gain_p` and `gain_d_s` | 6 |
 
 A ship file is a JSON text file describing a ship as a list of parts. The physics core owns this
 format; the game reads and writes it. A complete example is in
@@ -22,7 +27,7 @@ format; the game reads and writes it. A complete example is in
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `format` | text | Always `"projecti-ship"` |
-| `version` | whole number | Format version. This page describes `1` |
+| `version` | whole number | Format version. This page describes `2` |
 | `name` | text | The ship's name |
 | `parts` | list | The parts, below |
 
@@ -52,6 +57,8 @@ format; the game reads and writes it. A complete example is in
 | | `gimbal_delay_s` | no, default 0 | Time between a command and the nozzle starting to move |
 | `payload_bay` | `payload_mass_kg` | yes | Cargo carried |
 | `flight_computer` | `loop_rate_hz` | no, default 100 | Control loop rate. Must divide evenly into 400 (20, 100 or 400) |
+| | `gain_p` | no, default 0 | Controller gain P: radians of engine swivel per radian the ship points wrong. Version 2 |
+| | `gain_d_s` | no, default 0 | Controller gain D: radians of engine swivel per radian-per-second of turning. Version 2 |
 | `imu` | (none yet) | | Gyro / inertial sensor |
 
 ## What the core checks
@@ -63,7 +70,10 @@ swivelling engine has no swivel speed; or a flight computer's rate does not divi
 
 Fields the core does not know are ignored, so the game may add its own (colour, mesh name).
 
-## Known simplifications in version 1
+A flight computer with both gains at 0 never moves the engines: it must be tuned before it can
+steer. If a ship has several flight computers, the first in the list is in charge.
+
+## Known simplifications
 
 - A part's mass, and anything inside it, is spread evenly through its cylinder. Real tanks are
   thin shells and propellant settles to one end.
@@ -73,7 +83,7 @@ Fields the core does not know are ignored, so the game may add its own (colour, 
 
 ## Planned additions (each will raise the version)
 
-- Flight computer: axes controlled and controller gains (physics core step 6).
+- Flight computer: axes controlled (today it always steers pitch and yaw, never roll).
 - Gyro / IMU: noise, bias drift, maximum range, sample rate, resolution (step 8).
 
 ## Change rules

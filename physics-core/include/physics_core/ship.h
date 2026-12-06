@@ -13,7 +13,8 @@
 
 namespace physics_core
 {
-	inline constexpr int kShipFormatVersion = 1;
+	inline constexpr int kShipFormatVersion = 2;          // written by shipToJson
+	inline constexpr int kOldestReadableShipFormatVersion = 1; // still accepted by loadShipFromJson
 	inline constexpr const char* kShipFormatName = "projecti-ship";
 
 	enum class PartType
@@ -50,6 +51,8 @@ namespace physics_core
 		double payloadMass = 0.0;       // PayloadBay: kg of cargo carried
 
 		int loopRateHz = 100;           // FlightComputer: control loop runs this many times a second
+		double gainP = 0.0;             // FlightComputer: rad of swivel per rad of pointing error
+		double gainD = 0.0;             // FlightComputer: rad of swivel per rad/s of turning (seconds)
 	};
 
 	struct Ship

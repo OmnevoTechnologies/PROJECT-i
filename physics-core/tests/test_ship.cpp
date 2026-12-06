@@ -58,6 +58,8 @@ TEST_CASE("the example ship file loads")
 	CHECK(result.ship.parts[2].gimbalRange == 0.0); // gimbal left out means a fixed engine
 	CHECK(result.ship.parts[4].type == PartType::FlightComputer);
 	CHECK(result.ship.parts[4].loopRateHz == 100);
+	CHECK(result.ship.parts[4].gainP == 1.0);
+	CHECK(result.ship.parts[4].gainD == 0.7);
 	CHECK(result.ship.parts[5].type == PartType::Imu);
 	CHECK(result.ship.parts[6].payloadMass == 1500.0);
 }
@@ -110,9 +112,9 @@ TEST_CASE("broken ship files are refused with a plain explanation")
 	}
 	SUBCASE("a newer format version")
 	{
-		const ShipLoadResult r = withChange("\"version\": 1", "\"version\": 2");
+		const ShipLoadResult r = withChange("\"version\": 1", "\"version\": 99");
 		CHECK_FALSE(r.ok);
-		CHECK(anyErrorMentions(r, "version 2"));
+		CHECK(anyErrorMentions(r, "version 99"));
 	}
 	SUBCASE("some other kind of file")
 	{
@@ -144,6 +146,22 @@ TEST_CASE("broken ship files are refused with a plain explanation")
 	{
 		CHECK_FALSE(withChange("\"stage\": 1", "\"stage\": 0").ok);
 	}
+}
+
+TEST_CASE("older ship files still load: version 1 had no controller gains")
+{
+	const ShipLoadResult r = loadShipFromJson(R"({
+		"format": "projecti-ship", "version": 1, "name": "Old file",
+		"parts": [
+			{ "id": "computer", "type": "flight_computer", "stage": 1, "position_m": [0, 0, 0],
+			  "dry_mass_kg": 10, "length_m": 0, "radius_m": 0, "loop_rate_hz": 20 }
+		]
+	})");
+	REQUIRE(r.ok);
+	CHECK(r.ship.parts[0].loopRateHz == 20);
+	CHECK(r.ship.parts[0].gainP == 0.0); // no gains: this computer will not steer until it is tuned
+	// Saved again, it is written in the current version.
+	CHECK(shipToJson(r.ship).find("\"version\": 2") != std::string::npos);
 }
 
 TEST_CASE("ship rules: ids, actuator limits and flight computer rates")
