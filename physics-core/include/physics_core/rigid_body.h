@@ -91,6 +91,7 @@ namespace physics_core
 		double gravitationalParameter = 0.0;       // m^3/s^2 of the body at the origin; 0 = none
 		int firingStage = 1;                       // earlier stages are treated as already dropped
 		std::uint64_t seed = 0;                    // fixes all randomness (sensor noise) for this flight
+		int telemetryRateHz = 50;                  // packets per second per stream; must divide the physics rate
 	};
 
 	// One ship flying. Holds no global state: two Simulations never affect each other.

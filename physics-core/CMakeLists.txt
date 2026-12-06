@@ -25,12 +25,14 @@ add_library(physics_core STATIC
   src/flight.cpp
   src/flight_computer.cpp
   src/flight_plan.cpp
+  src/flight_recorder.cpp
   src/gimbal.cpp
   src/gust.cpp
   src/rigid_body.cpp
   src/sensors.cpp
   src/ship.cpp
   src/ship_stats.cpp
+  src/telemetry.cpp
   src/version.cpp)
 target_include_directories(physics_core
   PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include
@@ -50,6 +52,7 @@ add_executable(physics_core_tests
   tests/test_setup.cpp
   tests/test_ship.cpp
   tests/test_ship_stats.cpp
+  tests/test_telemetry.cpp
   tests/test_validation_saturn_v.cpp)
 target_link_libraries(physics_core_tests PRIVATE physics_core)
 target_compile_definitions(physics_core_tests PRIVATE PHYSICS_CORE_EXAMPLES_DIR="${CMAKE_CURRENT_SOURCE_DIR}/examples")

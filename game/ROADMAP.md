@@ -37,8 +37,9 @@ B1 can only be finished on the owner's Windows laptop.
 - **B4** adds flight computer and gyro/IMU parts, and gimbal stats on engines, because the ship
   format now includes them. The format is at version 3: flight computer gains (physics core step 6) and gyro settings
   (step 8) are both in.
-- **B5** reads its numbers from the core. Once the telemetry bus exists (physics core step 10),
-  live values come from the bus.
+- **B5** reads design stats from the core (`computeShipStats`). Live values come from the
+  telemetry bus, which now exists: `flight.telemetry().latestValue(...)`, with the streams listed
+  in `../physics-core/docs/telemetry.md`.
 - **B6** sends player input to the core's flight computer as commands, through the core's
   `Flight` class (`physics_core/flight.h`): `setCommand` with a throttle and a target orientation. The flight HUD reads the
   telemetry bus. Recording uses the core's flight recorder.

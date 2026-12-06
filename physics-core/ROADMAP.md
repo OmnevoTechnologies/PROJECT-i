@@ -17,9 +17,9 @@ The game's step B3 (plugging in the core) waits until steps 2–4 pass and the o
 | 6 | PD controller with perfect sensors holding the ship vertical through a full burn. | Done |
 | 7 | Wind gust, and a side-by-side test: same gust, same seed, P-only against PD. | Done |
 | 8 | Realistic gyro model (resolution, noise, drift) and a simple estimator. Show the degradation against perfect sensors. | Done |
-| 9 | Flight plan with phases: vertical rise, gradual pitch-over, engine cutoff. | Built |
-| 10 | Telemetry bus and flight recorder, in a versioned file format. | Next |
-| 11 | Command-line launch tool: load a ship file, fly the plan, print a table. | Planned |
+| 9 | Flight plan with phases: vertical rise, gradual pitch-over, engine cutoff. | Done |
+| 10 | Telemetry bus and flight recorder, in a versioned file format. | Built |
+| 11 | Command-line launch tool: load a ship file, fly the plan, print a table. | Next |
 
 ## Step 2 notes
 
@@ -139,6 +139,20 @@ The game's step B3 (plugging in the core) waits until steps 2–4 pass and the o
 - Phases end on time only. Ending on speed or altitude needs an estimate of those (accelerometer
   and navigation), which is not built.
 - The flight has no air, so its speeds and heights are not what a real launch would give.
+
+## Step 10 notes
+
+- `telemetry.h`: `TelemetryBus` with six streams (`docs/telemetry.md`), published by `Flight` at
+  50 packets a second per stream. Packets carry stream id, running count, time and data.
+- `flight_recorder.h`: `Flight::startRecording()` keeps every packet. Recordings are text, one
+  JSON object per line (`docs/flight-recording-format.md`, version 1), and load back bit-identical.
+  The header stores the whole ship and plan.
+- The bus has no callbacks: readers ask for the latest value or the packets of the latest step.
+  This keeps flights copyable and deterministic.
+- Recordings are large as text (about 32 kB per second). A compact binary form can be added
+  under a new version if size becomes a problem.
+- A recording can be replayed and compared but not re-flown: the initial state, pilot commands and
+  gusts are not stored as inputs yet.
 
 ## Notes for step 4
 

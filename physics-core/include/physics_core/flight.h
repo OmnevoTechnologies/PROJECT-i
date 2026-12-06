@@ -8,10 +8,12 @@
 // engine itself.
 #include "physics_core/flight_computer.h"
 #include "physics_core/flight_plan.h"
+#include "physics_core/flight_recorder.h"
 #include "physics_core/gust.h"
 #include "physics_core/rigid_body.h"
 #include "physics_core/sensors.h"
 #include "physics_core/ship.h"
+#include "physics_core/telemetry.h"
 
 #include <optional>
 #include <vector>
@@ -47,7 +49,15 @@ namespace physics_core
 		// Advance one fixed time step. `loads` are outside pushes such as wind.
 		void step(const ExternalLoads& loads = {});
 
-		// The true state. For displays, recording and tests; the flight computer cannot see it.
+		// The telemetry bus. Displays read their numbers from here: telemetry().latestValue(...).
+		const TelemetryBus& telemetry() const { return m_bus; }
+
+		// Start keeping every telemetry packet from now on. recording() is the result so far.
+		void startRecording();
+		bool isRecording() const { return m_recording.has_value(); }
+		const FlightRecording& recording() const { return *m_recording; }
+
+		// The true state. For tests and for building new displays; the flight computer cannot see it.
 		const Simulation& truth() const { return m_simulation; }
 		bool hasFlightComputer() const { return m_computer.has_value(); }
 		const FlightComputer& computer() const { return *m_computer; }
@@ -65,6 +75,13 @@ namespace physics_core
 		std::optional<Guidance> m_guidance;
 		double m_planStartTime = 0.0;
 		std::vector<Gust> m_gusts;
+		Ship m_ship;
+		ShipSimulationConfig m_config;
+		TelemetryBus m_bus;
+		int m_stepsPerPacket = 8;
+		std::optional<FlightRecording> m_recording;
+
+		void publishTelemetry();
 		Vec3 m_lastGustForce;
 	};
 }

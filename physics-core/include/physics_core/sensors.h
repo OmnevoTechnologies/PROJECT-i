@@ -45,6 +45,9 @@ namespace physics_core
 		// Call once per physics step. Returns the sensor's current report.
 		ImuReading read(const RigidBodyState& truth);
 
+		// The most recent report, without taking a new one.
+		const ImuReading& lastReading() const { return m_reading; }
+
 		// The sensor's hidden error right now, rad/s. For tests and displays only.
 		Vec3 bias() const { return m_bias; }
 		const ImuSettings& settings() const { return m_settings; }
