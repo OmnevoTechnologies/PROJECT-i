@@ -22,6 +22,7 @@ configure_file(
   ${CMAKE_CURRENT_BINARY_DIR}/generated/version_generated.h)
 
 add_library(physics_core STATIC
+  src/rigid_body.cpp
   src/version.cpp)
 target_include_directories(physics_core
   PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include
@@ -30,6 +31,7 @@ target_include_directories(physics_core
 # Tests (doctest, a single header kept in third_party so no download is needed).
 add_executable(physics_core_tests
   tests/test_main.cpp
+  tests/test_rigid_body.cpp
   tests/test_setup.cpp)
 target_link_libraries(physics_core_tests PRIVATE physics_core)
 target_include_directories(physics_core_tests SYSTEM PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/third_party/doctest)

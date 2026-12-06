@@ -9,9 +9,9 @@ The game's step B3 (plugging in the core) waits until steps 2–4 pass and the o
 
 | # | Step | Status |
 | --- | --- | --- |
-| 1 | Project setup: folders, CMake, doctest, git, README, ROADMAP.md, CLAUDE.md | Built |
-| 2 | RigidBody + thrust + gravity. Mass drops as propellant burns. Stable integrator. Test: a ship with no thrust falls at about 9.81 m/s² near the surface. | Next |
-| 3 | Design stats: total mass, dry mass, thrust-to-weight, centre of mass, moment of inertia, delta-v per stage. First version of the ship JSON format. | Planned |
+| 1 | Project setup: folders, CMake, doctest, git, README, ROADMAP.md, CLAUDE.md | Done |
+| 2 | RigidBody + thrust + gravity. Mass drops as propellant burns. Stable integrator. Test: a ship with no thrust falls at about 9.81 m/s² near the surface. | Built |
+| 3 | Design stats: total mass, dry mass, thrust-to-weight, centre of mass, moment of inertia, delta-v per stage. First version of the ship JSON format. | Next |
 | 4 | Validation: compare the sim with the exact rocket equation and with published figures for at least one well-documented real rocket (sources cited). Plain-language report. | Planned |
 | 5 | Gimballed engine actuator with limits; torque from offset or tilted thrust. | Planned |
 | 6 | PD controller with perfect sensors holding the ship vertical through a full burn. | Planned |
@@ -20,6 +20,19 @@ The game's step B3 (plugging in the core) waits until steps 2–4 pass and the o
 | 9 | Flight plan with phases: vertical rise, gradual pitch-over, engine cutoff. | Planned |
 | 10 | Telemetry bus and flight recorder, in a versioned file format. | Planned |
 | 11 | Command-line launch tool: load a ship file, fly the plan, print a table. | Planned |
+
+## Step 2 notes
+
+- Result: a ship at rest 100 m above Earth's equatorial radius reaches 9.798 m/s after one second.
+  That is Newton's inverse-square gravity (GM / r²) with the IERS figures in `constants.h`. The
+  everyday 9.81 and the standard 9.80665 include where on Earth you stand; Earth's spin and
+  flattened shape are not modelled.
+- Integrator: fourth-order Runge-Kutta at 400 Hz. One full low orbit (2.2 million steps) drifts by
+  less than a thousandth of a millimetre in radius.
+- The body frame has +X out of the nose; the engine pushes along +X through the centre of mass.
+- Deliberately simple until later steps: inertia stays constant during a burn (step 3), one
+  fixed engine with no gimbal (step 5).
+- The owner approved replacing ShipCore with the physics core (Dec 6).
 
 ## What carries over from ShipCore
 
