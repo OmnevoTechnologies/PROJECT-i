@@ -7,6 +7,7 @@
 // The game gives commands and reads results. It never sets the ship's attitude or swivels an
 // engine itself.
 #include "physics_core/flight_computer.h"
+#include "physics_core/flight_plan.h"
 #include "physics_core/gust.h"
 #include "physics_core/rigid_body.h"
 #include "physics_core/sensors.h"
@@ -28,6 +29,15 @@ namespace physics_core
 
 		void setCommand(const FlightCommand& command);
 		const FlightCommand& command() const { return m_command; }
+
+		// Hand the flight to a plan, starting now. "Up" is taken from where the ship is; the ship
+		// leans towards `downrange` (world frame). While a plan is flying, guidance issues the
+		// commands and setCommand is ignored. clearPlan() returns control to the pilot.
+		void setPlan(const FlightPlan& plan, Vec3 downrange);
+		void clearPlan() { m_guidance.reset(); }
+		bool hasPlan() const { return m_guidance.has_value(); }
+		// What the plan is asking for right now (phase, throttle, pitch).
+		GuidanceTarget planTarget() const;
 
 		// Schedule a gust. It pushes on the ship at its own point, so it both shoves and twists.
 		void addGust(const Gust& gust) { m_gusts.push_back(gust); }
@@ -52,6 +62,8 @@ namespace physics_core
 		std::optional<FlightComputer> m_computer;
 		FlightCommand m_command;
 		ControlInput m_lastControl;
+		std::optional<Guidance> m_guidance;
+		double m_planStartTime = 0.0;
 		std::vector<Gust> m_gusts;
 		Vec3 m_lastGustForce;
 	};

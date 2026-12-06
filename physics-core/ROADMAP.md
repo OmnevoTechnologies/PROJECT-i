@@ -16,9 +16,9 @@ The game's step B3 (plugging in the core) waits until steps 2–4 pass and the o
 | 5 | Gimballed engine actuator with limits; torque from offset or tilted thrust. | Done |
 | 6 | PD controller with perfect sensors holding the ship vertical through a full burn. | Done |
 | 7 | Wind gust, and a side-by-side test: same gust, same seed, P-only against PD. | Done |
-| 8 | Realistic gyro model (resolution, noise, drift) and a simple estimator. Show the degradation against perfect sensors. | Built |
-| 9 | Flight plan with phases: vertical rise, gradual pitch-over, engine cutoff. | Next |
-| 10 | Telemetry bus and flight recorder, in a versioned file format. | Planned |
+| 8 | Realistic gyro model (resolution, noise, drift) and a simple estimator. Show the degradation against perfect sensors. | Done |
+| 9 | Flight plan with phases: vertical rise, gradual pitch-over, engine cutoff. | Built |
+| 10 | Telemetry bus and flight recorder, in a versioned file format. | Next |
 | 11 | Command-line launch tool: load a ship file, fly the plan, print a table. | Planned |
 
 ## Step 2 notes
@@ -126,6 +126,19 @@ The game's step B3 (plugging in the core) waits until steps 2–4 pass and the o
   sensor and sensor blending (Later list).
 - The noise uses `log` and `cos`, whose last digit can differ between maths libraries. Same-machine
   replays are exact; cross-machine replay of noisy flights is unproven.
+
+## Step 9 notes
+
+- `flight_plan.h`: `FlightPlan` (phases with duration, throttle and a start and end lean) and
+  `Guidance`, which turns plan + clock into a `FlightCommand`. Guidance never reads the true state.
+- Plans are JSON (`docs/flight-plan-format.md`, version 1). `Flight::setPlan(plan, downrange)`
+  hands the ship to a plan; `clearPlan()` hands it back to the pilot.
+- Test flight (example ship and plan): 15 s vertical rise, 100 s pitch-over to 45 degrees, 25 s
+  hold, engine cutoff at 140 s. The ship stays within 0.35 degrees of the plan; the gap during the
+  pitch-over is the PD controller's expected lag (lean rate x D / P = 0.45 deg/s x 0.7 = 0.32).
+- Phases end on time only. Ending on speed or altitude needs an estimate of those (accelerometer
+  and navigation), which is not built.
+- The flight has no air, so its speeds and heights are not what a real launch would give.
 
 ## Notes for step 4
 

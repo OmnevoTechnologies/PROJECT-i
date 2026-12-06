@@ -24,6 +24,7 @@ configure_file(
 add_library(physics_core STATIC
   src/flight.cpp
   src/flight_computer.cpp
+  src/flight_plan.cpp
   src/gimbal.cpp
   src/gust.cpp
   src/rigid_body.cpp
@@ -40,6 +41,7 @@ target_include_directories(physics_core SYSTEM PRIVATE ${CMAKE_CURRENT_SOURCE_DI
 # Tests (doctest, a single header kept in third_party so no download is needed).
 add_executable(physics_core_tests
   tests/test_flight_computer.cpp
+  tests/test_flight_plan.cpp
   tests/test_gimbal.cpp
   tests/test_gust.cpp
   tests/test_main.cpp
