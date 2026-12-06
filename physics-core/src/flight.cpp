@@ -138,7 +138,9 @@ namespace physics_core
 				q.w, q.x, q.y, q.z, e.x, e.y, e.z,
 				m_lastControl.throttle, m_lastControl.gimbalY, m_lastControl.gimbalZ});
 		}
-		const GuidanceTarget target = planTarget();
+		// The plan's request for the step that has just been flown, so it lines up with the thrust
+		// and lean published alongside it.
+		const GuidanceTarget target = m_guidance ? m_lastPlanTarget : GuidanceTarget{};
 		m_bus.publish(stream::kGuidance, time, {
 			static_cast<double>(target.phaseIndex), m_guidance ? target.throttle : m_command.throttle, target.pitch});
 		m_bus.publish(stream::kEnvironment, time, {m_lastGustForce.x, m_lastGustForce.y, m_lastGustForce.z});
@@ -213,6 +215,7 @@ namespace physics_core
 		if (m_guidance)
 		{
 			// Guidance turns the plan and the clock into this step's command.
+			m_lastPlanTarget = m_guidance->targetAt(m_simulation.time() - m_planStartTime);
 			m_command = m_guidance->commandAt(m_simulation.time() - m_planStartTime);
 			if (m_computer)
 			{

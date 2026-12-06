@@ -74,6 +74,7 @@ namespace physics_core
 		ControlInput m_lastControl;
 		std::optional<Guidance> m_guidance;
 		double m_planStartTime = 0.0;
+		GuidanceTarget m_lastPlanTarget; // what the plan asked for during the latest step
 		std::vector<Gust> m_gusts;
 		Ship m_ship;
 		ShipSimulationConfig m_config;

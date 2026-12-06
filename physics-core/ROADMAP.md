@@ -18,8 +18,8 @@ The game's step B3 (plugging in the core) waits until steps 2–4 pass and the o
 | 7 | Wind gust, and a side-by-side test: same gust, same seed, P-only against PD. | Done |
 | 8 | Realistic gyro model (resolution, noise, drift) and a simple estimator. Show the degradation against perfect sensors. | Done |
 | 9 | Flight plan with phases: vertical rise, gradual pitch-over, engine cutoff. | Done |
-| 10 | Telemetry bus and flight recorder, in a versioned file format. | Built |
-| 11 | Command-line launch tool: load a ship file, fly the plan, print a table. | Next |
+| 10 | Telemetry bus and flight recorder, in a versioned file format. | Done |
+| 11 | Command-line launch tool: load a ship file, fly the plan, print a table. | Built |
 
 ## Step 2 notes
 
@@ -153,6 +153,17 @@ The game's step B3 (plugging in the core) waits until steps 2–4 pass and the o
   under a new version if size becomes a problem.
 - A recording can be replayed and compared but not re-flown: the initial state, pilot commands and
   gusts are not stored as inputs yet.
+
+## Step 11 notes
+
+- `tools/launch.cpp` builds `physics_core_launch`: ship file + plan file in; design stats, plan,
+  flight table and result out. Options: `--every`, `--seed`, `--gust`, `--record`. See `README.md`.
+- The table is read from the telemetry bus, the same way the game's displays will read it.
+- It launches from Earth's equator only. Other bodies need their constants looked up and cited.
+- It refuses a ship whose lift-off thrust-to-weight is 1 or less, and stops if the ship goes
+  below ground level. There is no launch pad or ground contact in the core itself.
+- With step 11 built, every step on this list is built. Open items are in the notes above and
+  under Later.
 
 ## Notes for step 4
 

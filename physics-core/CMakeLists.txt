@@ -40,12 +40,19 @@ target_include_directories(physics_core
 # JSON reader (nlohmann/json 3.11.3, single header, MIT licence). Used inside the library only.
 target_include_directories(physics_core SYSTEM PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/third_party/nlohmann)
 
+# Command-line launch tool: fly a ship file through a plan and print a table.
+add_library(launch_tool STATIC tools/launch.cpp)
+target_link_libraries(launch_tool PUBLIC physics_core)
+add_executable(physics_core_launch tools/launch_main.cpp)
+target_link_libraries(physics_core_launch PRIVATE launch_tool)
+
 # Tests (doctest, a single header kept in third_party so no download is needed).
 add_executable(physics_core_tests
   tests/test_flight_computer.cpp
   tests/test_flight_plan.cpp
   tests/test_gimbal.cpp
   tests/test_gust.cpp
+  tests/test_launch_tool.cpp
   tests/test_main.cpp
   tests/test_rigid_body.cpp
   tests/test_sensors.cpp
@@ -54,8 +61,10 @@ add_executable(physics_core_tests
   tests/test_ship_stats.cpp
   tests/test_telemetry.cpp
   tests/test_validation_saturn_v.cpp)
-target_link_libraries(physics_core_tests PRIVATE physics_core)
-target_compile_definitions(physics_core_tests PRIVATE PHYSICS_CORE_EXAMPLES_DIR="${CMAKE_CURRENT_SOURCE_DIR}/examples")
+target_link_libraries(physics_core_tests PRIVATE physics_core launch_tool)
+target_compile_definitions(physics_core_tests PRIVATE
+  PHYSICS_CORE_EXAMPLES_DIR="${CMAKE_CURRENT_SOURCE_DIR}/examples"
+  PHYSICS_CORE_TEST_OUTPUT_DIR="${CMAKE_CURRENT_BINARY_DIR}")
 target_include_directories(physics_core_tests SYSTEM PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/third_party/doctest)
 
 enable_testing()

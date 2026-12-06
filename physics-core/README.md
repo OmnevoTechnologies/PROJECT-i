@@ -31,3 +31,24 @@ For the detailed list of every check, run the test program directly:
 
 - Windows: `build\Debug\physics_core_tests.exe`
 - Linux or Mac: `./build/physics_core_tests`
+
+## Fly a ship from the command line
+
+The build also makes a small program that loads a ship file, flies it through a flight plan from
+Earth's surface, and prints what happened:
+
+- Windows: `build\Debug\physics_core_launch.exe examples\two-stage-test-ship.json examples\rise-pitch-cutoff.plan.json`
+- Linux or Mac: `./build/physics_core_launch examples/two-stage-test-ship.json examples/rise-pitch-cutoff.plan.json`
+
+Options:
+
+| Option | What it does |
+| --- | --- |
+| `--every 20` | Print a table row every 20 seconds (default 10) |
+| `--gust` | Add one random sideways gust at the nose |
+| `--seed 7` | Choose the random seed for the gust and for sensor noise |
+| `--record flight.jsonl` | Save the whole flight as a recording file |
+| `--help` | Show the instructions |
+
+To try your own ship or plan, copy one of the files in `examples/`, change the numbers in a text
+editor, and give the tool your copy. The formats are described in `docs/`.

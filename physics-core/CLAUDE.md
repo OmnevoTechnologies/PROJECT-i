@@ -71,6 +71,7 @@ orientation, dry mass and type-specific stats. The flight computer's loop rate i
 | `include/physics_core/` | Public headers: everything the game is allowed to use |
 | `src/` | Implementation |
 | `tests/` | doctest tests, one file per module |
+| `tools/` | Command-line launch tool (`physics_core_launch`) |
 | `docs/` | File formats (ship, flight plan, recording), telemetry streams and validation reports |
 | `examples/` | Example ship and flight plan files (made-up unless a source is cited) |
 | `third_party/doctest/` | The test framework (single header, v2.4.11, MIT licence) |
