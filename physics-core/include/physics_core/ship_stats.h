@@ -48,6 +48,10 @@ namespace physics_core
 	// `propellantFraction` of its full load (1 = full, 0 = empty).
 	MassSummary computeMassSummary(const Ship& ship, int fromStage = 1, double propellantFraction = 1.0);
 
+	// Mass summary of a ship in flight while stage `firingStage` burns: earlier stages are gone,
+	// the firing stage's tanks hold `propellantFraction` of their load, later stages are full.
+	MassSummary computeFlightMassSummary(const Ship& ship, int firingStage, double propellantFraction);
+
 	// `referenceGravity` (m/s^2) is what thrust-to-weight is measured against: by default Earth's
 	// standard gravity. Pass the Moon's surface gravity to judge a ship lifting off from the Moon.
 	ShipStats computeShipStats(const Ship& ship, double referenceGravity = kStandardGravity);

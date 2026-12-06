@@ -76,4 +76,35 @@ namespace physics_core
 	{
 		double m[3][3] = {{0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}, {0.0, 0.0, 0.0}};
 	};
+
+	constexpr Vec3 operator*(const Mat3& a, Vec3 v)
+	{
+		return {a.m[0][0] * v.x + a.m[0][1] * v.y + a.m[0][2] * v.z,
+		        a.m[1][0] * v.x + a.m[1][1] * v.y + a.m[1][2] * v.z,
+		        a.m[2][0] * v.x + a.m[2][1] * v.y + a.m[2][2] * v.z};
+	}
+
+	constexpr double determinant(const Mat3& a)
+	{
+		return a.m[0][0] * (a.m[1][1] * a.m[2][2] - a.m[1][2] * a.m[2][1])
+		     - a.m[0][1] * (a.m[1][0] * a.m[2][2] - a.m[1][2] * a.m[2][0])
+		     + a.m[0][2] * (a.m[1][0] * a.m[2][1] - a.m[1][1] * a.m[2][0]);
+	}
+
+	// Inverse of a matrix whose determinant is not zero.
+	constexpr Mat3 inverse(const Mat3& a)
+	{
+		const double d = determinant(a);
+		Mat3 r;
+		r.m[0][0] = (a.m[1][1] * a.m[2][2] - a.m[1][2] * a.m[2][1]) / d;
+		r.m[0][1] = (a.m[0][2] * a.m[2][1] - a.m[0][1] * a.m[2][2]) / d;
+		r.m[0][2] = (a.m[0][1] * a.m[1][2] - a.m[0][2] * a.m[1][1]) / d;
+		r.m[1][0] = (a.m[1][2] * a.m[2][0] - a.m[1][0] * a.m[2][2]) / d;
+		r.m[1][1] = (a.m[0][0] * a.m[2][2] - a.m[0][2] * a.m[2][0]) / d;
+		r.m[1][2] = (a.m[0][2] * a.m[1][0] - a.m[0][0] * a.m[1][2]) / d;
+		r.m[2][0] = (a.m[1][0] * a.m[2][1] - a.m[1][1] * a.m[2][0]) / d;
+		r.m[2][1] = (a.m[0][1] * a.m[2][0] - a.m[0][0] * a.m[2][1]) / d;
+		r.m[2][2] = (a.m[0][0] * a.m[1][1] - a.m[0][1] * a.m[1][0]) / d;
+		return r;
+	}
 }

@@ -2,19 +2,27 @@
 
 // RigidBody: the TRUE state of one ship, and the rules for how it moves.
 //
-// Step 2 scope: one ship, one gravitating body fixed at the world origin, one engine pushing
-// straight through the centre of mass. Gimbals and off-centre thrust (torque from engines) arrive
-// in step 5; mass properties computed from parts arrive in step 3.
+// One ship and one gravitating body fixed at the world origin. A Simulation can be built two ways:
+//   - from a simple config: one fixed engine pushing straight through the centre of mass, with a
+//     constant resistance to turning (used by the basic tests);
+//   - from a Ship (a list of parts): every engine pushes at its real position and can swivel, and
+//     mass, balance point and resistance to turning are recomputed as the tanks drain.
 //
 // Conventions
 //   World frame: inertial (not rotating), origin at the centre of the gravitating body.
 //   Body frame:  fixed to the ship, origin at its centre of mass, +X pointing out of the nose.
-//                The engine pushes the ship along body +X.
+//                A ship built from parts keeps the axes of its ship file, moved to the
+//                centre of mass.
 //   Units:       metres, kilograms, seconds, newtons, radians.
+#include "physics_core/gimbal.h"
 #include "physics_core/math.h"
+#include "physics_core/ship.h"
+#include "physics_core/ship_stats.h"
 #include "physics_core/version.h"
 
+#include <cstddef>
 #include <cstdint>
+#include <vector>
 
 namespace physics_core
 {
@@ -67,16 +75,38 @@ namespace physics_core
 		Engine engine;
 	};
 
+	// What the flight computer (or a test) asks of the ship for one time step.
+	struct ControlInput
+	{
+		double throttle = 0.0; // 0 (off) to 1 (full)
+		// Requested swivel angles, rad, sent to every engine. See gimbal.h for the directions.
+		// The engines get there only as fast and as far as their actuators allow.
+		double gimbalY = 0.0;
+		double gimbalZ = 0.0;
+	};
+
+	struct ShipSimulationConfig
+	{
+		double timeStep = kDefaultTimeStepSeconds; // s, fixed
+		double gravitationalParameter = 0.0;       // m^3/s^2 of the body at the origin; 0 = none
+		int firingStage = 1;                       // earlier stages are treated as already dropped
+	};
+
 	// One ship flying. Holds no global state: two Simulations never affect each other.
 	class Simulation
 	{
 	public:
 		Simulation(const SimulationConfig& config, const RigidBodyState& initialState);
 
+		// Fly a ship built from parts. `initialState.position` is the ship's centre of mass, and
+		// `initialState.propellantMass` is ignored: the firing stage starts with full tanks.
+		Simulation(const Ship& ship, const ShipSimulationConfig& config, const RigidBodyState& initialState);
+
 		// Advance exactly one fixed time step.
 		//   throttle: 0 (off) to 1 (full); values outside are clamped.
 		//   loads:    extra force and torque held constant over the step.
 		void step(double throttle, const ExternalLoads& loads = {});
+		void step(const ControlInput& input, const ExternalLoads& loads = {});
 
 		const RigidBodyState& state() const { return m_state; }
 		const SimulationConfig& config() const { return m_config; }
@@ -84,12 +114,33 @@ namespace physics_core
 		std::int64_t stepCount() const { return m_stepCount; }
 		// Elapsed time, computed from the step count so it never accumulates rounding error.
 		double time() const { return static_cast<double>(m_stepCount) * m_config.timeStep; }
-		double totalMass() const { return m_config.mass.dryMass + m_state.propellantMass; }
+		double totalMass() const { return m_dryMass + m_state.propellantMass; }
 		// Thrust actually delivered during the most recent step, N (0 once the tanks are empty).
 		double lastThrust() const { return m_lastThrust; }
 
+		// Mass, balance point (ship frame) and resistance to turning right now.
+		MassSummary massSummary() const;
+		// Engines of the firing stage, and where each nozzle is actually pointing.
+		std::size_t engineCount() const { return m_engines.size(); }
+		const GimbalActuator& gimbal(std::size_t engineIndex) const { return m_engines[engineIndex].actuator; }
+
 	private:
+		struct EngineUnit
+		{
+			Vec3 position;      // m, ship frame
+			Quat orientation;   // engine frame -> ship frame
+			double maxThrust = 0.0;
+			double specificImpulse = 1.0;
+			GimbalActuator actuator;
+		};
+
 		SimulationConfig m_config;
+		bool m_fromShip = false;
+		Ship m_ship;
+		int m_firingStage = 1;
+		double m_dryMass = 0.0;          // kg: everything on board except the firing stage's propellant
+		double m_fullPropellant = 0.0;   // kg in the firing stage's tanks when full
+		std::vector<EngineUnit> m_engines;
 		RigidBodyState m_state;
 		std::int64_t m_stepCount = 0;
 		double m_lastThrust = 0.0;

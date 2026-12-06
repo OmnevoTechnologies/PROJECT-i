@@ -12,9 +12,9 @@ The game's step B3 (plugging in the core) waits until steps 2–4 pass and the o
 | 1 | Project setup: folders, CMake, doctest, git, README, ROADMAP.md, CLAUDE.md | Done |
 | 2 | RigidBody + thrust + gravity. Mass drops as propellant burns. Stable integrator. Test: a ship with no thrust falls at about 9.81 m/s² near the surface. | Done |
 | 3 | Design stats: total mass, dry mass, thrust-to-weight, centre of mass, moment of inertia, delta-v per stage. First version of the ship JSON format. | Done |
-| 4 | Validation: compare the sim with the exact rocket equation and with published figures for at least one well-documented real rocket (sources cited). Plain-language report. | Built |
-| 5 | Gimballed engine actuator with limits; torque from offset or tilted thrust. | Next |
-| 6 | PD controller with perfect sensors holding the ship vertical through a full burn. | Planned |
+| 4 | Validation: compare the sim with the exact rocket equation and with published figures for at least one well-documented real rocket (sources cited). Plain-language report. | Done |
+| 5 | Gimballed engine actuator with limits; torque from offset or tilted thrust. | Built |
+| 6 | PD controller with perfect sensors holding the ship vertical through a full burn. | Next |
 | 7 | Wind gust, and a side-by-side test: same gust, same seed, P-only against PD. | Planned |
 | 8 | Realistic gyro model (resolution, noise, drift) and a simple estimator. Show the degradation against perfect sensors. | Planned |
 | 9 | Flight plan with phases: vertical rise, gradual pitch-over, engine cutoff. | Planned |
@@ -42,8 +42,6 @@ The game's step B3 (plugging in the core) waits until steps 2–4 pass and the o
 - "Dry mass" means everything except propellant, payload included.
 - Cross-check: the designer's stage-1 delta-v for the example ship equals what the step 2
   simulation flies (4734.96 m/s).
-- Not yet connected: the simulation still takes a fixed diagonal inertia. Feeding it the computed
-  centre of mass and inertia as the tanks drain belongs with step 5, when torque starts to matter.
 - Flight computer gains and IMU stats are not in the format yet; they are added with the steps
   that build those modules (6 and 8).
 - JSON is read with nlohmann/json 3.11.3 (MIT), kept in `third_party/` and used only inside the
@@ -59,6 +57,20 @@ The game's step B3 (plugging in the core) waits until steps 2–4 pass and the o
 | Mass, centre of mass, inertia and delta-v calculations | Rewrite in step 3 against the new ship format, reusing the tested formulas |
 | Material, propellant and planet figures | Verify and cite each one before reuse (they were written from memory) |
 | Planar flight simulation and autopilot | Not carried over: replaced by the rigid body, flight computer and flight plan |
+
+## Step 5 notes
+
+- `gimbal.h`: two-axis gimbal actuator. Range, top speed and delay are always applied; an engine
+  with no stated speed cannot move. The delay is rounded to a whole number of physics steps.
+- A `Simulation` can now be built from a `Ship`. Every engine of the firing stage pushes at its own
+  position, so tilted or off-centre thrust makes torque. Mass, centre of mass and the full inertia
+  tensor are recomputed from the parts every step as the tanks drain.
+- All engines receive the same swivel command. Roll control (engines swivelling in opposite
+  directions) is not built.
+- Simplifications: one stage fires at a time and staging events are still on the Later list; the
+  swivelling nozzle's own mass and the "jet damping" of flowing propellant are ignored.
+- Sign convention: with an engine behind the centre of mass, a positive `gimbalZ` swings the nose
+  towards -Y (a negative turn about Z). The step 6 controller must account for this.
 
 ## Notes for step 4
 

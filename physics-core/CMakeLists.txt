@@ -22,6 +22,7 @@ configure_file(
   ${CMAKE_CURRENT_BINARY_DIR}/generated/version_generated.h)
 
 add_library(physics_core STATIC
+  src/gimbal.cpp
   src/rigid_body.cpp
   src/ship.cpp
   src/ship_stats.cpp
@@ -34,6 +35,7 @@ target_include_directories(physics_core SYSTEM PRIVATE ${CMAKE_CURRENT_SOURCE_DI
 
 # Tests (doctest, a single header kept in third_party so no download is needed).
 add_executable(physics_core_tests
+  tests/test_gimbal.cpp
   tests/test_main.cpp
   tests/test_rigid_body.cpp
   tests/test_setup.cpp

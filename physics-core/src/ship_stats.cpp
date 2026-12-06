@@ -50,41 +50,58 @@ namespace physics_core
 		}
 	}
 
-	MassSummary computeMassSummary(const Ship& ship, int fromStage, double propellantFraction)
+	namespace
 	{
-		MassSummary summary;
-		Vec3 weighted;
-		for (const Part& part : ship.parts)
+		// `fill(part)` says how full each tank is (0 to 1).
+		template <typename Fill>
+		MassSummary summarise(const Ship& ship, int fromStage, Fill fill)
 		{
-			if (part.stage < fromStage) continue;
-			const double m = part.dryMass + contentsMass(part, propellantFraction);
-			summary.mass += m;
-			weighted = weighted + part.position * m;
-		}
-		if (summary.mass <= 0.0)
-		{
-			return summary;
-		}
-		summary.centreOfMass = weighted / summary.mass;
-
-		for (const Part& part : ship.parts)
-		{
-			if (part.stage < fromStage) continue;
-			const double m = part.dryMass + contentsMass(part, propellantFraction);
-			const Mat3 own = rotateInertia(cylinderInertia(m, part.length, part.radius), normalized(part.orientation));
-			// Parallel-axis theorem: a mass away from the centre of mass adds m * (d^2 - d d^T).
-			const Vec3 d = part.position - summary.centreOfMass;
-			const double dd = dot(d, d);
-			const double dv[3] = {d.x, d.y, d.z};
-			for (int i = 0; i < 3; ++i)
+			MassSummary summary;
+			Vec3 weighted;
+			for (const Part& part : ship.parts)
 			{
-				for (int j = 0; j < 3; ++j)
+				if (part.stage < fromStage) continue;
+				const double m = part.dryMass + contentsMass(part, fill(part));
+				summary.mass += m;
+				weighted = weighted + part.position * m;
+			}
+			if (summary.mass <= 0.0)
+			{
+				return summary;
+			}
+			summary.centreOfMass = weighted / summary.mass;
+
+			for (const Part& part : ship.parts)
+			{
+				if (part.stage < fromStage) continue;
+				const double m = part.dryMass + contentsMass(part, fill(part));
+				const Mat3 own = rotateInertia(cylinderInertia(m, part.length, part.radius), normalized(part.orientation));
+				// Parallel-axis theorem: a mass away from the centre of mass adds m * (d^2 - d d^T).
+				const Vec3 d = part.position - summary.centreOfMass;
+				const double dd = dot(d, d);
+				const double dv[3] = {d.x, d.y, d.z};
+				for (int i = 0; i < 3; ++i)
 				{
-					summary.inertia.m[i][j] += own.m[i][j] + m * ((i == j ? dd : 0.0) - dv[i] * dv[j]);
+					for (int j = 0; j < 3; ++j)
+					{
+						summary.inertia.m[i][j] += own.m[i][j] + m * ((i == j ? dd : 0.0) - dv[i] * dv[j]);
+					}
 				}
 			}
+			return summary;
 		}
-		return summary;
+	}
+
+	MassSummary computeMassSummary(const Ship& ship, int fromStage, double propellantFraction)
+	{
+		return summarise(ship, fromStage, [=](const Part&) { return propellantFraction; });
+	}
+
+	MassSummary computeFlightMassSummary(const Ship& ship, int firingStage, double propellantFraction)
+	{
+		return summarise(ship, firingStage, [=](const Part& part) {
+			return part.stage == firingStage ? propellantFraction : 1.0;
+		});
 	}
 
 	ShipStats computeShipStats(const Ship& ship, double referenceGravity)
