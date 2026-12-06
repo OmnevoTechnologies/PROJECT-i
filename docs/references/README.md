@@ -3,8 +3,18 @@
 Source material for PROJECT-i's research layer. `references.json` is the machine-readable
 index (for Adom); this page is the human summary. Add new sources to both.
 
-These files are kept for private research reference. Published papers and articles remain under
-their owners' copyright: link to them publicly rather than redistributing the PDFs.
+Published papers and articles remain under their owners' copyright: their PDFs are kept out of the
+repository and linked instead. NASA publications in `nasa/` are kept in the repository.
+
+## Rocket flight data (physics core validation)
+
+NASA publications, kept in full in `nasa/`. They are the sources for
+`physics-core/docs/validation-report.md`.
+
+| Source | Type | What it establishes |
+| --- | --- | --- |
+| [*Saturn V Launch Vehicle Flight Evaluation Report - AS-506 Apollo 11 Mission*](nasa/saturn-v-flight-evaluation-report-as-506-apollo-11.pdf) — NASA Marshall Space Flight Center, MPR-SAT-FE-69-9, 1969 | Primary (flight report) | Measured thrust, specific impulse, propellant flow, and vehicle mass at every event of the Apollo 11 launch. A 1969 scan: read tables from the page images, not the embedded text. |
+| [Orloff (2000), *Apollo By The Numbers*](nasa/apollo-by-the-numbers/) — NASA SP-2000-4029 | Secondary (statistical reference) | Clean tables for every Apollo mission: pad weights item by item, burn times, propellant used, orbit and translunar injection figures. Seven tables saved; the rest are [online](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/). |
 
 ## Propellantless propulsion
 

@@ -65,6 +65,8 @@ A 0.22 % difference in speed is in line with assumptions of that size.
 
 ## 4. Sources
 
+Copies of both NASA documents are kept in `docs/references/nasa/` at the top of the repository.
+
 - **[ABTN]** Orloff, R. W., *Apollo By The Numbers: A Statistical Reference*, NASA SP-2000-4029.
   Tables "Ground Ignition Weights", "Earth Orbit Data", "Launch Vehicle Propellant Use" and
   "Translunar Injection", Apollo 11 column.
