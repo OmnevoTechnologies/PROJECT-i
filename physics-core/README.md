@@ -22,8 +22,10 @@ Open "Developer PowerShell for VS" (from the Start menu), go to this folder, and
 ```
 cmake -S . -B build
 cmake --build build
-ctest --test-dir build --output-on-failure
+ctest --test-dir build -C Debug --output-on-failure
 ```
+
+(`-C Debug` is needed on Windows and harmless elsewhere.)
 
 Success looks like: `100% tests passed, 0 tests failed`.
 

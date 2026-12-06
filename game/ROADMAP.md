@@ -24,9 +24,9 @@ the owner's go-ahead).
 | --- | --- |
 | Project files (`ProjectI.uproject`, targets, config, modules) | Written. The step list calls the project "ProjectAtlas"; it was renamed PROJECT-i (`ProjectI` in code) on Nov 11. |
 | README, ROADMAP.md, CLAUDE.md | Done |
-| Unreal Engine 5.8 installed | Not confirmed. Last known: blocked by the Epic launcher's greyed-out install button. |
-| Visual Studio 2026 (or 2022 17.14+) with the C++ game workload. Epic's setup page lists both as supported for 5.8 and recommends 2026; forum reports say 5.8 project generation can also need the "MSVC v143 (14.44)" build tools component. | Not confirmed |
-| Git and Git LFS | Not confirmed |
+| Unreal Engine 5.8 installed | 5.8.4 downloading on Dec 6 (owner's screenshot). The launcher's install button works now. Awaiting the finished install. |
+| Visual Studio 2026 (or 2022 17.14+) with the C++ game workload. Epic's setup page lists both as supported for 5.8 and recommends 2026; forum reports say 5.8 project generation can also need the "MSVC v143 (14.44)" build tools component. | Done: Visual Studio Community 2026 (18.12.1) with both C++ workloads, Windows 11 SDK 10.0.26100 and the MSVC v143 14.44 build tools (Dec 6) |
+| Git and Git LFS | Done: git 2.56.1, git-lfs 3.8.1 (Dec 6) |
 | Project compiles and opens | Not done. The code has never been compiled in Unreal. |
 
 B1 can only be finished on the owner's Windows laptop.
