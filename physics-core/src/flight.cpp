@@ -58,6 +58,23 @@ namespace physics_core
 		{
 			m_lastControl = ControlInput{m_command.throttle, 0.0, 0.0};
 		}
-		m_simulation.step(m_lastControl, loads);
+		// Gusts: each pushes at its own point on the ship, so it has a lever arm about the centre
+		// of mass and twists the ship as well as shoving it.
+		ExternalLoads total = loads;
+		m_lastGustForce = {};
+		if (!m_gusts.empty())
+		{
+			const double time = m_simulation.time();
+			const Quat orientation = m_simulation.state().orientation;
+			const Vec3 centreOfMass = m_simulation.massSummary().centreOfMass;
+			for (const Gust& gust : m_gusts)
+			{
+				const Vec3 force = gustForce(gust, time);
+				m_lastGustForce = m_lastGustForce + force;
+				total.force = total.force + force;
+				total.torque = total.torque + cross(gust.point - centreOfMass, rotateInverse(orientation, force));
+			}
+		}
+		m_simulation.step(m_lastControl, total);
 	}
 }

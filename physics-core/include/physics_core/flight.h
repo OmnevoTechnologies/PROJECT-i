@@ -7,11 +7,13 @@
 // The game gives commands and reads results. It never sets the ship's attitude or swivels an
 // engine itself.
 #include "physics_core/flight_computer.h"
+#include "physics_core/gust.h"
 #include "physics_core/rigid_body.h"
 #include "physics_core/sensors.h"
 #include "physics_core/ship.h"
 
 #include <optional>
+#include <vector>
 
 namespace physics_core
 {
@@ -24,6 +26,11 @@ namespace physics_core
 
 		void setCommand(const FlightCommand& command);
 		const FlightCommand& command() const { return m_command; }
+
+		// Schedule a gust. It pushes on the ship at its own point, so it both shoves and twists.
+		void addGust(const Gust& gust) { m_gusts.push_back(gust); }
+		// Total gust force on the ship during the latest step, N, world frame.
+		Vec3 lastGustForce() const { return m_lastGustForce; }
 
 		// Advance one fixed time step. `loads` are outside pushes such as wind.
 		void step(const ExternalLoads& loads = {});
@@ -41,5 +48,7 @@ namespace physics_core
 		std::optional<FlightComputer> m_computer;
 		FlightCommand m_command;
 		ControlInput m_lastControl;
+		std::vector<Gust> m_gusts;
+		Vec3 m_lastGustForce;
 	};
 }

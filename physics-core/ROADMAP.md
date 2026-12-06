@@ -14,9 +14,9 @@ The game's step B3 (plugging in the core) waits until steps 2–4 pass and the o
 | 3 | Design stats: total mass, dry mass, thrust-to-weight, centre of mass, moment of inertia, delta-v per stage. First version of the ship JSON format. | Done |
 | 4 | Validation: compare the sim with the exact rocket equation and with published figures for at least one well-documented real rocket (sources cited). Plain-language report. | Done |
 | 5 | Gimballed engine actuator with limits; torque from offset or tilted thrust. | Done |
-| 6 | PD controller with perfect sensors holding the ship vertical through a full burn. | Built |
-| 7 | Wind gust, and a side-by-side test: same gust, same seed, P-only against PD. | Next |
-| 8 | Realistic gyro model (resolution, noise, drift) and a simple estimator. Show the degradation against perfect sensors. | Planned |
+| 6 | PD controller with perfect sensors holding the ship vertical through a full burn. | Done |
+| 7 | Wind gust, and a side-by-side test: same gust, same seed, P-only against PD. | Built |
+| 8 | Realistic gyro model (resolution, noise, drift) and a simple estimator. Show the degradation against perfect sensors. | Next |
 | 9 | Flight plan with phases: vertical rise, gradual pitch-over, engine cutoff. | Planned |
 | 10 | Telemetry bus and flight recorder, in a versioned file format. | Planned |
 | 11 | Command-line launch tool: load a ship file, fly the plan, print a table. | Planned |
@@ -87,6 +87,19 @@ The game's step B3 (plugging in the core) waits until steps 2–4 pass and the o
   degrees above). Add the I term if a later step needs it removed.
 - Ship format is now version 2 (gains on the flight computer part). Version 1 files still load.
 - Not built: roll control, throttle control, more than one sensor.
+
+## Step 7 notes
+
+- `gust.h`: a gust is a force at a point on the ship with a smooth one-minus-cosine shape. With no
+  atmosphere model it is given in newtons, not as a wind speed; that changes with the atmosphere
+  work.
+- `makeGust(seed, range)` draws a gust from a seed using SplitMix64, so results are identical on
+  every compiler. `Flight::addGust` schedules gusts; this is the hook for the game's gust button.
+- Side-by-side result (seed 7: a 56 kN gust at the nose for 2 s, 24 s into the flight, example
+  ship): PD peaks at 2.4 degrees and is steady again 2.8 s after the gust. P-only never settles:
+  the swing grows until the ship tumbles past 150 degrees.
+- Why P-only grows instead of just swinging: the gimbal's delay and limited speed make each
+  correction arrive late, which feeds the swing. The D term is what removes that energy.
 
 ## Notes for step 4
 
