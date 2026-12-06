@@ -50,12 +50,12 @@ ctest --test-dir build/ShipCoreTests --output-on-failure
 ./build/ShipCoreTests/shipcore_demo
 ```
 
-On Windows, run the same commands in a "Developer PowerShell for VS 2022"; the demo is at
+On Windows, run the same commands in a "Developer PowerShell for VS"; the demo is at
 `build\ShipCoreTests\Debug\shipcore_demo.exe`.
 
 ## Open in Unreal (Windows)
 
-1. Install **Unreal Engine 5.8** from the Epic Games Launcher, and **Visual Studio 2022** with the
+1. Install **Unreal Engine 5.8** from the Epic Games Launcher, and **Visual Studio 2026** (or 2022 version 17.14 or later) with the
    "Game development with C++" workload.
 2. Install Git LFS once: `git lfs install` (Unreal assets are stored with LFS).
 3. Right-click `ProjectI.uproject` → **Generate Visual Studio project files**.

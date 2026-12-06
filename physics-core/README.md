@@ -9,7 +9,7 @@ can be built and tested on any computer.
 
 ## What you need (Windows)
 
-- **Visual Studio 2022** with the "Desktop development with C++" or "Game development with C++"
+- **Visual Studio 2026** (or 2022 version 17.14 or later) with the "Desktop development with C++" or "Game development with C++"
   workload (this provides the compiler and CMake).
 - **Git**.
 
@@ -17,7 +17,7 @@ Unreal Engine is *not* needed for this folder.
 
 ## Build and run the tests
 
-Open "Developer PowerShell for VS 2022", go to this folder, and run:
+Open "Developer PowerShell for VS" (from the Start menu), go to this folder, and run:
 
 ```
 cmake -S . -B build

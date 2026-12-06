@@ -10,7 +10,7 @@ the owner's go-ahead).
 
 | # | Step | Status |
 | --- | --- | --- |
-| B1 | Install check and empty project: confirm the Unreal Engine 5 version, Visual Studio 2022 with the C++ game workload, and git. A C++ project that compiles and opens. README, ROADMAP.md, CLAUDE.md. | Partly — see below |
+| B1 | Install check and empty project: confirm the Unreal Engine 5 version, Visual Studio (2026, or 2022 version 17.14 or later) with the C++ game workload, and git. A C++ project that compiles and opens. README, ROADMAP.md, CLAUDE.md. | Partly — see below |
 | B2 | The hangar: a tall high-bay building sized for a ~120 m rocket, blocked out with basic shapes, lighting, a build pad in the centre, and a first-person character to walk around inside it. | Planned |
 | B3 | Plug in the physics core with the unit-converting adapter. Prove it with a test object falling under the core's gravity. | Gated: do not start until the owner says the core's tests pass |
 | B4 | Ship designer v1: stack parts on the build pad (engines, tanks, payload bay, nose). Add, remove, reorder. Save and load in the shared ship format. | Planned |
@@ -25,7 +25,7 @@ the owner's go-ahead).
 | Project files (`ProjectI.uproject`, targets, config, modules) | Written. The step list calls the project "ProjectAtlas"; it was renamed PROJECT-i (`ProjectI` in code) on Nov 11. |
 | README, ROADMAP.md, CLAUDE.md | Done |
 | Unreal Engine 5.8 installed | Not confirmed. Last known: blocked by the Epic launcher's greyed-out install button. |
-| Visual Studio 2022 with the C++ game workload | Not confirmed |
+| Visual Studio 2026 (or 2022 17.14+) with the C++ game workload. Epic's setup page lists both as supported for 5.8 and recommends 2026; forum reports say 5.8 project generation can also need the "MSVC v143 (14.44)" build tools component. | Not confirmed |
 | Git and Git LFS | Not confirmed |
 | Project compiles and opens | Not done. The code has never been compiled in Unreal. |
 
