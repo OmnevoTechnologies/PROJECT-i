@@ -162,6 +162,72 @@
       ],
       "notes": "Covers every Apollo mission, so the same tables can validate against other flights.",
       "game_use": "Validation source for the physics core. Tables saved: Key Facts (2 pages), Ground Ignition Weights, Ascent Data, Earth Orbit Data, Launch Vehicle Propellant Use (Apollo 11 to 14), Translunar Injection."
+    },
+    {
+      "id": "nasa-2023-moxie-completes-mission",
+      "file": null,
+      "url": "https://www.nasa.gov/missions/mars-2020-perseverance/nasas-oxygen-generating-experiment-moxie-completes-mars-mission/",
+      "type": "press-release",
+      "primary_source": true,
+      "title": "NASA's Oxygen-Generating Experiment MOXIE Completes Mars Mission",
+      "authors": [
+        "NASA / JPL"
+      ],
+      "institution": "NASA",
+      "venue": "nasa.gov",
+      "date": "2023-09-06",
+      "rights": "Linked, not copied.",
+      "topics": [
+        "mars",
+        "in-situ-resource-utilization",
+        "oxygen-production",
+        "life-support"
+      ],
+      "research_tracks": [
+        "living-off-the-land"
+      ],
+      "key_findings": [
+        "MOXIE on the Perseverance rover generated a total of 122 grams of oxygen from Mars' carbon dioxide atmosphere.",
+        "Its 16th and last run, on 7 August 2023, made 9.8 grams.",
+        "At its most efficient it produced 12 grams of oxygen an hour at 98% purity or better, twice NASA's original goal."
+      ],
+      "notes": "Figures confirmed through a web search of NASA's release; the page itself was not opened.",
+      "game_use": "Baseline for an oxygen-from-atmosphere base module. See docs/game-ideas.md, idea 1."
+    },
+    {
+      "id": "press-2026-china-plasma-mars-oxygen",
+      "file": null,
+      "url": "https://gasworld.com/story/china-explores-plasma-based-route-to-oxygen-production-from-co2-on-mars/2265226.article/",
+      "type": "news",
+      "primary_source": false,
+      "title": "China explores plasma-based route to oxygen production from CO2 on Mars (and related coverage)",
+      "authors": [
+        "Gasworld",
+        "South China Morning Post",
+        "Newsweek",
+        "TRT World"
+      ],
+      "institution": "Reporting on the Deep Space Exploration Laboratory, Hefei",
+      "venue": "press",
+      "date": "2026-11",
+      "rights": "Linked, not copied.",
+      "topics": [
+        "mars",
+        "in-situ-resource-utilization",
+        "oxygen-production",
+        "plasma",
+        "unverified-claim"
+      ],
+      "research_tracks": [
+        "living-off-the-land"
+      ],
+      "key_findings": [
+        "Lab prototype uses electron cyclotron resonance: microwaves plus a magnetic field make a plasma that breaks apart CO2 in a chamber about 50 mm in diameter, at low temperature.",
+        "Press reports say it split more than half of the CO2 fed in, and transferred more than 95% of microwave energy into the plasma (energy delivery, not oxygen output).",
+        "No confirmed oxygen production rate; oxygen separation and recovery still to be developed; not tested on Mars."
+      ],
+      "notes": "Press coverage only. The original paper was not found. The owner first saw this as an Instagram post whose picture is a concept illustration.",
+      "game_use": "Candidate researchable upgrade to the oxygen module, pending a primary source. See docs/game-ideas.md, idea 1."
     }
   ]
 }

@@ -6,7 +6,7 @@ One repository holding everything for PROJECT-i, a real-physics space game: Sol 
 | --- | --- | --- |
 | `physics-core/` | The flight physics, as a standalone C++ library with no dependency on Unreal. A sealed box: a ship description and control inputs go in, the next moment of flight comes out. | `physics-core/README.md` |
 | `game/` | The Unreal Engine 5.8 game: hangar, ship designer, stats, flight. Does no flight maths of its own. | `game/README.md` |
-| `docs/` | Material shared by both: research references. | `docs/references/README.md` |
+| `docs/` | Material shared by both: research references, and the game ideas inbox (`docs/game-ideas.md`). | `docs/references/README.md` |
 
 Each of `physics-core/` and `game/` has its own `CLAUDE.md` (rules), `ROADMAP.md` (plan and status)
 and `README.md` (how to build and check). `CLAUDE.md` at this level holds the rules common to both.

@@ -16,6 +16,15 @@ NASA publications, kept in full in `nasa/`. They are the sources for
 | [*Saturn V Launch Vehicle Flight Evaluation Report - AS-506 Apollo 11 Mission*](nasa/saturn-v-flight-evaluation-report-as-506-apollo-11.pdf) — NASA Marshall Space Flight Center, MPR-SAT-FE-69-9, 1969 | Primary (flight report) | Measured thrust, specific impulse, propellant flow, and vehicle mass at every event of the Apollo 11 launch. A 1969 scan: read tables from the page images, not the embedded text. |
 | [Orloff (2000), *Apollo By The Numbers*](nasa/apollo-by-the-numbers/) — NASA SP-2000-4029 | Secondary (statistical reference) | Clean tables for every Apollo mission: pad weights item by item, burn times, propellant used, orbit and translunar injection figures. Seven tables saved; the rest are [online](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/). |
 
+## Living off the land (oxygen from Mars' air)
+
+Linked, not copied. Background for idea 1 in `../game-ideas.md`.
+
+| Source | Type | What it establishes |
+| --- | --- | --- |
+| [NASA (2023), *NASA's Oxygen-Generating Experiment MOXIE Completes Mars Mission*](https://www.nasa.gov/missions/mars-2020-perseverance/nasas-oxygen-generating-experiment-moxie-completes-mars-mission/) | Primary (press release) | Oxygen has been made from Mars' air on Mars: 122 g in total, at best 12 g an hour at 98 % purity or better. |
+| [Gasworld (2026), *China explores plasma-based route to oxygen production from CO2 on Mars*](https://gasworld.com/story/china-explores-plasma-based-route-to-oxygen-production-from-co2-on-mars/2265226.article/), with SCMP, Newsweek and TRT World coverage | Secondary (news) | A Chinese lab prototype splits CO2 with microwave plasma at low temperature. No oxygen production rate confirmed; paper not found. |
+
 ## Propellantless propulsion
 
 | Source | Type | What it establishes |

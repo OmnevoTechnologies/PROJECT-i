@@ -63,3 +63,4 @@ B1 can only be finished on the owner's Windows laptop.
 - Engine workbench UI: build an engine from sub-components.
 - Save and share ship designs; feed designs and flights to Adom.
 - Moon base, shared online world, warp and propulsion labs (see the design doc).
+- Ideas the owner has asked to keep, not yet scheduled: `../docs/game-ideas.md`.
