@@ -38,7 +38,8 @@ add_executable(physics_core_tests
   tests/test_rigid_body.cpp
   tests/test_setup.cpp
   tests/test_ship.cpp
-  tests/test_ship_stats.cpp)
+  tests/test_ship_stats.cpp
+  tests/test_validation_saturn_v.cpp)
 target_link_libraries(physics_core_tests PRIVATE physics_core)
 target_compile_definitions(physics_core_tests PRIVATE PHYSICS_CORE_EXAMPLES_DIR="${CMAKE_CURRENT_SOURCE_DIR}/examples")
 target_include_directories(physics_core_tests SYSTEM PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/third_party/doctest)

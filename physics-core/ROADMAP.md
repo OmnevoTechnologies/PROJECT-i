@@ -11,9 +11,9 @@ The game's step B3 (plugging in the core) waits until steps 2–4 pass and the o
 | --- | --- | --- |
 | 1 | Project setup: folders, CMake, doctest, git, README, ROADMAP.md, CLAUDE.md | Done |
 | 2 | RigidBody + thrust + gravity. Mass drops as propellant burns. Stable integrator. Test: a ship with no thrust falls at about 9.81 m/s² near the surface. | Done |
-| 3 | Design stats: total mass, dry mass, thrust-to-weight, centre of mass, moment of inertia, delta-v per stage. First version of the ship JSON format. | Built |
-| 4 | Validation: compare the sim with the exact rocket equation and with published figures for at least one well-documented real rocket (sources cited). Plain-language report. | Next |
-| 5 | Gimballed engine actuator with limits; torque from offset or tilted thrust. | Planned |
+| 3 | Design stats: total mass, dry mass, thrust-to-weight, centre of mass, moment of inertia, delta-v per stage. First version of the ship JSON format. | Done |
+| 4 | Validation: compare the sim with the exact rocket equation and with published figures for at least one well-documented real rocket (sources cited). Plain-language report. | Built |
+| 5 | Gimballed engine actuator with limits; torque from offset or tilted thrust. | Next |
 | 6 | PD controller with perfect sensors holding the ship vertical through a full burn. | Planned |
 | 7 | Wind gust, and a side-by-side test: same gust, same seed, P-only against PD. | Planned |
 | 8 | Realistic gyro model (resolution, noise, drift) and a simple estimator. Show the degradation against perfect sensors. | Planned |
@@ -61,6 +61,9 @@ The game's step B3 (plugging in the core) waits until steps 2–4 pass and the o
 | Planar flight simulation and autopilot | Not carried over: replaced by the rigid body, flight computer and flight plan |
 
 ## Notes for step 4
+
+Report: `docs/validation-report.md`. Real rocket: the Apollo 11 Saturn V, from two NASA documents.
+The third stage's burn towards the Moon, flown in the core, ends within 0.22 % of NASA's speed.
 
 Until air drag exists (see Later), a real rocket can only be checked on mass and delta-v figures,
 not on its flight path.
