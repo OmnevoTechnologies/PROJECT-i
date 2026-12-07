@@ -19,7 +19,10 @@ public class ProjectIDesigner : ModuleRules
 
 		PrivateDependencyModuleNames.AddRange(new string[]
 		{
+			"InputCore",
 			"Json",
+			"Slate",
+			"SlateCore",
 		});
 
 		// Calls into the physics core library, which can report errors as C++ exceptions.
