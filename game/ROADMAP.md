@@ -44,8 +44,8 @@ Brief: `docs/b2-hangar.md`.
 | Unreal MCP plugin enabled, so a Claude session on the laptop can drive the editor | Done (Dec 7): Unreal MCP and EditorToolset enabled, server starts on 127.0.0.1:8000, `game/.mcp.json` generated |
 | A Claude session on the laptop connected to the editor | Done (Dec 6): a local session drives the editor through the server at 127.0.0.1:8000. The session was started in the repository root, so it calls the server directly over HTTP instead of loading `game/.mcp.json`; starting the session in `game/` loads the tools natively. |
 | Stage 1: level, floor, walls, roof, door opening | Done (Dec 6), owner confirmed. `/Game/Maps/Hangar`, made from the Basic template (its floor removed; sun, sky, fog kept for stage 3). Pieces are in the Outliner folder Hangar/Shell. Added a 1 km ground slab outside, 10 cm below the hangar floor, so the player can walk out of the door. |
-| Stage 2: build pad, stand-in rocket, player start | Next |
-| Stage 3: lighting | Not started |
+| Stage 2: build pad, stand-in rocket, player start | Done (Dec 6), owner confirmed. Orange pad (`MI_BuildPad`), grey-blue stand-in rocket `StandInRocket_RemoveAtB4` (`MI_StandInRocket`), both in Outliner folder Hangar/BuildPad. Player start at x = -30 m facing the pad. |
+| Stage 3: lighting | Next |
 | Stage 4: startup and default maps, Play test | Not started |
 
 ## How the physics-core plan changes these steps
