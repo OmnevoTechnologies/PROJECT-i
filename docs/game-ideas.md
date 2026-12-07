@@ -205,7 +205,7 @@ science, terraforming cannot be something that finishes quickly with 2050 techno
 | How is time handled? | **A real long-running project,** measured in months or years of real play |
 | Which era? | **Sol era** (confirmed by the owner, 8 Dec 2026) |
 
-**What "public design specs" means here (Claude's reading, to be confirmed).** The enclosure is
+**What "public design specs" means here (confirmed by the owner, 8 Dec 2026).** The enclosure is
 not built by one player clicking a button. It is broken into published specifications: each
 states what is needed (for example a roof section of a given span, a pressure wall, an air plant
 of a given output) and the numbers it must meet. Every player on the server can read them. Any
