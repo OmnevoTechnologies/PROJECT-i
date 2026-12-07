@@ -13,7 +13,7 @@ the owner's go-ahead).
 | B1 | Install check and empty project: confirm the Unreal Engine 5 version, Visual Studio (2026, or 2022 version 17.14 or later) with the C++ game workload, and git. A C++ project that compiles and opens. README, ROADMAP.md, CLAUDE.md. | Done (Dec 7) |
 | B2 | The hangar: a tall high-bay building sized for a ~120 m rocket, blocked out with basic shapes, lighting, a build pad in the centre, and a first-person character to walk around inside it. | Done (Dec 6) |
 | B3 | Plug in the physics core with the unit-converting adapter. Prove it with a test object falling under the core's gravity. | Done (Dec 7) |
-| B4 | Ship designer v1: stack parts on the build pad (engines, tanks, payload bay, nose). Add, remove, reorder. Save and load in the shared ship format. | Planned |
+| B4 | Ship designer v1: stack parts on the build pad (engines, tanks, payload bay, nose). Add, remove, reorder. Save and load in the shared ship format. | In progress (started Dec 7) |
 | B5 | Live stats panel: mass, thrust-to-weight and delta-v from the core, updating during building. | Planned |
 | B6 | Roll out and launch: open the hangar doors, move to a pad, throttle up, the physics core drives the flight, every flight recorded. | Planned |
 | B7 | Visual pass: gritty "used future" materials, lighting, atmosphere. | Planned |
@@ -63,7 +63,19 @@ Brief: `docs/b3-physics-adapter.md`.
 | 4. Test drop in the hangar | Done (Dec 7), owner watched it in Play. `AProjectIPhysicsTestDrop` (`PhysicsCoreTestDrop_B3` in Hangar/Tests, 100 m up, 15 m beside the pad) is moved only by the core at 400 Hz fixed steps. Measured: lands after 4.520 s at 44.29 m/s; expected from the core's gravity at the floor (9.798 m/s²) 4.518 s and 44.27 m/s, the difference being the last 1/400 s step. Shows time, height and speed on screen. Remove at B4 or later with the stand-in rocket. |
 | 5. Remove ShipCore and its wrapper classes | Done (Dec 7), owner confirmed Play still works. Removed `Source/ShipCore`, `Tests/ShipCoreTests`, the test flight pawn, ship design component, catalog helpers, ship types and the unused old `ProjectIGameMode` (it only spawned the test flight pawn). Last version in commit `3371d69`. Game compiles; adapter tests pass. |
 
-B3 is finished. Next is B4, the ship designer.
+B3 is finished.
+
+## B4 status
+
+Brief: `docs/b4-ship-designer.md`.
+
+| Stage | State |
+| --- | --- |
+| Plan | Agreed (Dec 7). Owner chose made-up test parts for the catalogue (the core's example ship parts, labelled made-up; real cited parts later) and a console in the hangar opened with E. |
+| 1. Catalogue and ship conversion | Next |
+| 2. Ship on the pad | Not started |
+| 3. Designer console and panel | Not started |
+| 4. Save and load | Not started |
 
 ## How the physics-core plan changes these steps
 
