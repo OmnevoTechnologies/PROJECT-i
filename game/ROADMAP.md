@@ -60,8 +60,8 @@ Brief: `docs/b3-physics-adapter.md`.
 | 1. Build script `Tools/BuildPhysicsCore.bat` | Done (Dec 7), owner ran it: builds `physics_core.lib` with MSVC 14.44 (the compiler Unreal uses), `/fp:strict`, Release `/MD`, into `ThirdParty/PhysicsCore/Win64/` (ignored by git). Re-run whenever the physics core changes. |
 | 2. `ProjectIPhysics` module linked in | Done (Dec 7), owner confirmed: the game compiles, the editor opens, and the log shows "Physics core 0.1.0 linked (physics rate 400 Hz)". Exceptions are on in this module only. |
 | 3. Adapter and conversion tests | Done (Dec 7), owner confirmed: `ProjectIPhysicsAdapter` converts cm/m, degrees/radians, the Y-axis flip (handedness), the hangar origin on the core's Earth surface, and rotations. Five automation tests (`ProjectI.Physics.Adapter.*`) pass; a deliberately broken rotation made the rotation test fail. Run them in the editor: Tools > Session Frontend > Automation. |
-| 4. Test drop in the hangar | Next |
-| 5. Remove ShipCore and its wrapper classes | Not started |
+| 4. Test drop in the hangar | Done (Dec 7), owner watched it in Play. `AProjectIPhysicsTestDrop` (`PhysicsCoreTestDrop_B3` in Hangar/Tests, 100 m up, 15 m beside the pad) is moved only by the core at 400 Hz fixed steps. Measured: lands after 4.520 s at 44.29 m/s; expected from the core's gravity at the floor (9.798 m/s²) 4.518 s and 44.27 m/s, the difference being the last 1/400 s step. Shows time, height and speed on screen. Remove at B4 or later with the stand-in rocket. |
+| 5. Remove ShipCore and its wrapper classes | Next |
 
 ## How the physics-core plan changes these steps
 
