@@ -123,16 +123,34 @@ Earth's, because of the atmosphere (or lack of it) and the kinds of ship that ca
   fabricate, what it stores, whether ships launch from it), so new sites are added without new code.
 - **Nothing in B1 to B7 has to be rebuilt.** The B2 hangar stays as the Earth stack hangar.
 
-**Open questions for the owner.**
+**Decisions (owner, 8 Dec 2026).**
 
-1. Is the factory joined to the tall hangar or separate, with transport between them?
-2. Does the player build and run the factory, or is it scenery at first with only the stacking
-   being playable?
-3. Do components take time and resources to fabricate, or are they available at once in the
-   first version?
-4. Where does this sit in the step order: after B7, or should a first inventory area be added
-   around B4 when the designer arrives?
-5. Which comes first after Earth: the Moon site or the open-air arena?
+| Question | Decision |
+| --- | --- |
+| Factory joined or separate? | **Joined** to the tall hangar |
+| Does the player run the factory? | **Yes.** The player builds and runs it |
+| Do components take time and resources? | **Yes.** But some are available from the start: the game begins in the year **2050**, so technology that exists by then does not have to be discovered. Advanced technology (quantum entanglement, for example) is not available at the start and is worked towards |
+| Where in the step order? | **After B7** |
+| What comes after Earth? | **The Moon site** |
+| Moon | No atmosphere, and none can be made: **everything is enclosed** |
+| Mars | Open-air sites are possible, with the breathing mask that turns carbon dioxide into oxygen (idea 1) |
 
-**Status:** noted only. The owner plans to start working this into the design the evening of
-8 Dec 2026. Nothing here is scheduled or built.
+**One point to settle on Mars (raised by Claude, not yet answered by the owner).** The mask in the
+Instagram post is concept art; the real device is a lab reactor (see idea 1). And a mask alone
+would not be enough on the real Mars: the problem is pressure as well as oxygen. Mars' surface
+pressure is 6.36 millibars (NASA Mars Fact Sheet), under 1 % of Earth's, which is far too low for
+an unprotected body whatever is being breathed. Real crews would need a pressure suit. Two ways
+to go:
+
+- **Stay real (Claude's recommendation):** on Mars, people wear a light pressure suit with the
+  oxygen-from-CO2 unit built in. "Open air" then means unroofed sites, which is what the owner's
+  open-air arena is; the ships do not need air. This keeps the project's rule that the game never
+  misstates real science.
+- **Declare it game technology:** a mask that also solves pressure, presented openly as invented
+  2050-plus tech, not as something that exists.
+
+The exact pressure below which a suit is needed (the "Armstrong limit") has not been looked up and
+cited yet.
+
+**Status:** decisions recorded; placed after B7 on the game roadmap. Not yet broken into steps,
+and nothing is built.

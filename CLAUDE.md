@@ -19,6 +19,8 @@ Two workstreams share this repository: `physics-core/` and `game/`. Read this fi
   "ProjectAtlas"; those mean this project.
 - In code, where a hyphen is not allowed, use `ProjectI`.
 - The AI core is **Adom**; the company is **Omnevo**.
+- The game's story starts in the year **2050** (owner, Dec 8). Technology that exists by then is
+  available from the start; more advanced technology is researched in play.
 
 ## Rules that span both halves
 

@@ -72,6 +72,19 @@ B2 is finished. B3 stays gated until the owner says the physics core tests pass.
 - The engine workbench idea (injector, chamber, nozzle, pump) becomes a layer that calculates the
   thrust and specific impulse written into the ship file's engine parts.
 
+## After B7 (decided by the owner on Dec 8; not yet broken into steps)
+
+Details and the owner's wording are in idea 3 of `../docs/game-ideas.md`.
+
+1. **Factory joined to the tall hangar.** Bigger, longer and flatter than the hangar. The player
+   builds and runs it. Components are fabricated there, held in inventory storage, then stacked in
+   the hangar.
+2. **Components take time and resources**, but the game starts in the year 2050, so technology
+   that exists by then is available from the start. Advanced technology is researched.
+3. **The Moon site** comes after Earth. No atmosphere: everything is enclosed.
+4. **Mars** later: open-air sites. Whether people there need a pressure suit or only a mask is an
+   open point (see the idea note).
+
 ## Later (do not build yet)
 
 - Test flight with a "gust" button.
