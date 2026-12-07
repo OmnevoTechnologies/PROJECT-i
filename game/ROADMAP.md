@@ -11,7 +11,7 @@ the owner's go-ahead).
 | # | Step | Status |
 | --- | --- | --- |
 | B1 | Install check and empty project: confirm the Unreal Engine 5 version, Visual Studio (2026, or 2022 version 17.14 or later) with the C++ game workload, and git. A C++ project that compiles and opens. README, ROADMAP.md, CLAUDE.md. | Done (Dec 7) |
-| B2 | The hangar: a tall high-bay building sized for a ~120 m rocket, blocked out with basic shapes, lighting, a build pad in the centre, and a first-person character to walk around inside it. | Next |
+| B2 | The hangar: a tall high-bay building sized for a ~120 m rocket, blocked out with basic shapes, lighting, a build pad in the centre, and a first-person character to walk around inside it. | Done (Dec 6) |
 | B3 | Plug in the physics core with the unit-converting adapter. Prove it with a test object falling under the core's gravity. | Gated: do not start until the owner says the core's tests pass |
 | B4 | Ship designer v1: stack parts on the build pad (engines, tanks, payload bay, nose). Add, remove, reorder. Save and load in the shared ship format. | Planned |
 | B5 | Live stats panel: mass, thrust-to-weight and delta-v from the core, updating during building. | Planned |
@@ -39,14 +39,16 @@ Brief: `docs/b2-hangar.md`.
 
 | Item | State |
 | --- | --- |
-| First-person character (`ProjectIFirstPersonCharacter`) and `ProjectIHangarGameMode`, in C++ | Compiles (Dec 7). Not yet tried in Play by the owner. |
+| First-person character (`ProjectIFirstPersonCharacter`) and `ProjectIHangarGameMode`, in C++ | Done: compiles, and the owner walked the hangar in Play (Dec 6): W A S D, mouse, Space and Shift all work. |
 | Hangar game mode set as the project default | Done in `Config/DefaultEngine.ini` |
 | Unreal MCP plugin enabled, so a Claude session on the laptop can drive the editor | Done (Dec 7): Unreal MCP and EditorToolset enabled, server starts on 127.0.0.1:8000, `game/.mcp.json` generated |
 | A Claude session on the laptop connected to the editor | Done (Dec 6): a local session drives the editor through the server at 127.0.0.1:8000. The session was started in the repository root, so it calls the server directly over HTTP instead of loading `game/.mcp.json`; starting the session in `game/` loads the tools natively. |
 | Stage 1: level, floor, walls, roof, door opening | Done (Dec 6), owner confirmed. `/Game/Maps/Hangar`, made from the Basic template (its floor removed; sun, sky, fog kept for stage 3). Pieces are in the Outliner folder Hangar/Shell. Added a 1 km ground slab outside, 10 cm below the hangar floor, so the player can walk out of the door. |
 | Stage 2: build pad, stand-in rocket, player start | Done (Dec 6), owner confirmed. Orange pad (`MI_BuildPad`), grey-blue stand-in rocket `StandInRocket_RemoveAtB4` (`MI_StandInRocket`), both in Outliner folder Hangar/BuildPad. Player start at x = -30 m facing the pad. |
 | Stage 3: lighting | Done (Dec 6), owner confirmed. Sun aimed in through the door (pitch -35, yaw 180). Nine ceiling point lights, 3 x 3 grid 30 m apart at 145 m, attenuation 160 m, 800 cd each (a game lighting choice balanced against the template's sun, not a real-world figure). Faint shadow artefacts on the rocket and one wall, left for B7. |
-| Stage 4: startup and default maps, Play test | Next |
+| Stage 4: startup and default maps, Play test | Done (Dec 6), owner confirmed. Hangar set as Editor Startup Map and Game Default Map. Owner pressed Play: starts on foot in the hangar, walked to the pad, looked up the rocket, walked out of the door. |
+
+B2 is finished. B3 stays gated until the owner says the physics core tests pass.
 
 ## How the physics-core plan changes these steps
 
