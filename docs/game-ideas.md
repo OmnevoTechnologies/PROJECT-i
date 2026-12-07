@@ -195,13 +195,35 @@ science, terraforming cannot be something that finishes quickly with 2050 techno
   time, as long as the game says plainly that the real thing would take far longer.
 - **Optional.** Mars is fully playable without it.
 
-**Open questions for the owner.**
+**Decisions (owner, 8 Dec 2026).**
 
-1. Is terraforming planet-wide only, or does a smaller version count (a roofed-over crater or
-   valley), which is far more believable for the 2050s?
-2. Is it one player's project or a shared server-wide one?
-3. How is time handled: compressed game time, or a real long-running project measured in months
-   or years of play?
-4. Does it sit in the Sol era, or is it late-game, after warp?
+| Question | Decision |
+| --- | --- |
+| Planet-wide or small? | **The small version:** a roofed-over crater or valley |
+| One player or shared? | **Shared across the whole server** |
+| How is the work organised? | **Public design specs.** In the owner's words: "I want design specs available so people can take them on, public access to those design specs." |
+| How is time handled? | **A real long-running project,** measured in months or years of real play |
+| Which era? | **Sol era** (Claude's reading of a voice message that came through as "No stall error"; to be confirmed) |
 
-**Status:** noted only. Nothing is scheduled or built.
+**What "public design specs" means here (Claude's reading, to be confirmed).** The enclosure is
+not built by one player clicking a button. It is broken into published specifications: each
+states what is needed (for example a roof section of a given span, a pressure wall, an air plant
+of a given output) and the numbers it must meet. Every player on the server can read them. Any
+player or faction can take one on, design a part that meets it, have it checked by the physics,
+and build and deliver it. Progress on the whole project is the sum of delivered work.
+
+Why this fits the rest of the game:
+
+- It is the same loop as the warp research layer: a public problem, many people proposing
+  solutions, the simulation judging them.
+- It gives the factory and build-site chain (idea 3) a long-term customer: specs are orders that
+  factories fulfil.
+- Specs and the designs submitted against them are exactly the data Adom is meant to collect.
+- A roofed crater or valley is believable for the 2050s onward, where a whole planet is not, so
+  the honesty rule holds.
+
+Still open: who writes the specs (the game, or players too), whether a spec can be claimed
+exclusively or several teams compete on it, what contributors earn, and which real crater or
+valley is used (a real, named site with cited dimensions would suit the project's rules).
+
+**Status:** decisions recorded. Not on the roadmap; nothing is scheduled or built.
