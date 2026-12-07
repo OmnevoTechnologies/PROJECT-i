@@ -33,6 +33,17 @@ the owner's go-ahead).
 B1 was finished on the owner's Windows laptop on Dec 7. The project lives at
 `C:\Gameverse\PROJECT-i` there.
 
+## B2 status
+
+Brief: `docs/b2-hangar.md`.
+
+| Item | State |
+| --- | --- |
+| First-person character (`ProjectIFirstPersonCharacter`) and `ProjectIHangarGameMode`, in C++ | Written Dec 7. Not yet compiled in Unreal. |
+| Hangar game mode set as the project default | Done in `Config/DefaultEngine.ini` |
+| Unreal MCP plugin enabled, so a Claude session on the laptop can drive the editor | Not done: needs the owner |
+| Hangar level blocked out and lit | Not started |
+
 ## How the physics-core plan changes these steps
 
 - **B3** also removes the embedded `Source/ShipCore` library; the physics core replaces it.
