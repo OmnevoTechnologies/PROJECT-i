@@ -10,8 +10,8 @@ the owner's go-ahead).
 
 | # | Step | Status |
 | --- | --- | --- |
-| B1 | Install check and empty project: confirm the Unreal Engine 5 version, Visual Studio (2026, or 2022 version 17.14 or later) with the C++ game workload, and git. A C++ project that compiles and opens. README, ROADMAP.md, CLAUDE.md. | Partly — see below |
-| B2 | The hangar: a tall high-bay building sized for a ~120 m rocket, blocked out with basic shapes, lighting, a build pad in the centre, and a first-person character to walk around inside it. | Planned |
+| B1 | Install check and empty project: confirm the Unreal Engine 5 version, Visual Studio (2026, or 2022 version 17.14 or later) with the C++ game workload, and git. A C++ project that compiles and opens. README, ROADMAP.md, CLAUDE.md. | Done (Dec 7) |
+| B2 | The hangar: a tall high-bay building sized for a ~120 m rocket, blocked out with basic shapes, lighting, a build pad in the centre, and a first-person character to walk around inside it. | Next |
 | B3 | Plug in the physics core with the unit-converting adapter. Prove it with a test object falling under the core's gravity. | Gated: do not start until the owner says the core's tests pass |
 | B4 | Ship designer v1: stack parts on the build pad (engines, tanks, payload bay, nose). Add, remove, reorder. Save and load in the shared ship format. | Planned |
 | B5 | Live stats panel: mass, thrust-to-weight and delta-v from the core, updating during building. | Planned |
@@ -28,9 +28,10 @@ the owner's go-ahead).
 | Visual Studio 2026 (or 2022 17.14+) with the C++ game workload. Epic's setup page lists both as supported for 5.8 and recommends 2026; forum reports say 5.8 project generation can also need the "MSVC v143 (14.44)" build tools component. | Done: Visual Studio Community 2026 (18.12.1) with both C++ workloads, Windows 11 SDK 10.0.26100 and the MSVC v143 14.44 build tools (Dec 6) |
 | Git and Git LFS | Done: git 2.56.1, git-lfs 3.8.1 (Dec 6) |
 | Project compiles | Done (Dec 7): `Build.bat ProjectIEditor Win64 Development` succeeds on the owner's laptop, using the MSVC 14.44 toolchain and Windows SDK 10.0.26100. One fix was needed: struct member functions in ShipCore were not exported from its DLL. |
-| Project opens in the editor | Awaiting the owner's check |
+| Project opens in the editor | Done (Dec 7): the editor opens on the owner's laptop with the default open-world level. A Shader Model 6 notice appeared; the setting was added to `Config/DefaultEngine.ini` and awaits the owner's check. |
 
-B1 can only be finished on the owner's Windows laptop.
+B1 was finished on the owner's Windows laptop on Dec 7. The project lives at
+`C:\Gameverse\PROJECT-i` there.
 
 ## How the physics-core plan changes these steps
 
