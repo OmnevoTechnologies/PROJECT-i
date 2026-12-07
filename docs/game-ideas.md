@@ -34,8 +34,9 @@ its picture is a concept illustration and that astronauts would still need full 
   the headline. The plasma unit gets numbers only when a paper with a production rate exists.
 - **Beyond Mars.** The same "use what is there" loop applies to the Moon base earlier in the
   story (oxygen bound in lunar soil), which would need its own sources.
-- **Not a mask.** The picture is art. In the game this is a machine at a base or on a ship, and
-  crews still need suits.
+- **Not a mask.** The picture is art. In the game this is a machine at a base or on a ship, and a
+  smaller unit built into the light pressure suit worn on Mars (owner's decision, 8 Dec 2026; see
+  idea 3).
 
 **Before this becomes a part:** find the Chinese team's paper, and read NASA's MOXIE results for
 power used per gram of oxygen (not looked up yet).
@@ -133,24 +134,20 @@ Earth's, because of the atmosphere (or lack of it) and the kinds of ship that ca
 | Where in the step order? | **After B7** |
 | What comes after Earth? | **The Moon site** |
 | Moon | No atmosphere, and none can be made: **everything is enclosed** |
-| Mars | Open-air sites are possible, with the breathing mask that turns carbon dioxide into oxygen (idea 1) |
+| Mars | Open-air (unroofed) sites are possible. People wear a **light pressure suit with the oxygen-from-CO2 unit built in** (idea 1), not a mask alone |
 
-**One point to settle on Mars (raised by Claude, not yet answered by the owner).** The mask in the
-Instagram post is concept art; the real device is a lab reactor (see idea 1). And a mask alone
-would not be enough on the real Mars: the problem is pressure as well as oxygen. Mars' surface
-pressure is 6.36 millibars (NASA Mars Fact Sheet), under 1 % of Earth's, which is far too low for
-an unprotected body whatever is being breathed. Real crews would need a pressure suit. Two ways
-to go:
+**Mars: suit, not mask (decided by the owner, 8 Dec 2026).** Asked to choose, the owner said:
+"Stay real, light pressure suit with the oxygen unit." On Mars, people wear a light pressure suit
+with the oxygen-from-CO2 unit built in. "Open air" means unroofed sites, which is what the
+open-air arena is; the ships do not need air.
 
-- **Stay real (Claude's recommendation):** on Mars, people wear a light pressure suit with the
-  oxygen-from-CO2 unit built in. "Open air" then means unroofed sites, which is what the owner's
-  open-air arena is; the ships do not need air. This keeps the project's rule that the game never
-  misstates real science.
-- **Declare it game technology:** a mask that also solves pressure, presented openly as invented
-  2050-plus tech, not as something that exists.
+Why a mask alone is not enough: the mask in the Instagram post is concept art, and the real device
+is a lab reactor (see idea 1). On the real Mars the problem is pressure as well as oxygen. Surface
+pressure is 6.36 millibars (NASA Mars Fact Sheet), under 1 % of Earth's, far too low for an
+unprotected body whatever is being breathed.
 
-The exact pressure below which a suit is needed (the "Armstrong limit") has not been looked up and
-cited yet.
+Still to look up and cite: the exact pressure below which a suit is needed (the "Armstrong
+limit"), and what a real light Mars suit would weigh and allow.
 
 **Status:** decisions recorded; placed after B7 on the game roadmap. Not yet broken into steps,
 and nothing is built.

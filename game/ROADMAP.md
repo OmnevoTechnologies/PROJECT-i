@@ -82,8 +82,9 @@ Details and the owner's wording are in idea 3 of `../docs/game-ideas.md`.
 2. **Components take time and resources**, but the game starts in the year 2050, so technology
    that exists by then is available from the start. Advanced technology is researched.
 3. **The Moon site** comes after Earth. No atmosphere: everything is enclosed.
-4. **Mars** later: open-air sites. Whether people there need a pressure suit or only a mask is an
-   open point (see the idea note).
+4. **Mars** later: open-air (unroofed) sites. People wear a light pressure suit with an
+   oxygen-from-CO2 unit built in. The owner chose this over a mask alone, to stay true to real
+   science.
 
 ## Later (do not build yet)
 
