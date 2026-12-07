@@ -12,7 +12,7 @@ the owner's go-ahead).
 | --- | --- | --- |
 | B1 | Install check and empty project: confirm the Unreal Engine 5 version, Visual Studio (2026, or 2022 version 17.14 or later) with the C++ game workload, and git. A C++ project that compiles and opens. README, ROADMAP.md, CLAUDE.md. | Done (Dec 7) |
 | B2 | The hangar: a tall high-bay building sized for a ~120 m rocket, blocked out with basic shapes, lighting, a build pad in the centre, and a first-person character to walk around inside it. | Done (Dec 6) |
-| B3 | Plug in the physics core with the unit-converting adapter. Prove it with a test object falling under the core's gravity. | In progress (started Dec 7, after the core's tests passed on the owner's laptop) |
+| B3 | Plug in the physics core with the unit-converting adapter. Prove it with a test object falling under the core's gravity. | Done (Dec 7) |
 | B4 | Ship designer v1: stack parts on the build pad (engines, tanks, payload bay, nose). Add, remove, reorder. Save and load in the shared ship format. | Planned |
 | B5 | Live stats panel: mass, thrust-to-weight and delta-v from the core, updating during building. | Planned |
 | B6 | Roll out and launch: open the hangar doors, move to a pad, throttle up, the physics core drives the flight, every flight recorded. | Planned |
@@ -61,11 +61,12 @@ Brief: `docs/b3-physics-adapter.md`.
 | 2. `ProjectIPhysics` module linked in | Done (Dec 7), owner confirmed: the game compiles, the editor opens, and the log shows "Physics core 0.1.0 linked (physics rate 400 Hz)". Exceptions are on in this module only. |
 | 3. Adapter and conversion tests | Done (Dec 7), owner confirmed: `ProjectIPhysicsAdapter` converts cm/m, degrees/radians, the Y-axis flip (handedness), the hangar origin on the core's Earth surface, and rotations. Five automation tests (`ProjectI.Physics.Adapter.*`) pass; a deliberately broken rotation made the rotation test fail. Run them in the editor: Tools > Session Frontend > Automation. |
 | 4. Test drop in the hangar | Done (Dec 7), owner watched it in Play. `AProjectIPhysicsTestDrop` (`PhysicsCoreTestDrop_B3` in Hangar/Tests, 100 m up, 15 m beside the pad) is moved only by the core at 400 Hz fixed steps. Measured: lands after 4.520 s at 44.29 m/s; expected from the core's gravity at the floor (9.798 m/s²) 4.518 s and 44.27 m/s, the difference being the last 1/400 s step. Shows time, height and speed on screen. Remove at B4 or later with the stand-in rocket. |
-| 5. Remove ShipCore and its wrapper classes | Next |
+| 5. Remove ShipCore and its wrapper classes | Done (Dec 7), owner confirmed Play still works. Removed `Source/ShipCore`, `Tests/ShipCoreTests`, the test flight pawn, ship design component, catalog helpers, ship types and the unused old `ProjectIGameMode` (it only spawned the test flight pawn). Last version in commit `3371d69`. Game compiles; adapter tests pass. |
+
+B3 is finished. Next is B4, the ship designer.
 
 ## How the physics-core plan changes these steps
 
-- **B3** also removes the embedded `Source/ShipCore` library; the physics core replaces it.
 - **B4** adds flight computer and gyro/IMU parts, and gimbal stats on engines, because the ship
   format now includes them. The format is at version 3: flight computer gains (physics core step 6) and gyro settings
   (step 8) are both in.
@@ -76,12 +77,11 @@ Brief: `docs/b3-physics-adapter.md`.
   `Flight` class (`physics_core/flight.h`): `setCommand` with a throttle and a target orientation. The flight HUD reads the
   telemetry bus. Recording uses the core's flight recorder.
 
-### Existing code that must change
+### Code removed at B3, to rebuild on the physics core
 
-- `ProjectITestFlightPawn` sets throttle and pitch directly on the simulation. At B6 it must send
-  commands to the flight computer and read telemetry for its display.
-- `ProjectIShipDesignComponent` converts to ShipCore's C++ types. At B4 it must produce the
-  physics-core ship JSON.
+- The test flight pawn (rebuilt at B6: it must send commands to the flight computer and read
+  telemetry for its display) and the ship design component (rebuilt at B4: it must produce the
+  physics-core ship JSON) were removed with ShipCore. Last version: commit `3371d69`.
 - The engine workbench idea (injector, chamber, nozzle, pump) becomes a layer that calculates the
   thrust and specific impulse written into the ship file's engine parts.
 

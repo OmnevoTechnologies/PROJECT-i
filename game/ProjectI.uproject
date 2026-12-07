@@ -5,11 +5,6 @@
 	"Description": "PROJECT-i: a real-physics space game. Sol first, galaxy later.",
 	"Modules": [
 		{
-			"Name": "ShipCore",
-			"Type": "Runtime",
-			"LoadingPhase": "Default"
-		},
-		{
 			"Name": "ProjectIPhysics",
 			"Type": "Runtime",
 			"LoadingPhase": "Default"

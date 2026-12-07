@@ -13,7 +13,6 @@ public class ProjectI : ModuleRules
 			"Engine",
 			"InputCore",
 			"EnhancedInput",
-			"ShipCore",
 		});
 	}
 }

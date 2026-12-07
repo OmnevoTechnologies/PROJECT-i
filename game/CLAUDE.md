@@ -42,8 +42,13 @@ commit after each working stage, and show the owner a screenshot before calling 
 
 ## Current state of the code
 
-- `Source/ShipCore/` is an earlier, simpler physics library embedded in this project. It is
-  replaced by the physics core at B3. Do not extend it.
-- `Source/ProjectI/` holds Unreal wrappers written before these rules. They compile in Unreal
-  5.8.4; see `ROADMAP.md` for what must change. `ProjectIFirstPersonCharacter` and
-  `ProjectIHangarGameMode` were added for B2.
+- `Source/ProjectI/`: the first-person character and the hangar game mode (B2).
+- `Source/ProjectIPhysics/`: the only link to the physics core (B3). It links the prebuilt core
+  library made by `Tools/BuildPhysicsCore.bat` (never compile the core's files as Unreal code:
+  Unreal uses fast floating-point maths; the core needs `/fp:strict`). `ProjectIPhysicsAdapter` is
+  the one place units and axes are converted; add any new conversion there, with a test.
+- The physics core library must be rebuilt with the script whenever `../physics-core` changes,
+  then the game rebuilt.
+- ShipCore, the old embedded physics library, and the classes that wrapped it (test flight pawn,
+  ship design component, catalog helpers, old game mode) were removed at B3. Their last version
+  is in commit `3371d69`.
