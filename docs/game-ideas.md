@@ -227,3 +227,57 @@ exclusively or several teams compete on it, what contributors earn, and which re
 valley is used (a real, named site with cited dimensions would suit the project's rules).
 
 **Status:** decisions recorded. Not on the roadmap; nothing is scheduled or built.
+
+## 5. Open and classified technology (added 8 Dec 2026)
+
+**Source:** the owner's direction, following on from the public design specs in idea 4. A design
+note, so there is no research claim to verify.
+
+**The idea, in the owner's terms.**
+
+- **Open is the default.** Specifications are "declassified": public knowledge that everybody has,
+  in the way the NASA Saturn V documents used for the physics validation are public.
+- **A player can classify a technology they have unlocked.** Classified means it is not available
+  to anybody but that player.
+- **Classifying needs strict reasons.** There must be set criteria under which a technology can
+  be deemed classified or top secret. The player then has the choice to classify it or not.
+- **A player can declassify** what they classified.
+- **"Encryption" is an in-game idea.** There is some kind of in-game encryption level. It locks
+  *other players* out. It is not real-world encryption: the owner of the game is never locked out
+  of anything.
+
+**What this means for the design (Claude's reading, to be confirmed).**
+
+- **The lock is an access rule on the server, not real encryption.** The server simply does not
+  send a classified design to other players' computers. This needs the server to be in charge of
+  the data, which the multiplayer goal already requires.
+- **The operator and Adom always see everything.** That keeps the research data whole: Adom can
+  learn from classified designs even though other players cannot see them. Players must be told
+  this plainly in the game's terms, since their "secret" work is visible to the company.
+- **It pulls against the crowdsourced-science goal, so the criteria matter.** The game works
+  because people build on each other's results. If everything useful can be locked away, the
+  shared research stalls. Strict criteria are what keep classification rare and meaningful.
+
+**Possible criteria and limits (suggestions from Claude, none decided).**
+
+| Idea | What it does |
+| --- | --- |
+| Only your own original work | You can classify only a technology you were first to unlock or design; never something already public |
+| It must be proven | The physics simulation has confirmed it works, so nobody classifies an empty claim |
+| It costs something to keep | An ongoing cost, so secrets are kept only when worth it |
+| It expires | Like a patent: after a set time it becomes public automatically |
+| Others can still discover it themselves | Classifying hides your design; it does not stop another player working it out independently |
+| Levels | For example Restricted (your faction can see it), Secret (named players), Top Secret (only you) |
+| Shared projects stay open | Specs for server-wide projects such as the Mars enclosure (idea 4) cannot be classified |
+
+**Open questions for the owner.**
+
+1. What are the strict criteria? Which of the suggestions above, if any?
+2. Can a classified technology be shared with a faction or chosen players, or is it only ever
+   one player?
+3. Does classification expire?
+4. If another player works out the same thing independently, can they publish it?
+5. Can a classified technology be stolen or leaked in play (espionage), or is it perfectly safe?
+6. What does a player gain by declassifying: reputation, payment, influence?
+
+**Status:** noted only. Nothing is scheduled or built.
