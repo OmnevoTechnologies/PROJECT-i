@@ -42,8 +42,11 @@ Brief: `docs/b2-hangar.md`.
 | First-person character (`ProjectIFirstPersonCharacter`) and `ProjectIHangarGameMode`, in C++ | Compiles (Dec 7). Not yet tried in Play by the owner. |
 | Hangar game mode set as the project default | Done in `Config/DefaultEngine.ini` |
 | Unreal MCP plugin enabled, so a Claude session on the laptop can drive the editor | Done (Dec 7): Unreal MCP and EditorToolset enabled, server starts on 127.0.0.1:8000, `game/.mcp.json` generated |
-| A Claude session on the laptop connected to the editor | Not done. The cloud session cannot reach the laptop's folders; a local session in `game/` is needed. |
-| Hangar level blocked out and lit | Not started |
+| A Claude session on the laptop connected to the editor | Done (Dec 6): a local session drives the editor through the server at 127.0.0.1:8000. The session was started in the repository root, so it calls the server directly over HTTP instead of loading `game/.mcp.json`; starting the session in `game/` loads the tools natively. |
+| Stage 1: level, floor, walls, roof, door opening | Done (Dec 6), owner confirmed. `/Game/Maps/Hangar`, made from the Basic template (its floor removed; sun, sky, fog kept for stage 3). Pieces are in the Outliner folder Hangar/Shell. Added a 1 km ground slab outside, 10 cm below the hangar floor, so the player can walk out of the door. |
+| Stage 2: build pad, stand-in rocket, player start | Next |
+| Stage 3: lighting | Not started |
+| Stage 4: startup and default maps, Play test | Not started |
 
 ## How the physics-core plan changes these steps
 
