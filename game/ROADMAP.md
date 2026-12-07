@@ -24,10 +24,11 @@ the owner's go-ahead).
 | --- | --- |
 | Project files (`ProjectI.uproject`, targets, config, modules) | Written. The step list calls the project "ProjectAtlas"; it was renamed PROJECT-i (`ProjectI` in code) on Nov 11. |
 | README, ROADMAP.md, CLAUDE.md | Done |
-| Unreal Engine 5.8 installed | 5.8.4 downloading on Dec 6 (owner's screenshot). The launcher's install button works now. Awaiting the finished install. |
+| Unreal Engine 5.8 installed | Done: 5.8.4 (Dec 7). The AMD graphics driver had to be updated from 22.20 first; the old one crashed the editor on start. |
 | Visual Studio 2026 (or 2022 17.14+) with the C++ game workload. Epic's setup page lists both as supported for 5.8 and recommends 2026; forum reports say 5.8 project generation can also need the "MSVC v143 (14.44)" build tools component. | Done: Visual Studio Community 2026 (18.12.1) with both C++ workloads, Windows 11 SDK 10.0.26100 and the MSVC v143 14.44 build tools (Dec 6) |
 | Git and Git LFS | Done: git 2.56.1, git-lfs 3.8.1 (Dec 6) |
-| Project compiles and opens | Not done. The code has never been compiled in Unreal. |
+| Project compiles | Done (Dec 7): `Build.bat ProjectIEditor Win64 Development` succeeds on the owner's laptop, using the MSVC 14.44 toolchain and Windows SDK 10.0.26100. One fix was needed: struct member functions in ShipCore were not exported from its DLL. |
+| Project opens in the editor | Awaiting the owner's check |
 
 B1 can only be finished on the owner's Windows laptop.
 
