@@ -81,3 +81,58 @@ it is not a new result.
 **Before this becomes a feature:** read the paper itself for the measured figures, and decide
 whether the game has faster-than-light communication at all once warp exists (an open design
 question, since warp travel and light-speed signals pull in different directions).
+
+## 3. Build sites: more than one kind of hangar (added 8 Dec 2026)
+
+**Source:** the owner's own direction, after walking the B2 hangar. This is a design note, not a
+research claim, so there is nothing to verify. Wording below stays close to what he said.
+
+**The point.** The tall hangar built in B2 is the *current-Earth* hangar. It matches today's
+technology on Earth and how rockets are built and launched from this planet: a tall building
+where a tall stack is assembled upright. It is one kind of build site. It is not the standard for
+the whole game, and the game should not be "one big tall hangar".
+
+**Kinds of site the owner described.**
+
+| Site | What it is | Notes from the owner |
+| --- | --- | --- |
+| Tall stack hangar (built in B2) | Where the whole rocket is stacked upright | Earth, current technology, taller stack-type rockets |
+| Factory ("gigafactory" / "terafab") | Bigger, longer, flatter than the hangar. Components are fabricated here | Like the large factories SpaceX has. Parts made here must be transported to where the stack is built |
+| Inventory storage | Holds finished components waiting to be stacked | Inside the tall hangar, or right outside it; fed from the factory |
+| Open-air build arena | A massive outdoor site with walls but no roof | "Go as tall as you want, or as wide as you want." Ships are worked on inside the walls and may launch from there. A Star Wars feel |
+
+**How they connect.** Fabricate components in the factory, move them, store them, then stack
+them in the hangar. The owner left the layout open: the factory may be a separate building that
+parts are transported from, or it may be joined directly to the tall hangar, with the inventory
+coming in from it.
+
+**It changes with the world.** Hangars and factories on the Moon and on Mars are different from
+Earth's, because of the atmosphere (or lack of it) and the kinds of ship that can be built there.
+
+**What this means for the design (Claude's reading, to be confirmed with the owner).**
+
+- **Building becomes a chain, not one room.** Today's plan has the designer placing parts on a
+  pad (B4). This adds steps before that: parts are made somewhere, moved and stored. That is a
+  production and logistics layer, and it fits the planned progression from Earth to a Moon base to
+  lunar shipyards.
+- **The site sets limits on the ship.** A roofed hangar caps height (the B2 hangar has 150 m of
+  clear height and a door 40 m wide by 130 m tall). An open arena removes the cap. Low gravity and
+  no air change what can be built and launched. The site becomes a design constraint the stats
+  panel can show.
+- **Site type is data, like parts.** One site description per kind (size limits, what it can
+  fabricate, what it stores, whether ships launch from it), so new sites are added without new code.
+- **Nothing in B1 to B7 has to be rebuilt.** The B2 hangar stays as the Earth stack hangar.
+
+**Open questions for the owner.**
+
+1. Is the factory joined to the tall hangar or separate, with transport between them?
+2. Does the player build and run the factory, or is it scenery at first with only the stacking
+   being playable?
+3. Do components take time and resources to fabricate, or are they available at once in the
+   first version?
+4. Where does this sit in the step order: after B7, or should a first inventory area be added
+   around B4 when the designer arrives?
+5. Which comes first after Earth: the Moon site or the open-air arena?
+
+**Status:** noted only. The owner plans to start working this into the design the evening of
+8 Dec 2026. Nothing here is scheduled or built.

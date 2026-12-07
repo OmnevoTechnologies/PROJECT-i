@@ -83,3 +83,6 @@ B2 is finished. B3 stays gated until the owner says the physics core tests pass.
 - Save and share ship designs; feed designs and flights to Adom.
 - Moon base, shared online world, warp and propulsion labs (see the design doc).
 - Ideas the owner has asked to keep, not yet scheduled: `../docs/game-ideas.md`.
+- Build sites beyond the tall hangar (owner's direction, Dec 8): the B2 hangar is the current-Earth
+  stack hangar only. Factories, inventory storage, open-air build arenas, and different sites on
+  the Moon and Mars are described in idea 3 of `../docs/game-ideas.md`.
