@@ -39,9 +39,10 @@ Brief: `docs/b2-hangar.md`.
 
 | Item | State |
 | --- | --- |
-| First-person character (`ProjectIFirstPersonCharacter`) and `ProjectIHangarGameMode`, in C++ | Written Dec 7. Not yet compiled in Unreal. |
+| First-person character (`ProjectIFirstPersonCharacter`) and `ProjectIHangarGameMode`, in C++ | Compiles (Dec 7). Not yet tried in Play by the owner. |
 | Hangar game mode set as the project default | Done in `Config/DefaultEngine.ini` |
-| Unreal MCP plugin enabled, so a Claude session on the laptop can drive the editor | Not done: needs the owner |
+| Unreal MCP plugin enabled, so a Claude session on the laptop can drive the editor | Done (Dec 7): Unreal MCP and EditorToolset enabled, server starts on 127.0.0.1:8000, `game/.mcp.json` generated |
+| A Claude session on the laptop connected to the editor | Not done. The cloud session cannot reach the laptop's folders; a local session in `game/` is needed. |
 | Hangar level blocked out and lit | Not started |
 
 ## How the physics-core plan changes these steps
