@@ -28,7 +28,7 @@ the owner's go-ahead).
 | Visual Studio 2026 (or 2022 17.14+) with the C++ game workload. Epic's setup page lists both as supported for 5.8 and recommends 2026; forum reports say 5.8 project generation can also need the "MSVC v143 (14.44)" build tools component. | Done: Visual Studio Community 2026 (18.12.1) with both C++ workloads, Windows 11 SDK 10.0.26100 and the MSVC v143 14.44 build tools (Dec 6) |
 | Git and Git LFS | Done: git 2.56.1, git-lfs 3.8.1 (Dec 6) |
 | Project compiles | Done (Dec 7): `Build.bat ProjectIEditor Win64 Development` succeeds on the owner's laptop, using the MSVC 14.44 toolchain and Windows SDK 10.0.26100. One fix was needed: struct member functions in ShipCore were not exported from its DLL. |
-| Project opens in the editor | Done (Dec 7): the editor opens on the owner's laptop with the default open-world level. A Shader Model 6 notice appeared; the setting was added to `Config/DefaultEngine.ini` and awaits the owner's check. |
+| Project opens in the editor | Done (Dec 7): the editor opens on the owner's laptop with the default open-world level. A Shader Model 6 notice appeared; the owner enabled SM6 in Project Settings and committed Unreal's version of `Config/DefaultEngine.ini` (his first push). |
 
 B1 was finished on the owner's Windows laptop on Dec 7. The project lives at
 `C:\Gameverse\PROJECT-i` there.
