@@ -8,6 +8,6 @@ public class ProjectITarget : TargetRules
 		Type = TargetType.Game;
 		DefaultBuildSettings = BuildSettingsVersion.Latest;
 		IncludeOrderVersion = EngineIncludeOrderVersion.Latest;
-		ExtraModuleNames.AddRange(new string[] { "ProjectI", "ShipCore" });
+		ExtraModuleNames.AddRange(new string[] { "ProjectI", "ProjectIPhysics", "ShipCore" });
 	}
 }
