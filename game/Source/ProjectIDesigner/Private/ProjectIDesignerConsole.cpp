@@ -182,7 +182,21 @@ void AProjectIDesignerConsole::OpenPanel()
 	}
 
 	SetPromptVisible(false);
+	if (!Catalogue.IsValid())
+	{
+		// Read on first use, so a fixed catalogue file is picked up by the next Play.
+		CatalogueErrors.Reset();
+		TSharedPtr<FProjectIPartsCatalogue> Loaded = MakeShared<FProjectIPartsCatalogue>();
+		if (Loaded->LoadFromFile(FProjectIPartsCatalogue::DefaultPath(), CatalogueErrors))
+		{
+			Catalogue = Loaded;
+		}
+	}
+
 	PanelWidget = SNew(SProjectIDesignerPanel)
+		.Catalogue(Catalogue)
+		.CatalogueErrors(CatalogueErrors)
+		.Ship(Ship.Get())
 		.OnCloseRequested(FProjectIOnPanelCloseRequested::CreateUObject(this, &AProjectIDesignerConsole::ClosePanel));
 	Viewport->AddViewportWidgetContent(PanelWidget.ToSharedRef(), 20);
 

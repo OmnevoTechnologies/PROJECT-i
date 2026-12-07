@@ -7,10 +7,12 @@
 // The console handles its own prompt and key, so the player character needs no designer code.
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
+#include "ProjectIShipDesign.h"
 
 #include "ProjectIDesignerConsole.generated.h"
 
 class AProjectIShipOnPad;
+
 class SProjectIDesignerPanel;
 class SWidget;
 class UMaterialInterface;
@@ -58,6 +60,9 @@ private:
 
 	UPROPERTY()
 	TObjectPtr<UMaterialInterface> ShapeMaterial;
+
+	TSharedPtr<const FProjectIPartsCatalogue> Catalogue;
+	TArray<FString> CatalogueErrors;
 
 	TSharedPtr<SWidget> PromptWidget;
 	TSharedPtr<SProjectIDesignerPanel> PanelWidget;
