@@ -25,6 +25,14 @@ Linked, not copied. Background for idea 1 in `../game-ideas.md`.
 | [NASA (2023), *NASA's Oxygen-Generating Experiment MOXIE Completes Mars Mission*](https://www.nasa.gov/missions/mars-2020-perseverance/nasas-oxygen-generating-experiment-moxie-completes-mars-mission/) | Primary (press release) | Oxygen has been made from Mars' air on Mars: 122 g in total, at best 12 g an hour at 98 % purity or better. |
 | [Gasworld (2026), *China explores plasma-based route to oxygen production from CO2 on Mars*](https://gasworld.com/story/china-explores-plasma-based-route-to-oxygen-production-from-co2-on-mars/2265226.article/), with SCMP, Newsweek and TRT World coverage | Secondary (news) | A Chinese lab prototype splits CO2 with microwave plasma at low temperature. No oxygen production rate confirmed; paper not found. |
 
+## Terraforming
+
+Linked, not copied. Background for idea 4 in `../game-ideas.md`.
+
+| Source | Type | What it establishes |
+| --- | --- | --- |
+| [Jakosky & Edwards (2018), *Inventory of CO2 available for terraforming Mars*](https://www.nasa.gov/news-release/mars-terraforming-not-possible-using-present-day-technology) — *Nature Astronomy* (link is NASA's release) | Primary (journal article) | Mars does not hold enough accessible carbon dioxide to thicken and warm its air; terraforming is not possible with present-day technology. |
+
 ## Quantum communications
 
 Linked, not copied. Background for idea 2 in `../game-ideas.md`.

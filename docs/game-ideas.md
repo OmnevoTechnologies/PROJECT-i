@@ -151,3 +151,57 @@ limit"), and what a real light Mars suit would weigh and allow.
 
 **Status:** decisions recorded; placed after B7 on the game roadmap. Not yet broken into steps,
 and nothing is built.
+
+## 4. Terraforming Mars, as an option (added 8 Dec 2026)
+
+**Source:** the owner's direction: "I also want to look into the concept of being able to
+terraform Mars, which of course could take several years. But I want it as an option."
+
+**The idea.** Terraforming means changing a planet's air, temperature and surface until people
+can live on it more like they do on Earth. In the game it would be an optional, very long project
+that players can choose to take on at Mars. It is not required to settle Mars: the suit and
+enclosed-or-unroofed sites (idea 3) come first and keep working throughout.
+
+**What real science says.**
+
+| Claim | Status | Source |
+| --- | --- | --- |
+| Terraforming Mars is not possible with present-day technology. | Confirmed: peer-reviewed NASA-funded study | Jakosky and Edwards, "Inventory of CO2 available for terraforming Mars", *Nature Astronomy*, 2018; NASA release "Mars Terraforming Not Possible Using Present-Day Technology", 30 July 2018 |
+| The usual plan is to release Mars' own carbon dioxide to thicken and warm the air. There is not enough: most of what remains is locked away and cannot readily be released. | Confirmed (same study) | As above |
+| Mars' air pressure today is about 0.6 % of Earth's. Vaporising the polar ice caps would raise it to only about 1.2 %. Heating the soil could add up to about 4 % of what is needed; carbon dioxide trapped in ice structures (clathrates), if present, under 5 %. | Reported in NASA's coverage of the study | NASA release |
+| Roughly Earth's full air pressure of carbon dioxide would be needed for stable liquid water at Mars' distance from the Sun. | Reported in NASA's coverage of the study | NASA release |
+| Any real attempt would be very far in the future. | Stated in coverage of the study | NASA release |
+
+Figures were confirmed through a web search of the sources listed; the paper itself was not opened.
+
+**A caution on "several years".** Real estimates are far longer than several years: even
+optimistic proposals talk in centuries. With the game starting in 2050 and holding to real
+science, terraforming cannot be something that finishes quickly with 2050 technology.
+
+**How it could fit the game without breaking the honesty rule.**
+
+- **A research goal, like warp.** The game is already built around players working on problems
+  real science has not solved (warp, propellantless propulsion). Terraforming fits the same mould:
+  the real blocker is known and measurable (not enough accessible carbon dioxide), so players must
+  find another route. Candidates need their own sources before use: importing gases from
+  elsewhere, engineered greenhouse gases, orbital mirrors, local "paraterraforming" (roofing over a
+  crater or valley instead of the whole planet).
+- **Staged, with visible progress.** Pressure, temperature and oxygen as planet-wide numbers
+  that move slowly as players invest. Each threshold changes play: the suit gets lighter, then
+  open-air sites need less protection, and so on.
+- **A shared, long project.** A natural fit for the online world: something many players and
+  factions contribute to over a long time, not a single player's weekend.
+- **Game time.** "Several years" could be honest as real-world play time, or as compressed game
+  time, as long as the game says plainly that the real thing would take far longer.
+- **Optional.** Mars is fully playable without it.
+
+**Open questions for the owner.**
+
+1. Is terraforming planet-wide only, or does a smaller version count (a roofed-over crater or
+   valley), which is far more believable for the 2050s?
+2. Is it one player's project or a shared server-wide one?
+3. How is time handled: compressed game time, or a real long-running project measured in months
+   or years of play?
+4. Does it sit in the Sol era, or is it late-game, after warp?
+
+**Status:** noted only. Nothing is scheduled or built.

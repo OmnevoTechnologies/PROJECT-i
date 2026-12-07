@@ -266,6 +266,40 @@
       ],
       "notes": "Figures confirmed through a web search of the Kyoto University release and Physics World; the paper itself was not opened. The owner first saw this as a December 2026 Instagram post that recycles the 2025 result.",
       "game_use": "Rung on a quantum communications research track. See docs/game-ideas.md, idea 2."
+    },
+    {
+      "id": "jakosky-edwards-2018-co2-terraforming-mars",
+      "file": null,
+      "url": "https://www.nasa.gov/news-release/mars-terraforming-not-possible-using-present-day-technology",
+      "type": "journal-article",
+      "primary_source": true,
+      "title": "Inventory of CO2 available for terraforming Mars",
+      "authors": [
+        "Bruce M. Jakosky",
+        "Christopher S. Edwards"
+      ],
+      "institution": "University of Colorado Boulder; Northern Arizona University",
+      "venue": "Nature Astronomy",
+      "date": "2018-07-30",
+      "rights": "Linked, not copied. The link is NASA's release about the paper.",
+      "topics": [
+        "mars",
+        "terraforming",
+        "atmosphere",
+        "carbon-dioxide",
+        "planetary-science"
+      ],
+      "research_tracks": [
+        "terraforming"
+      ],
+      "key_findings": [
+        "There is not enough CO2 remaining on Mars to provide significant greenhouse warming, and most of it is not accessible. Terraforming Mars is not possible using present-day technology.",
+        "Mars' atmospheric pressure is about 0.6% of Earth's. Vaporising the polar caps would raise it to about 1.2%.",
+        "Heating Martian soil could provide up to about 4% of the needed pressure; clathrates, if present, less than 5%.",
+        "About one Earth atmosphere of CO2 pressure would be needed for stable liquid water at Mars' distance from the Sun."
+      ],
+      "notes": "Figures confirmed through a web search of NASA's release and the paper's abstract; the paper itself was not opened.",
+      "game_use": "The real blocker that an optional terraforming project must overcome. See docs/game-ideas.md, idea 4."
     }
   ]
 }
