@@ -84,10 +84,10 @@ namespace shipcore
 		EngineMassBreakdown mass;
 
 		// Thrust and Isp at a given ambient pressure: F(pa) = F_vac - pa * A_exit.
-		double thrustAt(double ambientPressure) const;
-		double ispAt(double ambientPressure) const;
+		SHIPCORE_API double thrustAt(double ambientPressure) const;
+		SHIPCORE_API double ispAt(double ambientPressure) const;
 		// Summerfield criterion: flow separates when exit pressure < ~0.4 x ambient.
-		bool flowSeparatesAt(double ambientPressure) const;
+		SHIPCORE_API bool flowSeparatesAt(double ambientPressure) const;
 	};
 
 	// Ideal isentropic nozzle relations.

@@ -118,9 +118,9 @@ namespace shipcore
 		double maxRadius = 0.0;         // m, largest cross-section radius (for drag)
 
 		// Thrust along the net direction at a given ambient pressure.
-		double thrustAt(double ambientPressure) const;
+		SHIPCORE_API double thrustAt(double ambientPressure) const;
 		// Liftoff thrust-to-weight ratio on a body's surface (fully fuelled).
-		double thrustToWeight(const Body& body) const;
+		SHIPCORE_API double thrustToWeight(const Body& body) const;
 	};
 
 	SHIPCORE_API ShipStats evaluateShip(const ShipDesign& design);

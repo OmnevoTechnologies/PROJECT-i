@@ -46,8 +46,8 @@ namespace shipcore
 		double minStableOrbitAlt = 0.0;    // m, lowest periapsis that counts as "in orbit"
 
 		double surfaceGravity() const { return gravParameter / (radius * radius); }
-		double pressureAt(double altitude) const;
-		double airDensityAt(double altitude) const;
+		SHIPCORE_API double pressureAt(double altitude) const;
+		SHIPCORE_API double airDensityAt(double altitude) const;
 	};
 
 	SHIPCORE_API const std::vector<Material>& materialCatalog();
