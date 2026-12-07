@@ -203,7 +203,7 @@ science, terraforming cannot be something that finishes quickly with 2050 techno
 | One player or shared? | **Shared across the whole server** |
 | How is the work organised? | **Public design specs.** In the owner's words: "I want design specs available so people can take them on, public access to those design specs." |
 | How is time handled? | **A real long-running project,** measured in months or years of real play |
-| Which era? | **Sol era** (Claude's reading of a voice message that came through as "No stall error"; to be confirmed) |
+| Which era? | **Sol era** (confirmed by the owner, 8 Dec 2026) |
 
 **What "public design specs" means here (Claude's reading, to be confirmed).** The enclosure is
 not built by one player clicking a button. It is broken into published specifications: each
