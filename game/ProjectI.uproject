@@ -10,6 +10,11 @@
 			"LoadingPhase": "Default"
 		},
 		{
+			"Name": "ProjectIDesigner",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		},
+		{
 			"Name": "ProjectI",
 			"Type": "Runtime",
 			"LoadingPhase": "Default",

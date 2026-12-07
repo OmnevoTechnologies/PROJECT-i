@@ -157,4 +157,32 @@ bool FProjectIPhysicsAdapterRotationTest::RunTest(const FString& Parameters)
 	return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FProjectIPhysicsAdapterUprightShipTest,
+	"ProjectI.Physics.Adapter.UprightShip", AdapterTestFlags)
+bool FProjectIPhysicsAdapterUprightShipTest::RunTest(const FString& Parameters)
+{
+	using namespace ProjectIPhysics;
+
+	// The ship's base sits on top of the build pad, 0.5 m above the floor at the hangar centre.
+	const FVector PadTop(0.0, 0.0, 50.0);
+
+	TestTrue(TEXT("The ship's origin is where it is put"),
+		UprightShipPointToUnreal({0.0, 0.0, 0.0}, PadTop).Equals(PadTop, 1e-6));
+	TestTrue(TEXT("10 m along the ship's +X (towards the nose) is 10 m straight up"),
+		UprightShipPointToUnreal({10.0, 0.0, 0.0}, PadTop).Equals(FVector(0.0, 0.0, 1050.0), 1e-6));
+	TestTrue(TEXT("The top of the 36.5 m example ship is 36.5 m above the pad"),
+		UprightShipPointToUnreal({36.5, 0.0, 0.0}, PadTop).Equals(FVector(0.0, 0.0, 3700.0), 1e-6));
+
+	// Sideways stays sideways and keeps its length (a turn, not a stretch).
+	const FVector Side = UprightShipPointToUnreal({0.0, 3.0, 0.0}, PadTop) - PadTop;
+	TestEqual(TEXT("A sideways offset stays level"), Side.Z, 0.0, 1e-6);
+	TestEqual(TEXT("A sideways offset keeps its length"), Side.Size(), 300.0, 1e-6);
+
+	// A part that is not turned in the ship has its length axis (+X) pointing straight up.
+	const FQuat PartRotation = UprightShipPartRotationToUnreal(physics_core::Quat{});
+	TestTrue(TEXT("An unturned part's length axis points up in Unreal"),
+		PartRotation.RotateVector(FVector::ForwardVector).Equals(FVector::UpVector, 1e-9));
+	return true;
+}
+
 #endif // WITH_DEV_AUTOMATION_TESTS

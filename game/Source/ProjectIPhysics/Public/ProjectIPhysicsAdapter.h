@@ -49,4 +49,18 @@ namespace ProjectIPhysics
 	// (W, -X, Y, -Z), so both rotate a converted vector to the same converted result.
 	PROJECTIPHYSICS_API physics_core::Quat ToCoreRotation(const FQuat& UnrealRotation);
 	PROJECTIPHYSICS_API FQuat FromCoreRotation(const physics_core::Quat& CoreRotation);
+
+	// A ship standing upright at the site. The ship frame has +X out of the nose (ship file
+	// format); standing on the pad, the nose points up, the core's +Z at the site. This is the
+	// turn from the ship frame into the core's world for an upright ship.
+	PROJECTIPHYSICS_API physics_core::Quat ShipUprightInCore();
+
+	// A point given in an upright ship's frame (metres), with the ship's origin at
+	// `ShipOriginUnrealCm` in the Unreal world. Returns where that point is in Unreal (cm).
+	PROJECTIPHYSICS_API FVector UprightShipPointToUnreal(const physics_core::Vec3& ShipPointM, const FVector& ShipOriginUnrealCm);
+
+	// The Unreal rotation of a part of an upright ship. `PartToShip` is the part's `orientation`
+	// from the ship file. The part's own +X (its length axis) comes out pointing where the
+	// returned rotation sends Unreal's +X.
+	PROJECTIPHYSICS_API FQuat UprightShipPartRotationToUnreal(const physics_core::Quat& PartToShip);
 }

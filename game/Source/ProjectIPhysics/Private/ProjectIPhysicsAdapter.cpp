@@ -63,4 +63,22 @@ namespace ProjectIPhysics
 	{
 		return FQuat(-CoreRotation.x, CoreRotation.y, -CoreRotation.z, CoreRotation.w);
 	}
+
+	physics_core::Quat ShipUprightInCore()
+	{
+		// A quarter turn about the core's Y axis takes the ship's +X (nose) to the core's +Z (up).
+		return physics_core::quatFromAxisAngle({0.0, 1.0, 0.0}, -0.5 * UE_DOUBLE_PI);
+	}
+
+	FVector UprightShipPointToUnreal(const physics_core::Vec3& ShipPointM, const FVector& ShipOriginUnrealCm)
+	{
+		const physics_core::Vec3 InCore =
+			ToCorePosition(ShipOriginUnrealCm) + physics_core::rotate(ShipUprightInCore(), ShipPointM);
+		return FromCorePosition(InCore);
+	}
+
+	FQuat UprightShipPartRotationToUnreal(const physics_core::Quat& PartToShip)
+	{
+		return FromCoreRotation(ShipUprightInCore() * PartToShip);
+	}
 }

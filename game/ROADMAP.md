@@ -72,8 +72,8 @@ Brief: `docs/b4-ship-designer.md`.
 | Stage | State |
 | --- | --- |
 | Plan | Agreed (Dec 7). Owner chose made-up test parts for the catalogue (the core's example ship parts, labelled made-up; real cited parts later) and a console in the hangar opened with E. |
-| 1. Catalogue and ship conversion | Next |
-| 2. Ship on the pad | Not started |
+| 1. Catalogue and ship conversion | Done (Dec 7), owner confirmed all 11 tests pass in the editor. `Data/parts-catalogue.json` holds 8 made-up test parts (written as a ship file, so the core checks every number; each part labelled `made_up`). New module `ProjectIDesigner`: the catalogue, the design (one straight stack, bottom first; point parts mount at the centre of the part below), conversion to and from the core ship and its file text. Adapter gained the upright-ship conversion. Tests: `ProjectI.Designer.*` (5, including rebuilding the core example ship exactly) and `ProjectI.Physics.Adapter.UprightShip`. |
+| 2. Ship on the pad | Next |
 | 3. Designer console and panel | Not started |
 | 4. Save and load | Not started |
 
