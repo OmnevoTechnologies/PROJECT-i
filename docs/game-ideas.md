@@ -258,26 +258,56 @@ note, so there is no research claim to verify.
   because people build on each other's results. If everything useful can be locked away, the
   shared research stalls. Strict criteria are what keep classification rare and meaningful.
 
-**Possible criteria and limits (suggestions from Claude, none decided).**
+**What may be classified: it depends on what the technology does (owner, 8 Dec 2026).** The
+owner's criteria are about the technology itself and its implications for the world:
 
-| Idea | What it does |
+| Kind of technology | Rule | Owner's examples |
+| --- | --- | --- |
+| Security | May be classified, to protect the security of a faction or country | Weapon systems, protective systems, stealth, codes, banking systems, cloning |
+| Financial | May be classified, for the faction's financial gain | Anything that gives a commercial edge |
+| For everyone's benefit | Should be declassified immediately once discovered | The carbon-dioxide-to-oxygen machines that help people live on Mars |
+
+The owner was clear these are examples of the kind of thing, not a promise of how deep the game
+goes.
+
+**Rules decided (owner, 8 Dec 2026).**
+
+| Rule | Decision |
 | --- | --- |
-| Only your own original work | You can classify only a technology you were first to unlock or design; never something already public |
-| It must be proven | The physics simulation has confirmed it works, so nobody classifies an empty claim |
-| It costs something to keep | An ongoing cost, so secrets are kept only when worth it |
-| It expires | Like a patent: after a set time it becomes public automatically |
-| Others can still discover it themselves | Classifying hides your design; it does not stop another player working it out independently |
-| Levels | For example Restricted (your faction can see it), Secret (named players), Top Secret (only you) |
-| Shared projects stay open | Specs for server-wide projects such as the Mars enclosure (idea 4) cannot be classified |
+| Only your own original work | **Yes.** "You can't classify anything that's not yours." |
+| It must be proven by the physics | **Yes** |
+| It costs something to keep | **Yes, in in-game money.** Real money: undecided ("maybe that's a good idea, maybe it's a terrible idea") |
+| It expires | **Yes.** It becomes public unless the classification is renewed, and renewing costs something |
+| Levels | **Yes:** Restricted (your faction), Secret (named players), Top Secret (only you) |
+| Sharing | **Yes.** A classified technology can be shared with a faction or chosen players |
+| Once discovered, it is claimed | **Yes.** Nobody else can discover or publish the exact same thing |
+| A different or better version | **Allowed.** Someone else may publish their own version that uses the technology, like a new patent, but not the same exact thing |
+| Theft and leaks | **Possible.** The game has conflict and war. Keeping a secret safe is the owner's job (an in-game encrypted device); it can be leaked or hacked |
+| Reward for declassifying | **None.** It becomes public record and that is all |
 
-**Open questions for the owner.**
+**Open points raised by Claude (not yet answered).**
 
-1. What are the strict criteria? Which of the suggestions above, if any?
-2. Can a classified technology be shared with a faction or chosen players, or is it only ever
-   one player?
-3. Does classification expire?
-4. If another player works out the same thing independently, can they publish it?
-5. Can a classified technology be stolen or leaked in play (espionage), or is it perfectly safe?
-6. What does a player gain by declassifying: reputation, payment, influence?
+1. **Real money to keep a secret.** Claude's advice is not to. Paying real money for an advantage
+   over other players is "pay to win", which players tend to resent, and it can bring legal
+   questions about what is being sold. In-game money gives the same pressure to keep only
+   worthwhile secrets.
+2. **Is "for everyone's benefit" a rule or a custom?** Either the game refuses to classify such
+   technology, or players may but are expected not to (with consequences). And who decides which
+   kind a technology is: the game, by fixed categories, or the players?
+3. **Secret and exclusive at the same time gives the secret away.** If nobody else may publish the
+   same thing, the game must tell a second inventor "already claimed", which reveals that the
+   secret exists. Real life splits these: a patent is exclusive but public; a trade secret is
+   hidden but anyone may discover it independently. Options: (a) the claim is public but its
+   details are hidden ("someone holds a classified stealth technology"); (b) a second inventor may
+   build and use it but not publish it; (c) true secrecy, and independent discovery is allowed.
+4. **Building against publishing.** In a real-physics game anyone can assemble the same parts and
+   the physics will behave the same. The game can stop someone *claiming* a design; stopping them
+   *building* it would mean breaking its own physics for that player.
+5. **Shared server-wide projects.** Can their specs be classified at all? The owner's answer was
+   not clear. Claude's suggestion stands: specs for shared projects such as the Mars enclosure
+   stay open.
+6. **A correction on the Mars example.** The oxygen machines supply air to breathe. They do not
+   remove the need for a pressure suit outside (idea 3). Suits come off *inside* an enclosure,
+   such as the roofed crater or valley of idea 4.
 
-**Status:** noted only. Nothing is scheduled or built.
+**Status:** rules recorded, with open points. Not on the roadmap; nothing is scheduled or built.
