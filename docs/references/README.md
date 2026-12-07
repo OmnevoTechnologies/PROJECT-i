@@ -25,6 +25,15 @@ Linked, not copied. Background for idea 1 in `../game-ideas.md`.
 | [NASA (2023), *NASA's Oxygen-Generating Experiment MOXIE Completes Mars Mission*](https://www.nasa.gov/missions/mars-2020-perseverance/nasas-oxygen-generating-experiment-moxie-completes-mars-mission/) | Primary (press release) | Oxygen has been made from Mars' air on Mars: 122 g in total, at best 12 g an hour at 98 % purity or better. |
 | [Gasworld (2026), *China explores plasma-based route to oxygen production from CO2 on Mars*](https://gasworld.com/story/china-explores-plasma-based-route-to-oxygen-production-from-co2-on-mars/2265226.article/), with SCMP, Newsweek and TRT World coverage | Secondary (news) | A Chinese lab prototype splits CO2 with microwave plasma at low temperature. No oxygen production rate confirmed; paper not found. |
 
+## Quantum communications
+
+Linked, not copied. Background for idea 2 in `../game-ideas.md`.
+
+| Source | Type | What it establishes |
+| --- | --- | --- |
+| [Park, Hofmann, Okamoto & Takeuchi (2025), *Entangled measurement for W states*](https://www.kyoto-u.ac.jp/en/research-news/2025-09-16) — *Science Advances*, DOI 10.1126/sciadv.adx4180 (link is Kyoto University's release) | Primary (journal article) | First one-shot measurement that identifies a three-photon W state, using the state's cyclic shift symmetry. A tool for quantum teleportation and communication, not a teleporter. |
+| [Physics World, *Physicists achieve first entangled measurement of W states*](https://physicsworld.com/a/physicists-achieve-first-entangled-measurement-of-w-states/) | Secondary (news) | Reports about 87 % success in identifying the correct W state. |
+
 ## Propellantless propulsion
 
 | Source | Type | What it establishes |

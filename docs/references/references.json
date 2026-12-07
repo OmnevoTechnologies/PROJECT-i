@@ -228,6 +228,44 @@
       ],
       "notes": "Press coverage only. The original paper was not found. The owner first saw this as an Instagram post whose picture is a concept illustration.",
       "game_use": "Candidate researchable upgrade to the oxygen module, pending a primary source. See docs/game-ideas.md, idea 1."
+    },
+    {
+      "id": "park-2025-entangled-measurement-w-states",
+      "file": null,
+      "url": "https://www.kyoto-u.ac.jp/en/research-news/2025-09-16",
+      "doi": "10.1126/sciadv.adx4180",
+      "type": "journal-article",
+      "primary_source": true,
+      "title": "Entangled measurement for W states",
+      "authors": [
+        "Geobae Park",
+        "Holger F. Hofmann",
+        "Ryo Okamoto",
+        "Shigeki Takeuchi"
+      ],
+      "institution": "Kyoto University; Hiroshima University",
+      "venue": "Science Advances",
+      "date": "2025-09-12",
+      "rights": "Linked, not copied.",
+      "topics": [
+        "quantum-entanglement",
+        "w-state",
+        "entangled-measurement",
+        "photonics",
+        "quantum-teleportation",
+        "quantum-communication"
+      ],
+      "research_tracks": [
+        "quantum-communications"
+      ],
+      "key_findings": [
+        "First demonstration of an entangled measurement for the W state, using three photons.",
+        "Uses the W state's cyclic shift symmetry and a photonic quantum circuit performing a quantum Fourier transform; proposed for any number of photons.",
+        "Press coverage reports the correct W state was identified about 87% of the time (Physics World); not checked against the paper.",
+        "A comparable measurement for GHZ states has existed for over 25 years."
+      ],
+      "notes": "Figures confirmed through a web search of the Kyoto University release and Physics World; the paper itself was not opened. The owner first saw this as a December 2026 Instagram post that recycles the 2025 result.",
+      "game_use": "Rung on a quantum communications research track. See docs/game-ideas.md, idea 2."
     }
   ]
 }

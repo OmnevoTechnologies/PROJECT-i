@@ -39,3 +39,45 @@ its picture is a concept illustration and that astronauts would still need full 
 
 **Before this becomes a part:** find the Chinese team's paper, and read NASA's MOXIE results for
 power used per gram of oxygen (not looked up yet).
+
+## 2. Quantum entanglement: a one-shot "W state" measurement (added 8 Dec 2026)
+
+**The idea.** Entanglement links particles so that measuring one tells you about the others. It is
+the raw material for quantum communication, quantum computing and "quantum teleportation", which
+moves the *state* of a particle from one place to another. In the game this belongs in the
+research layer, as a communications and computing technology players build towards. It does not
+move people or cargo, and it does not send messages faster than light.
+
+**Where it came from.** An Instagram carousel (account "uncover.quantum") headlined "Japan takes a
+step toward quantum teleportation with a 'W state' measurement". Its own last slide says: "It
+isn't a teleporter yet. It's a missing tool, now built and tested with three photons."
+
+**What is real, and how sure.**
+
+| Claim | Status | Source |
+| --- | --- | --- |
+| Researchers at Kyoto University and Hiroshima University demonstrated an entangled measurement that identifies a W state, a kind of three-photon entanglement, in one shot. | Confirmed: peer-reviewed paper and university release | Park, Hofmann, Okamoto and Takeuchi, "Entangled measurement for W states", *Science Advances*, 12 Sept 2025, DOI 10.1126/sciadv.adx4180; Kyoto University, "Measuring the quantum W state", 16 Sept 2025 |
+| The method uses the W state's cyclic shift symmetry, with a photonic circuit that performs a quantum Fourier transform. In theory it works for any number of photons; the experiment used three. | Confirmed (same sources) | As above |
+| The circuit is stable and runs without active control. | Stated in the post; consistent with the university release, not checked word for word | Kyoto University release |
+| The experiment picked out the correct W state about 87 % of the time. | Press report of the paper; not checked against the paper itself | Physics World |
+| The matching measurement for the other main entangled state, GHZ, has existed for over 25 years; for W states this is the first. | Reported by the university and Physics World | As above |
+
+The paper is from September 2025. The post, and two 2026 ScienceDaily pages, recycle that release;
+it is not a new result.
+
+**How it could fit the game.**
+
+- **A communications research track.** Next to the propulsion test lab: entanglement sources,
+  measurement devices like this one, then quantum links between bases. Each rung is a real
+  published result with a real number attached (here, three photons, about 87 %).
+- **Honest limits.** Quantum teleportation needs an ordinary signal sent alongside it, so it
+  cannot beat light speed. In a game that plans a generated galaxy, that keeps signal delay
+  between distant places a real constraint players must design around, which is interesting.
+- **Possible uses in play.** Links that reveal eavesdropping (secure command of unmanned ships),
+  and quantum computing as a resource that speeds up the research problems players and Adom work on.
+- **Not a transporter.** The headline word "teleportation" means copying a quantum state, not
+  moving matter. The game should say so.
+
+**Before this becomes a feature:** read the paper itself for the measured figures, and decide
+whether the game has faster-than-light communication at all once warp exists (an open design
+question, since warp travel and light-speed signals pull in different directions).
