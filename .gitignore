@@ -29,3 +29,6 @@ Thumbs.db
 
 # Copyrighted reference PDFs stay out of the repository (see docs/references/README.md for links)
 docs/references/*.pdf
+
+# Physics core library built by Tools/BuildPhysicsCore.bat (rebuild, do not commit)
+/game/ThirdParty/PhysicsCore/

@@ -12,7 +12,7 @@ the owner's go-ahead).
 | --- | --- | --- |
 | B1 | Install check and empty project: confirm the Unreal Engine 5 version, Visual Studio (2026, or 2022 version 17.14 or later) with the C++ game workload, and git. A C++ project that compiles and opens. README, ROADMAP.md, CLAUDE.md. | Done (Dec 7) |
 | B2 | The hangar: a tall high-bay building sized for a ~120 m rocket, blocked out with basic shapes, lighting, a build pad in the centre, and a first-person character to walk around inside it. | Done (Dec 6) |
-| B3 | Plug in the physics core with the unit-converting adapter. Prove it with a test object falling under the core's gravity. | Gated: do not start until the owner says the core's tests pass |
+| B3 | Plug in the physics core with the unit-converting adapter. Prove it with a test object falling under the core's gravity. | In progress (started Dec 7, after the core's tests passed on the owner's laptop) |
 | B4 | Ship designer v1: stack parts on the build pad (engines, tanks, payload bay, nose). Add, remove, reorder. Save and load in the shared ship format. | Planned |
 | B5 | Live stats panel: mass, thrust-to-weight and delta-v from the core, updating during building. | Planned |
 | B6 | Roll out and launch: open the hangar doors, move to a pad, throttle up, the physics core drives the flight, every flight recorded. | Planned |
@@ -48,7 +48,20 @@ Brief: `docs/b2-hangar.md`.
 | Stage 3: lighting | Done (Dec 6), owner confirmed. Sun aimed in through the door (pitch -35, yaw 180). Nine ceiling point lights, 3 x 3 grid 30 m apart at 145 m, attenuation 160 m, 800 cd each (a game lighting choice balanced against the template's sun, not a real-world figure). Faint shadow artefacts on the rocket and one wall, left for B7. |
 | Stage 4: startup and default maps, Play test | Done (Dec 6), owner confirmed. Hangar set as Editor Startup Map and Game Default Map. Owner pressed Play: starts on foot in the hangar, walked to the pad, looked up the rocket, walked out of the door. |
 
-B2 is finished. B3 stays gated until the owner says the physics core tests pass.
+B2 is finished.
+
+## B3 status
+
+Brief: `docs/b3-physics-adapter.md`.
+
+| Stage | State |
+| --- | --- |
+| Gate | Met (Dec 7): the physics core was rebuilt from current code on the owner's laptop and all its tests passed; the owner said to start B3. |
+| 1. Build script `Tools/BuildPhysicsCore.bat` | Done (Dec 7), owner ran it: builds `physics_core.lib` with MSVC 14.44 (the compiler Unreal uses), `/fp:strict`, Release `/MD`, into `ThirdParty/PhysicsCore/Win64/` (ignored by git). Re-run whenever the physics core changes. |
+| 2. `ProjectIPhysics` module linked in | Next |
+| 3. Adapter and conversion tests | Not started |
+| 4. Test drop in the hangar | Not started |
+| 5. Remove ShipCore and its wrapper classes | Not started |
 
 ## How the physics-core plan changes these steps
 
