@@ -3,7 +3,7 @@
 What to build for step B4, written so any session can pick it up. Status and decisions are in
 `../ROADMAP.md`. Rules are in `../CLAUDE.md` and `../../CLAUDE.md`.
 
-**Status: agreed with the owner (Dec 7).**
+**Status: done (Dec 7). All four stages confirmed by the owner; see `../ROADMAP.md`.**
 
 ## Goal
 

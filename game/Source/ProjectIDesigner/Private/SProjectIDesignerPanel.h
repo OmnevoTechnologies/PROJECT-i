@@ -5,12 +5,15 @@
 //
 // Left: the parts catalogue (click a part to put it on top of the ship). Below: the ship's parts,
 // top of the ship first, each with stage -/+, up, down and remove. Every change goes straight to the
-// ship on the pad. The physics core's checks are shown at the bottom.
+// ship on the pad. The physics core's checks are shown at the bottom. Ships are named, saved and
+// loaded through FProjectIShipLibrary (B4 stage 4).
 #include "CoreMinimal.h"
 #include "ProjectIShipDesign.h"
+#include "ProjectIShipLibrary.h"
 #include "Widgets/SCompoundWidget.h"
 
 class AProjectIShipOnPad;
+class SEditableTextBox;
 class SVerticalBox;
 class STextBlock;
 
@@ -41,6 +44,10 @@ private:
 	void RebuildCatalogueList();
 	void RebuildPartList();
 	void RebuildChecks();
+	void RebuildSavedList();
+	void OnSaveClicked();
+	void OnLoadClicked(const FString& ShipName);
+	void ShowFileMessage(const FString& Text, bool bGood);
 
 	TSharedPtr<const FProjectIPartsCatalogue> Catalogue;
 	TArray<FString> CatalogueErrors;
@@ -52,4 +59,11 @@ private:
 	TSharedPtr<SVerticalBox> PartList;
 	TSharedPtr<STextBlock> SummaryText;
 	TSharedPtr<STextBlock> ChecksText;
+	TSharedPtr<SEditableTextBox> NameBox;
+	TSharedPtr<SVerticalBox> SavedList;
+	TSharedPtr<STextBlock> FileMessageText;
+
+	FProjectIShipLibrary Library;
+	// Set after a first Save onto a name already saved; a second Save replaces it.
+	FString PendingReplaceFileName;
 };

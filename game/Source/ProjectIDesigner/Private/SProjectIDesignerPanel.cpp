@@ -4,6 +4,7 @@
 #include "ProjectIShipOnPad.h"
 #include "Styling/CoreStyle.h"
 #include "Widgets/Input/SButton.h"
+#include "Widgets/Input/SEditableTextBox.h"
 #include "Widgets/Layout/SBorder.h"
 #include "Widgets/Layout/SBox.h"
 #include "Widgets/Layout/SScrollBox.h"
@@ -86,6 +87,46 @@ void SProjectIDesignerPanel::Construct(const FArguments& InArgs)
 					.ColorAndOpacity(DimColour)
 				]
 
+				// Name and save.
+				+ SVerticalBox::Slot().AutoHeight().Padding(0.0f, 0.0f, 0.0f, 4.0f)
+				[
+					SNew(SHorizontalBox)
+					+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0.0f, 0.0f, 8.0f, 0.0f)
+					[
+						SNew(STextBlock).Text(LOCTEXT("NameLabel", "Name")).Font(Font("Bold", 12)).ColorAndOpacity(FLinearColor::White)
+					]
+					+ SHorizontalBox::Slot().FillWidth(1.0f)
+					[
+						SAssignNew(NameBox, SEditableTextBox)
+						.Text(FText::FromString(Design.Name))
+						.Font(Font("Regular", 12))
+						.OnTextChanged_Lambda([this](const FText& NewName)
+						{
+							Design.Name = NewName.ToString();
+							PendingReplaceFileName.Reset();
+							if (Ship.IsValid())
+							{
+								Ship->SetDesign(Design);
+							}
+						})
+					]
+					+ SHorizontalBox::Slot().AutoWidth().Padding(8.0f, 0.0f, 0.0f, 0.0f)
+					[
+						SNew(SButton)
+						.Text(LOCTEXT("Save", "Save"))
+						.ToolTipText(LOCTEXT("SaveTip", "Save this ship under its name"))
+						.OnClicked_Lambda([this]()
+						{
+							OnSaveClicked();
+							return FReply::Handled();
+						})
+					]
+				]
+				+ SVerticalBox::Slot().AutoHeight().Padding(0.0f, 0.0f, 0.0f, 10.0f)
+				[
+					SAssignNew(FileMessageText, STextBlock).Font(Font("Regular", 11)).AutoWrapText(true)
+				]
+
 				+ SVerticalBox::Slot().AutoHeight()
 				[
 					Heading(LOCTEXT("AddHeading", "Add a part (it goes on top)"))
@@ -119,6 +160,24 @@ void SProjectIDesignerPanel::Construct(const FArguments& InArgs)
 				+ SVerticalBox::Slot().AutoHeight().Padding(0.0f, 8.0f)
 				[
 					SAssignNew(ChecksText, STextBlock).Font(Font("Regular", 11)).AutoWrapText(true)
+				]
+
+				// Saved ships.
+				+ SVerticalBox::Slot().AutoHeight()
+				[
+					Heading(LOCTEXT("SavedHeading", "Saved ships"))
+				]
+				+ SVerticalBox::Slot().AutoHeight().Padding(0.0f, 4.0f, 0.0f, 10.0f)
+				[
+					SNew(SBox)
+					.MaxDesiredHeight(130.0f)
+					[
+						SNew(SScrollBox)
+						+ SScrollBox::Slot()
+						[
+							SAssignNew(SavedList, SVerticalBox)
+						]
+					]
 				]
 
 				+ SVerticalBox::Slot().AutoHeight()
@@ -161,6 +220,101 @@ void SProjectIDesignerPanel::Construct(const FArguments& InArgs)
 	RebuildCatalogueList();
 	RebuildPartList();
 	RebuildChecks();
+	RebuildSavedList();
+}
+
+void SProjectIDesignerPanel::ShowFileMessage(const FString& Text, bool bGood)
+{
+	FileMessageText->SetText(FText::FromString(Text));
+	FileMessageText->SetColorAndOpacity(bGood ? GoodColour : BadColour);
+}
+
+void SProjectIDesignerPanel::OnSaveClicked()
+{
+	const FString FileName = FProjectIShipLibrary::FileNameForShip(Design.Name);
+	if (!FileName.IsEmpty() && Library.Exists(Design.Name) && PendingReplaceFileName != FileName)
+	{
+		PendingReplaceFileName = FileName;
+		ShowFileMessage(FString::Printf(TEXT("A ship called \"%s\" is already saved. Click Save again to replace it."), *FileName), false);
+		return;
+	}
+	PendingReplaceFileName.Reset();
+
+	TArray<FString> Messages;
+	if (Library.Save(Design, Messages))
+	{
+		ShowFileMessage(FString::Printf(TEXT("Saved \"%s\"."), *FileName), true);
+		RebuildSavedList();
+		return;
+	}
+	FString Text = TEXT("Not saved:");
+	for (const FString& Message : Messages)
+	{
+		Text += TEXT("\n- ") + Message;
+	}
+	ShowFileMessage(Text, false);
+}
+
+void SProjectIDesignerPanel::OnLoadClicked(const FString& ShipName)
+{
+	PendingReplaceFileName.Reset();
+	FProjectIShipDesign Loaded;
+	TArray<FString> Messages;
+	if (!Library.Load(ShipName, Catalogue.Get(), Loaded, Messages))
+	{
+		FString Text = FString::Printf(TEXT("\"%s\" could not be loaded. The physics core says:"), *ShipName);
+		for (const FString& Message : Messages)
+		{
+			Text += TEXT("\n- ") + Message;
+		}
+		ShowFileMessage(Text, false);
+		return;
+	}
+
+	Design = MoveTemp(Loaded);
+	NameBox->SetText(FText::FromString(Design.Name));
+	ApplyChange();
+
+	FString Text = FString::Printf(TEXT("Loaded \"%s\"."), *ShipName);
+	for (const FString& Message : Messages)
+	{
+		Text += TEXT("\n- ") + Message;
+	}
+	ShowFileMessage(Text, true);
+}
+
+void SProjectIDesignerPanel::RebuildSavedList()
+{
+	SavedList->ClearChildren();
+	const TArray<FString> Names = Library.SavedShipNames();
+	if (Names.Num() == 0)
+	{
+		SavedList->AddSlot().AutoHeight()
+		[
+			SNew(STextBlock).Text(LOCTEXT("NoneSaved", "None yet. Name your ship and click Save.")).Font(Font("Regular", 11)).ColorAndOpacity(DimColour)
+		];
+		return;
+	}
+	for (const FString& ShipName : Names)
+	{
+		SavedList->AddSlot().AutoHeight().Padding(0.0f, 1.0f)
+		[
+			SNew(SHorizontalBox)
+			+ SHorizontalBox::Slot().FillWidth(1.0f).VAlign(VAlign_Center)
+			[
+				SNew(STextBlock).Text(FText::FromString(ShipName)).Font(Font("Regular", 11)).ColorAndOpacity(TextColour)
+			]
+			+ SHorizontalBox::Slot().AutoWidth()
+			[
+				SmallButton(LOCTEXT("Load", "Load"), LOCTEXT("LoadTip", "Put this saved ship on the pad (the ship there now is replaced)"), true,
+					FOnClicked::CreateLambda([this, ShipName]()
+					{
+						OnLoadClicked(ShipName);
+						return FReply::Handled();
+					}))
+			]
+		];
+	}
 }
 
 void SProjectIDesignerPanel::ApplyChange()
@@ -324,7 +478,9 @@ void SProjectIDesignerPanel::RebuildChecks()
 
 FReply SProjectIDesignerPanel::OnKeyDown(const FGeometry& MyGeometry, const FKeyEvent& InKeyEvent)
 {
-	if (InKeyEvent.GetKey() == EKeys::E || InKeyEvent.GetKey() == EKeys::Escape)
+	// While the player types a name, E is a letter, not "close".
+	const bool bTypingName = NameBox.IsValid() && (NameBox->HasKeyboardFocus() || NameBox->HasFocusedDescendants());
+	if ((InKeyEvent.GetKey() == EKeys::E && !bTypingName) || InKeyEvent.GetKey() == EKeys::Escape)
 	{
 		OnCloseRequested.ExecuteIfBound();
 		return FReply::Handled();

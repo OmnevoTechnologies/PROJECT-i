@@ -13,7 +13,7 @@ the owner's go-ahead).
 | B1 | Install check and empty project: confirm the Unreal Engine 5 version, Visual Studio (2026, or 2022 version 17.14 or later) with the C++ game workload, and git. A C++ project that compiles and opens. README, ROADMAP.md, CLAUDE.md. | Done (Dec 7) |
 | B2 | The hangar: a tall high-bay building sized for a ~120 m rocket, blocked out with basic shapes, lighting, a build pad in the centre, and a first-person character to walk around inside it. | Done (Dec 6) |
 | B3 | Plug in the physics core with the unit-converting adapter. Prove it with a test object falling under the core's gravity. | Done (Dec 7) |
-| B4 | Ship designer v1: stack parts on the build pad (engines, tanks, payload bay, nose). Add, remove, reorder. Save and load in the shared ship format. | In progress (started Dec 7) |
+| B4 | Ship designer v1: stack parts on the build pad (engines, tanks, payload bay, nose). Add, remove, reorder. Save and load in the shared ship format. | Done (Dec 7) |
 | B5 | Live stats panel: mass, thrust-to-weight and delta-v from the core, updating during building. | Planned |
 | B6 | Roll out and launch: open the hangar doors, move to a pad, throttle up, the physics core drives the flight, every flight recorded. | Planned |
 | B7 | Visual pass: gritty "used future" materials, lighting, atmosphere. | Planned |
@@ -75,7 +75,9 @@ Brief: `docs/b4-ship-designer.md`.
 | 1. Catalogue and ship conversion | Done (Dec 7), owner confirmed all 11 tests pass in the editor. `Data/parts-catalogue.json` holds 8 made-up test parts (written as a ship file, so the core checks every number; each part labelled `made_up`). New module `ProjectIDesigner`: the catalogue, the design (one straight stack, bottom first; point parts mount at the centre of the part below), conversion to and from the core ship and its file text. Adapter gained the upright-ship conversion. Tests: `ProjectI.Designer.*` (5, including rebuilding the core example ship exactly) and `ProjectI.Physics.Adapter.UprightShip`. |
 | 2. Ship on the pad | Done (Dec 7), owner checked it in Play. `AProjectIShipOnPad` (`ShipOnPad` in Hangar/BuildPad, on the pad top at z = 50 cm) draws the design as basic shapes sized from each part (cylinders; cone for the nose; 50 cm box for a point part, so the gyro sits hidden inside the flight computer), coloured by type (display choice). Until the player builds one it shows the core example ship (36.5 m) built from the catalogue. Stand-in rocket removed. Tests: `ProjectI.Designer.ShipOnPad.*` (2); 13 tests pass. |
 | 3. Designer console and panel | Done (Dec 7), owner built ships in Play. `AProjectIDesignerConsole` (`DesignerConsole` in Hangar/Designer, 4 m right of the walk to the pad): within 4 m and looking at it shows "E: Ship designer"; E opens the Slate panel `SProjectIDesignerPanel` (mouse pointer, player stops); E, Esc or Close closes it. Panel: catalogue buttons add a part on top; part list top first with stage -/+, Up, Down, X; Remove all; height and part count; the core's checks (green, or orange with its reasons). Every change redraws the ship on the pad. Changes last only until Play stops (saving is stage 4). No automated tests for the panel itself; the design model under it is tested. |
-| 4. Save and load | Next |
+| 4. Save and load | Done (Dec 7), owner saved a ship, restarted the editor and loaded it back. Panel: Name box and Save; Saved ships list with Load. `FProjectIShipLibrary` writes `Saved/Ships/<name>.ship.json` (not in git) through the core's `shipToJson`, only if `validateShip` accepts the ship; loads through `loadShipFromJson`, showing the core's reasons if refused. Unsafe file-name characters become `_`; saving onto an existing name asks for a second click. E types a letter while the name box has focus. Tests: `ProjectI.Designer.ShipLibrary.*` (3); 16 tests pass. |
+
+B4 is finished. Next: B5, the live stats panel.
 
 ## How the physics-core plan changes these steps
 
@@ -92,8 +94,8 @@ Brief: `docs/b4-ship-designer.md`.
 ### Code removed at B3, to rebuild on the physics core
 
 - The test flight pawn (rebuilt at B6: it must send commands to the flight computer and read
-  telemetry for its display) and the ship design component (rebuilt at B4: it must produce the
-  physics-core ship JSON) were removed with ShipCore. Last version: commit `3371d69`.
+  telemetry for its display) and the ship design component (rebuilt at B4 as the `ProjectIDesigner`
+  module, done) were removed with ShipCore. Last version: commit `3371d69`.
 - The engine workbench idea (injector, chamber, nozzle, pump) becomes a layer that calculates the
   thrust and specific impulse written into the ship file's engine parts.
 

@@ -49,6 +49,9 @@ commit after each working stage, and show the owner a screenshot before calling 
   the one place units and axes are converted; add any new conversion there, with a test.
 - The physics core library must be rebuilt with the script whenever `../physics-core` changes,
   then the game rebuilt.
+- `Source/ProjectIDesigner/`: the ship designer (B4): parts catalogue (`Data/parts-catalogue.json`,
+  made-up test parts), the design model, the ship drawn on the pad, the console and its Slate
+  panel, and saved ships in `Saved/Ships/`. It reaches the core only through `ProjectIPhysics`.
 - ShipCore, the old embedded physics library, and the classes that wrapped it (test flight pawn,
   ship design component, catalog helpers, old game mode) were removed at B3. Their last version
   is in commit `3371d69`.
