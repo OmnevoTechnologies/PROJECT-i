@@ -22,6 +22,15 @@ Two workstreams share this repository: `physics-core/` and `game/`. Read this fi
 - The game's story starts in the year **2050** (owner, Dec 8). Technology that exists by then is
   available from the start; more advanced technology is researched in play.
 
+## Platforms
+
+- **Console is a required target** (owner, Dec 8): "I want to make it for console no matter what."
+  Development is on PC first; nothing may be built in a way that only works with a mouse and
+  keyboard.
+- Every control gets a gamepad mapping as well as keyboard and mouse. Screens (the ship designer
+  especially) must be usable with a controller and readable from a sofa.
+- The physics core has no platform dependencies and must stay that way.
+
 ## Rules that span both halves
 
 - **The game never does its own flight maths.** All mass, thrust, gravity and motion come from the

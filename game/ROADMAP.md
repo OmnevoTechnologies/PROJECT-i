@@ -99,6 +99,18 @@ B4 is finished. Next: B5, the live stats panel.
 - The engine workbench idea (injector, chamber, nozzle, pump) becomes a layer that calculates the
   thrust and specific impulse written into the ship file's engine parts.
 
+## Console (owner's requirement, Dec 8)
+
+The game must ship on console. Work stays on PC for now, with these consequences:
+
+- **Gamepad controls** are added alongside keyboard and mouse. The first-person character has
+  keyboard and mouse only so far; gamepad mappings are to be added once the owner has a controller
+  to tune them with.
+- **B4 (ship designer) and B5 (stats panel) are designed for a controller from the start.**
+  Retrofitting controller support onto a mouse-only builder is the expensive mistake to avoid.
+- Console builds themselves need approval from each console maker and their development kits.
+  That is a business step for later, not a coding one.
+
 ## After B7 (decided by the owner on Dec 8; not yet broken into steps)
 
 Details and the owner's wording are in idea 3 of `../docs/game-ideas.md`.
