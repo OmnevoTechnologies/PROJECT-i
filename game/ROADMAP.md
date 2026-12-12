@@ -136,8 +136,11 @@ Details and the owner's wording are in idea 3 of `../docs/game-ideas.md`.
 - Save and share ship designs; feed designs and flights to Adom.
 - Moon base, shared online world, warp and propulsion labs (see the design doc).
 - Ideas the owner has asked to keep, not yet scheduled: `../docs/game-ideas.md`.
-- Look and feel reference for B7 (owner, Dec 12): idea 7 of `../docs/game-ideas.md` describes
-  the grounded, worn, panel-over-machinery look to aim for. Reference only; nothing is copied.
+- Look and feel reference (owner, Dec 12): idea 7 of `../docs/game-ideas.md` describes a grounded,
+  worn, panel-over-machinery look. The owner decided it is the look of **one faction**, not the
+  whole game. Reference only; nothing is copied.
+- Ground machines (owner, Dec 12): the game will have them. Kinds, roles and timing not decided.
+- First contact (owner, Dec 12): not in the game for now.
 - Build sites beyond the tall hangar (owner's direction, Dec 8): the B2 hangar is the current-Earth
   stack hangar only. Factories, inventory storage, open-air build arenas, and different sites on
   the Moon and Mars are described in idea 3 of `../docs/game-ideas.md`.

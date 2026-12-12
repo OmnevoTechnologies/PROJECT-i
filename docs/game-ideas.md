@@ -424,10 +424,21 @@ Nothing should be copied from them.
   Whether aliens appear in the game at all is still an open question in the design doc (the
   Sol-era species question). Keeping this reference does not decide it.
 
-**Open questions for the owner.**
+**Decisions (owner, 12 Dec 2026).**
 
-1. Is this the look for the whole game, or for one faction or era?
-2. Does the game have ground machines such as walkers and robots, or only ships and sites?
-3. Does "first contact" belong in the story, and if so in which era?
+| Question | Decision |
+| --- | --- |
+| Whole game or one faction? | **Just a faction.** This look belongs to one faction, not the whole game |
+| Ground machines? | **Yes.** The game will have ground machines |
+| First contact in the story? | **Not yet.** It does not belong in the game for now |
 
-**Status:** noted only. Nothing is scheduled or built.
+What follows from these (Claude's reading):
+
+- Other factions need their own looks, and the game as a whole still needs its base visual
+  direction for B7. This reference does not settle that.
+- Which faction this look belongs to is not named yet.
+- Ground machines are now part of the game's scope, but their kinds and roles (construction,
+  cargo, security) and where they come in the step order are not decided.
+- "Not yet" leaves first contact open for later; it is not ruled out.
+
+**Status:** decisions recorded. Nothing is scheduled or built.
