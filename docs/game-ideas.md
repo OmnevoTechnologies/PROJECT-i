@@ -517,3 +517,48 @@ a server at the same moment. The usual answer keeps the owner's rule honest:
    conflict.)
 
 **Status:** noted only. Nothing is scheduled or built. Physics-core work is on its Later list.
+
+## 9. Factions (added 12 Dec 2026)
+
+**Source:** the owner's direction, gathered from several messages. A design note; nothing to
+verify.
+
+**Decisions so far (owner).**
+
+| Point | Decision |
+| --- | --- |
+| How many | **Hundreds.** None is named yet |
+| Who creates them | **The game, or both the game and players.** "A player can create a faction and grow it" |
+| How big they are | **"Like whole colonies, like whole civilizations, essentially"** |
+| Their looks | The look in idea 7 belongs to **one faction**, not the whole game |
+| Secrets | Classified technology can be shared at faction level (idea 5) |
+| Conflict | The game has conflict and war (idea 5) |
+
+**What follows (Claude's reading, to be confirmed).**
+
+- **A faction is the game's main social unit.** It is the thing that owns build sites and
+  factories (idea 3), holds classified technology (idea 5), takes on public specs such as the
+  Mars enclosure (idea 4), runs working machines (idea 8), and has a look (idea 7).
+- **"Grow it" needs a definition.** A civilization has people, territory, industry and
+  knowledge. Which of these does the game count? This also decides whether a faction's people
+  are other players, computer-run inhabitants, or both.
+- **Two kinds of faction.** Game-made factions give the world a starting shape in 2050 and
+  somewhere for new players to belong. Player-made factions are what the hundreds come from.
+- **Looks have to be data.** With hundreds of factions, a look is a style family plus the
+  faction's own colours, accent and markings (idea 7).
+- **Civilization scale means new systems.** Population, government, economy, territory and
+  diplomacy are each a large piece of design. None exists yet. They belong after the ship,
+  factory and Moon steps, and should be built one at a time.
+
+**Open questions for the owner.**
+
+1. What does a faction need in order to grow: players, computer-run inhabitants, territory,
+   industry, research?
+2. Can one player alone be a faction? Can a player belong to more than one?
+3. What are the game-made factions in 2050? Invented ones, or based on real countries and
+   companies? (Using real ones raises its own questions and is the owner's call.)
+4. Who leads a faction and how are decisions made: one founder, elected leaders, something else?
+5. Can a faction be absorbed, split or destroyed? What happens to its sites and secrets?
+6. Where do factions enter the step order?
+
+**Status:** noted only. Nothing is scheduled or built.
