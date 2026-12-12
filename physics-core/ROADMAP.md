@@ -194,8 +194,10 @@ The game will have ground machines, "fully simulated like the ships". For the co
 when it is scheduled: ground contact and friction, terrain, wheels and tracks, then legs and
 balance control for walkers. The same rules as flight apply: built from parts in the ship file
 format (or a sibling of it), sensors and estimator, limited actuators, commands in through a
-computer, telemetry out. Nothing here is designed or built. Wheeled and tracked machines are the
-natural first step; legged machines are much harder.
+computer, telemetry out. Nothing here is designed or built. The owner wants wheeled machines and
+walkers first (Dec 12), designed by players part by part, through sections. Legged machines are
+much harder than wheeled ones, so wheels come first within that group and legs build on the same
+ground-contact foundation.
 
 ## Big picture to design for
 

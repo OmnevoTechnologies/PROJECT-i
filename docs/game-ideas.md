@@ -506,17 +506,32 @@ a server at the same moment. The usual answer keeps the owner's rule honest:
   used), using figures that were *measured from its own full simulation*. The numbers stay real;
   only the detail is skipped when nobody is there to see it.
 
+**Further decisions (owner, 12 Dec 2026).**
+
+| Question | Decision |
+| --- | --- |
+| Which families come first? | **Wheeled machines and walkers** |
+| Can players design ground machines? | **Yes, part by part, through sections** |
+
+"Through sections" is recorded as the owner said it. Claude's reading, to be confirmed: a machine
+is built up from sections (for example a chassis, a drive or leg section, a power section, a body
+or tool section), and each section is made of parts. That is close to how ships are already
+stacked in the designer.
+
+A note on the order: walkers are the hardest family, because a legged machine has to keep its
+balance. Wheeled machines can share almost everything with them (ground contact, friction,
+terrain, the designer, the driving computer), so Claude's suggestion is to build wheeled first
+*within* that first group and add legs on top of the same foundation.
+
 **Open questions for the owner.**
 
 1. Is the bookkeeping rule above acceptable for machines no player is near?
-2. Which family comes first? Claude's suggestion: wheeled and tracked work machines, because the
-   factory chain needs them and they are the easiest.
-3. Can players design ground machines part by part, like ships, or are some bought ready-made?
-4. Where does this sit in the step order: with the factory after B7, or later?
-5. Are there machines that fight, or only machines that work? (The owner has said the game has
+2. Is Claude's reading of "through sections" right?
+3. Where does this sit in the step order: with the factory after B7, or later?
+4. Are there machines that fight, or only machines that work? (The owner has said the game has
    conflict.)
 
-**Status:** noted only. Nothing is scheduled or built. Physics-core work is on its Later list.
+**Status:** decisions recorded. Nothing is scheduled or built. Physics-core work is on its Later list.
 
 ## 9. Factions (added 12 Dec 2026)
 
