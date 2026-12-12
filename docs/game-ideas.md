@@ -431,14 +431,32 @@ Nothing should be copied from them.
 | Whole game or one faction? | **Just a faction.** This look belongs to one faction, not the whole game |
 | Ground machines? | **Yes.** The game will have ground machines |
 | First contact in the story? | **Not yet.** It does not belong in the game for now |
+| How are ground machines simulated? | **Fully simulated, like the ships** |
+| Factions | **None named yet. There will be hundreds of them** |
 
-What follows from these (Claude's reading):
+What follows from these (Claude's reading, to be confirmed):
 
-- Other factions need their own looks, and the game as a whole still needs its base visual
-  direction for B7. This reference does not settle that.
-- Which faction this look belongs to is not named yet.
-- Ground machines are now part of the game's scope, but their kinds and roles (construction,
-  cargo, security) and where they come in the step order are not decided.
+- **Ground machines become a physics-core job.** "Fully simulated like the ships" means the same
+  rules apply: built from parts, real mass and forces, driven through a computer with sensors and
+  limited actuators, never steered directly by the game. The core handles flight only today. It
+  would need ground contact, friction, wheels or tracks, and for walkers, legs and balance.
+  Walking is the hardest of these: keeping a legged machine upright is a control problem in its
+  own right. A sensible order is wheeled and tracked machines first, legged ones later.
+- **Hundreds of factions cannot each have a hand-made look.** The look has to be a system: a
+  small number of style families (this reference being one), each with settings a faction
+  chooses, such as colours, accent, markings and wear. A faction's look is then data, like a
+  ship's parts.
+- **Who makes the factions is the question underneath.** Hundreds suggests players found and run
+  them. If so, factions need rules for creation, membership and naming, and they tie directly to
+  classified technology (idea 5), which is shared at faction level.
+- The game as a whole still needs its base visual direction for B7.
 - "Not yet" leaves first contact open for later; it is not ruled out.
+
+**Open questions for the owner.**
+
+1. Are factions created by players, by the game, or both?
+2. How many style families should there be, and does a faction pick one and customise it?
+3. Which ground machines come first: wheeled or tracked vehicles for build sites, or walkers?
+4. Where do ground machines sit in the step order?
 
 **Status:** decisions recorded. Nothing is scheduled or built.

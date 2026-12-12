@@ -139,7 +139,10 @@ Details and the owner's wording are in idea 3 of `../docs/game-ideas.md`.
 - Look and feel reference (owner, Dec 12): idea 7 of `../docs/game-ideas.md` describes a grounded,
   worn, panel-over-machinery look. The owner decided it is the look of **one faction**, not the
   whole game. Reference only; nothing is copied.
-- Ground machines (owner, Dec 12): the game will have them. Kinds, roles and timing not decided.
+- Ground machines (owner, Dec 12): the game will have them, fully simulated like the ships. That
+  is physics-core work first (see its roadmap). Kinds, roles and timing not decided.
+- Factions (owner, Dec 12): none named yet; there will be hundreds. Faction looks therefore have
+  to be data (style family plus colours and markings), not hand-made one by one.
 - First contact (owner, Dec 12): not in the game for now.
 - Build sites beyond the tall hangar (owner's direction, Dec 8): the B2 hangar is the current-Earth
   stack hangar only. Factories, inventory storage, open-air build arenas, and different sites on

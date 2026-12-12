@@ -188,6 +188,15 @@ staging events · sensor blending · orbital mechanics with multiple bodies · o
 engine reliability · flight computer presets (Stable / Responsive / Fuel-saver) · player-written
 plan scripts · Starship-style boost-back and tower catch as a skill-ceiling challenge.
 
+### Ground machines (owner's decision, Dec 12; not scheduled)
+
+The game will have ground machines, "fully simulated like the ships". For the core that means,
+when it is scheduled: ground contact and friction, terrain, wheels and tracks, then legs and
+balance control for walkers. The same rules as flight apply: built from parts in the ship file
+format (or a sibling of it), sensors and estimator, limited actuators, commands in through a
+computer, telemetry out. Nothing here is designed or built. Wheeled and tracked machines are the
+natural first step; legged machines are much harder.
+
 ## Big picture to design for
 
 - Baseline tech tier is Starship-class engineering (not the shape): an unmanned cargo carrier with
