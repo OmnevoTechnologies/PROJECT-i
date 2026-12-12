@@ -8,6 +8,10 @@ One repository holding everything for PROJECT-i, a real-physics space game: Sol 
 | `game/` | The Unreal Engine 5.8 game: hangar, ship designer, stats, flight. Does no flight maths of its own. | `game/README.md` |
 | `docs/` | Material shared by both: research references, and the game ideas inbox (`docs/game-ideas.md`). | `docs/references/README.md` |
 
+**Setting up a new computer:** follow the step-by-step guide "PROJECT-i: getting set up" at
+https://claude.ai/artifact/UAd1sHNtMcncFgueL2Xeoo (accounts, installs, building, opening the game,
+and the working rules for two people).
+
 Each of `physics-core/` and `game/` has its own `CLAUDE.md` (rules), `ROADMAP.md` (plan and status)
 and `README.md` (how to build and check). `CLAUDE.md` at this level holds the rules common to both.
 

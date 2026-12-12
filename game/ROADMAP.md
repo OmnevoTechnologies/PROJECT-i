@@ -99,6 +99,18 @@ B4 is finished. Next: B5, the live stats panel.
 - The engine workbench idea (injector, chamber, nozzle, pump) becomes a layer that calculates the
   thrust and specific impulse written into the ship file's engine parts.
 
+## Working with more than one person (Dec 12)
+
+The owner's brother is being set up on a second computer in another state, using the guide
+linked from the top-level `README.md`. Rules while two people work:
+
+- `git pull` before starting, `git push` when done.
+- **One person per Unreal level or asset at a time.** `.umap` and `.uasset` files cannot be
+  merged; agree who has which before opening it.
+- Each person uses their own GitHub, Epic and Claude accounts.
+- Git LFS file locking (which would enforce the level rule automatically) is not switched on.
+  It changes how every contributor's checkout behaves, so it waits for the owner's go-ahead.
+
 ## Console (owner's requirement, Dec 8)
 
 The game must ship on console. Work stays on PC for now, with these consequences:
