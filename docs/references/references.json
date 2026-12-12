@@ -300,6 +300,72 @@
       ],
       "notes": "Figures confirmed through a web search of NASA's release and the paper's abstract; the paper itself was not opened.",
       "game_use": "The real blocker that an optional terraforming project must overcome. See docs/game-ideas.md, idea 4."
+    },
+    {
+      "id": "ec-2026-camgraphic-state-aid",
+      "file": null,
+      "url": "https://www.cam.ac.uk/news/european-commission-greenlights-eu211-million-funding-for-cambridge-graphene-photonics-spinout",
+      "type": "press-release",
+      "primary_source": false,
+      "title": "European Commission greenlights EUR 211 million funding for Cambridge graphene photonics spinout",
+      "authors": [
+        "University of Cambridge"
+      ],
+      "institution": "University of Cambridge",
+      "venue": "cam.ac.uk",
+      "date": "2026-04",
+      "rights": "Linked, not copied.",
+      "topics": [
+        "graphene",
+        "photonics",
+        "materials",
+        "manufacturing"
+      ],
+      "research_tracks": [
+        "materials"
+      ],
+      "key_findings": [
+        "On 9 April 2026 the European Commission approved a EUR 211 million Italian state aid measure, a direct grant to CamGraPhIC, to develop graphene-based photonic optical transceivers.",
+        "The funds are to industrialise the technology and build a pilot manufacturing line in Italy; state aid case number SA.115733.",
+        "CamGraPhIC's parent, 2D Photonics, claims its chips use 80% less energy (company claim, reported by the press). The chips are not yet on sale."
+      ],
+      "notes": "Confirmed through web searches; the pages were not opened. Sources differ on the project's locations (Pisa and Bergamo, or Tuscany and Lombardy, or near Milan).",
+      "game_use": "Evidence of where graphene manufacturing stood in 2026. See docs/game-ideas.md, idea 6."
+    },
+    {
+      "id": "press-2026-graphene-lab-to-fab",
+      "file": null,
+      "url": "https://www.goodnewsnetwork.org/graphene-dream-becomes-a-reality-as-miracle-material-enters-production-for-better-chips-batteries",
+      "type": "news",
+      "primary_source": false,
+      "title": "Graphene moving from lab to factory (press coverage)",
+      "authors": [
+        "Good News Network",
+        "inkl (republishing The Guardian)",
+        "IDTechEx",
+        "Graphene Flagship"
+      ],
+      "institution": "Various",
+      "venue": "press",
+      "date": "2026",
+      "rights": "Linked, not copied.",
+      "topics": [
+        "graphene",
+        "batteries",
+        "materials",
+        "manufacturing",
+        "unverified-claim"
+      ],
+      "research_tracks": [
+        "materials"
+      ],
+      "key_findings": [
+        "Nanotech Energy (US) is reported to be manufacturing graphene-based lithium-ion batteries.",
+        "Graphene Flagship's science officer says graphene production problems are by and large solved; IDTechEx reports limited commercial uptake to date.",
+        "Not verified: a planned 30,000 cells a day at Nanotech Energy's Chico plant, and 'charges in seconds'."
+      ],
+      "notes": "Press coverage only. The owner first saw this as an Instagram post whose own last slide says it is 'not a revolution yet'.",
+      "game_use": "Background for graphene as a factory materials tier. See docs/game-ideas.md, idea 6."
     }
   ]
 }

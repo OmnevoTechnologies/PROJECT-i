@@ -311,3 +311,59 @@ goes.
    such as the roofed crater or valley of idea 4.
 
 **Status:** rules recorded, with open points. Not on the roadmap; nothing is scheduled or built.
+
+## 6. Graphene as a material (added 12 Dec 2026)
+
+**The idea.** Graphene is a single layer of carbon atoms in a honeycomb pattern, one atom thick.
+It is light, strong, and conducts heat and electricity well. In the game it is a materials
+technology: something factories (idea 3) can make and that improves ship structure, energy
+storage and electronics.
+
+**Where it came from.** An Instagram carousel (account "uncover.quantum") headlined "The 'miracle
+material' is finally real: graphene just entered mass production". Its own last slide, titled
+"Reality check", says: "much of it is pilot lines, additives and early products, not a revolution
+yet."
+
+**What is real, and how sure.**
+
+| Claim | Status | Source |
+| --- | --- | --- |
+| The European Commission approved EUR 211 million of Italian state aid for CamGraPhIC, a University of Cambridge spin-out, to develop graphene-based photonic transceivers and build a pilot manufacturing line. | Confirmed: approved 9 April 2026 | University of Cambridge news release; The Brussels Times |
+| CamGraPhIC's parent, 2D Photonics, claims its graphene optical chips use 80 % less energy. The chips are not on sale; a pilot plant is being built near Milan. | Reported; the 80 % figure is the company's claim | Good News Network and inkl coverage of a Guardian article |
+| Nanotech Energy (US) is manufacturing graphene-based lithium-ion batteries. | Reported | Same coverage |
+| Its Chico plant is planned to produce 30,000 cells a day. | Stated in the post; not found in a search | Not verified |
+| "Charges in seconds". | Unverified. The post itself says to treat it as a company goal until independent tests back it | Not verified |
+| Graphene production at scale is "by and large" a solved problem. | One expert view (Graphene Flagship). Others disagree: IDTechEx reports limited commercial uptake so far | Graphene Flagship; IDTechEx |
+| Graphene was first produced at the University of Manchester in 2004. | Stated in the post and widely documented; not looked up for this note | Not verified here |
+| Ben Jensen of 2D Photonics said graphene was "hyped to death". | Stated in the post; not found in a search | Not verified |
+| The headline's "stronger than steel" figure. | Cut off in the screenshot, so not recorded | Not verified |
+
+Figures were confirmed through web searches on 12 Dec 2026; the source pages themselves were not
+opened. The headline oversells: "entered mass production" means pilot lines and early products.
+
+**How it could fit the game.**
+
+- **A materials tier for the factory.** The joined factory (idea 3) fabricates components from
+  materials. Graphene-based materials are a natural step up from metals and ordinary composites,
+  and making them well, at scale, is the real-world difficulty: a good fit for "components take
+  time and resources".
+- **Starting point in 2050.** The game begins in 2050, with real 2026 progress behind it. A fair
+  reading is that some graphene products are available at the start (battery additives, chips)
+  and the hard ones (large structural parts) are researched. That is a design choice for the
+  owner, not a fact.
+- **Where it shows up in play.** Lighter structure means less dry mass and more delta-v, which
+  the stats panel already shows. Better energy storage for ships and bases. Lower-power flight
+  computers and communications. Heat spreading for radiators. Concrete additives for building on
+  the Moon and Mars.
+- **Honest numbers.** The famous strength figures are for a perfect one-atom-thick sheet. A real
+  part made with graphene is far weaker than that, and how much weaker depends on how it is made.
+  Before graphene becomes a game material, each property needs a cited figure for a real bulk
+  material, the same rule as every other material in the game.
+
+**Open questions for the owner.**
+
+1. In 2050, how much graphene technology is available from the start, and how much is researched?
+2. Is graphene one material, or a family (additive, sheet, composite) with different uses?
+3. Does making it need a special factory line, and is that a classifiable technology (idea 5)?
+
+**Status:** noted only. Nothing is scheduled or built.

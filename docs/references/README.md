@@ -25,6 +25,15 @@ Linked, not copied. Background for idea 1 in `../game-ideas.md`.
 | [NASA (2023), *NASA's Oxygen-Generating Experiment MOXIE Completes Mars Mission*](https://www.nasa.gov/missions/mars-2020-perseverance/nasas-oxygen-generating-experiment-moxie-completes-mars-mission/) | Primary (press release) | Oxygen has been made from Mars' air on Mars: 122 g in total, at best 12 g an hour at 98 % purity or better. |
 | [Gasworld (2026), *China explores plasma-based route to oxygen production from CO2 on Mars*](https://gasworld.com/story/china-explores-plasma-based-route-to-oxygen-production-from-co2-on-mars/2265226.article/), with SCMP, Newsweek and TRT World coverage | Secondary (news) | A Chinese lab prototype splits CO2 with microwave plasma at low temperature. No oxygen production rate confirmed; paper not found. |
 
+## Materials (graphene)
+
+Linked, not copied. Background for idea 6 in `../game-ideas.md`.
+
+| Source | Type | What it establishes |
+| --- | --- | --- |
+| [University of Cambridge (2026), *European Commission greenlights EUR 211 million funding for Cambridge graphene photonics spinout*](https://www.cam.ac.uk/news/european-commission-greenlights-eu211-million-funding-for-cambridge-graphene-photonics-spinout) | Secondary (university release) | The EU approved EUR 211 million of Italian state aid on 9 April 2026 for CamGraPhIC to build a pilot line for graphene photonic chips. |
+| [Good News Network (2026), graphene enters production for chips and batteries](https://www.goodnewsnetwork.org/graphene-dream-becomes-a-reality-as-miracle-material-enters-production-for-better-chips-batteries), with inkl, IDTechEx and Graphene Flagship coverage | Secondary (news) | Early commercial products exist (battery cells, additives); experts disagree on how solved large-scale production is. |
+
 ## Terraforming
 
 Linked, not copied. Background for idea 4 in `../game-ideas.md`.
