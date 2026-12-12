@@ -460,3 +460,60 @@ What follows from these (Claude's reading, to be confirmed):
 4. Where do ground machines sit in the step order?
 
 **Status:** decisions recorded. Nothing is scheduled or built.
+
+## 8. Ground machines and robots (added 12 Dec 2026)
+
+**Source:** the owner's direction, following idea 7. A design note; nothing to verify.
+
+**Decisions so far (owner, 12 Dec 2026).**
+
+- The game will have ground machines, **fully simulated like the ships**.
+- The range is wide. In the owner's words: "different types of ground machines like Star Wars or
+  things of that nature, drones, everything that you can think about as far as robots in the
+  future", including "industrial things that the world might have, like driverless vehicles",
+  "heavy equipment", and "things that sustain the economy".
+
+**The kinds this covers (Claude's grouping, to be confirmed).**
+
+| Family | Examples | What the physics core needs first |
+| --- | --- | --- |
+| Wheeled and tracked work machines | Heavy equipment, haulers, cranes, transporters that move parts from the factory to the hangar | Ground contact, friction, terrain, wheels and tracks |
+| Driverless vehicles | Cargo and passenger vehicles that drive themselves | The same, plus a driving computer (sensors, estimator, controller: the same pattern as the flight computer) |
+| Drones | Flying robots for survey, lifting and inspection | Air: the atmosphere and drag work already on the core's Later list, plus rotors |
+| Walkers and robots | Legged machines, humanoid and animal-like robots | Legs and balance control. Much the hardest |
+
+**What follows (Claude's reading, to be confirmed).**
+
+- **It fits the game's pattern.** Every one of these is "a body built from parts, with sensors, a
+  computer and limited actuators". That is exactly how ships already work in the physics core, so
+  the same designer, the same file format idea and the same telemetry can serve machines.
+- **They give the factory chain its workers.** Idea 3 needs parts moved from the factory to
+  storage to the hangar. Haulers, cranes and transporters are the natural first machines, and
+  they are the easiest family to simulate.
+- **"Things that sustain the economy" implies an economy to sustain.** Mining, hauling, building
+  and power are a whole layer of the game that is not designed yet. The design notes mention an
+  economy; this is where it starts to need detail.
+- **Star Wars is a reference for feel only.** The project's machines must be its own designs,
+  the same rule as idea 7.
+
+**A limit to plan for: not everything can be fully simulated at once.** A ship is simulated at
+400 steps a second. A world with thousands of working machines cannot all run at that detail on
+a server at the same moment. The usual answer keeps the owner's rule honest:
+
+- A machine is **fully simulated** whenever a player is designing it, testing it, operating it or
+  standing near it.
+- Away from players, it runs as **bookkeeping** (so many tonnes moved per hour, so much energy
+  used), using figures that were *measured from its own full simulation*. The numbers stay real;
+  only the detail is skipped when nobody is there to see it.
+
+**Open questions for the owner.**
+
+1. Is the bookkeeping rule above acceptable for machines no player is near?
+2. Which family comes first? Claude's suggestion: wheeled and tracked work machines, because the
+   factory chain needs them and they are the easiest.
+3. Can players design ground machines part by part, like ships, or are some bought ready-made?
+4. Where does this sit in the step order: with the factory after B7, or later?
+5. Are there machines that fight, or only machines that work? (The owner has said the game has
+   conflict.)
+
+**Status:** noted only. Nothing is scheduled or built. Physics-core work is on its Later list.
