@@ -367,3 +367,67 @@ opened. The headline oversells: "entered mass production" means pilot lines and 
 3. Does making it need a special factory line, and is that a classifiable technology (idea 5)?
 
 **Status:** noted only. Nothing is scheduled or built.
+
+## 7. Look and feel reference: grounded "first contact" hardware (added 12 Dec 2026)
+
+**Source:** an Instagram carousel of 15 images titled "FIRST CONTACT" (account "_ai__ro_"), which
+Instagram labels as AI content. The owner sent it to be kept in the notes. This is a visual
+reference, not a research claim, so there is nothing to verify.
+
+**The images are not stored in the repository.** They are someone else's work. What follows is a
+description in words of what makes the look work, to guide the project's own original designs.
+Nothing should be copied from them.
+
+**What is in the set.**
+
+| Subject | What it shows |
+| --- | --- |
+| Landed and crashed ships | Long, slab-sided, blocky hulls sitting on grass, mud, a beach and a river. White and grey armour panels over exposed black machinery in the middle. One lies in a furrow it ploughed on landing. One is enormous, with soldiers tiny beneath it |
+| Small craft | A low, wedge-shaped vehicle half sunk in mud; a four-legged lander standing in shallow water with red engine pods |
+| A walker | A dark faceted diamond-shaped body on four thin legs, towering over a city |
+| Machines and robots | Tall two-legged and four-legged machines: black armour plates, white panels, exposed cables, hoses and pistons, small warning labels |
+| People | Soldiers and technicians in present-day field gear, standing around the hardware, examining it, working on a machine on a table with cables and instruments |
+
+**What makes the look, and what to take from it.**
+
+- **Hard, flat panels over visible machinery.** Armour plates with gaps that show pipes, cables
+  and structure. It reads as engineered, not styled. This fits the project's "used future" target
+  for B7.
+- **Worn, dirty and marked.** Mud, scratches, chipped paint, stencilled numbers, small warning
+  labels and panel lines. Things look used and maintained.
+- **A tight palette.** Off-white, grey and black, with one accent colour (red) used sparingly.
+- **Overcast, foggy light.** Flat grey skies and haze. Distant objects fade, which sells size.
+- **Scale by people.** A person next to every big object. The game's hangar already does this
+  with the 120 m stand-in rocket; the same rule applies to every ship and site.
+- **Present-day people beside advanced hardware.** Ordinary field gear next to the machines
+  makes the machines believable.
+- **Ships on real ground.** Landed in fields, on beaches, in water. Useful for how sites and
+  landings look on Earth.
+
+**How it could fit the game.**
+
+- **B7 (visual pass).** A direction for materials, lighting and weathering in the hangar and on
+  ships: panel materials with wear, stencils and labels, fog and overcast light.
+- **Ship parts.** The designer's parts could share this language: flat armour panels, exposed
+  mechanical sections between them, a single accent colour per faction.
+- **Factions.** Different palettes and marking styles per faction, on the same underlying look.
+- **Ground machines.** Walkers and robots suggest construction, cargo and security machines for
+  build sites (idea 3), if the game goes there.
+
+**Cautions.**
+
+- **Reference only.** Use it for mood and principles. The project's ships, machines and markings
+  must be its own designs.
+- **Physics first.** Several of these shapes would not fly as drawn. In this game a ship's shape
+  comes from its parts and has to work in the physics core; the look is applied on top.
+- **Theme.** The set is about first contact, with soldiers and what appear to be alien bodies.
+  Whether aliens appear in the game at all is still an open question in the design doc (the
+  Sol-era species question). Keeping this reference does not decide it.
+
+**Open questions for the owner.**
+
+1. Is this the look for the whole game, or for one faction or era?
+2. Does the game have ground machines such as walkers and robots, or only ships and sites?
+3. Does "first contact" belong in the story, and if so in which era?
+
+**Status:** noted only. Nothing is scheduled or built.
