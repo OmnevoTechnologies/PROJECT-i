@@ -25,6 +25,14 @@ Linked, not copied. Background for idea 1 in `../game-ideas.md`.
 | [NASA (2023), *NASA's Oxygen-Generating Experiment MOXIE Completes Mars Mission*](https://www.nasa.gov/missions/mars-2020-perseverance/nasas-oxygen-generating-experiment-moxie-completes-mars-mission/) | Primary (press release) | Oxygen has been made from Mars' air on Mars: 122 g in total, at best 12 g an hour at 98 % purity or better. |
 | [Gasworld (2026), *China explores plasma-based route to oxygen production from CO2 on Mars*](https://gasworld.com/story/china-explores-plasma-based-route-to-oxygen-production-from-co2-on-mars/2265226.article/), with SCMP, Newsweek and TRT World coverage | Secondary (news) | A Chinese lab prototype splits CO2 with microwave plasma at low temperature. No oxygen production rate confirmed; paper not found. |
 
+## Flight control
+
+Background for idea 10 in `../game-ideas.md`. Not a source of figures.
+
+| Source | Type | What it establishes |
+| --- | --- | --- |
+| Instagram post, account "engrprogrammer2494" (Dec 2026), *Rocket Landing (Falcon 9-style): Gimbal + Throttle: PID, LQR and MPC in MATLAB* (no link captured) | Secondary (social post, unverified) | A worked example comparing four controllers on the same powered landing and gust, scored by one number. Its numbers are model values, not sourced data. |
+
 ## Materials (graphene)
 
 Linked, not copied. Background for idea 6 in `../game-ideas.md`.

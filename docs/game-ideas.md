@@ -577,3 +577,71 @@ verify.
 6. Where do factions enter the step order?
 
 **Status:** noted only. Nothing is scheduled or built.
+
+## 10. Powered landing and smarter flight computers (added 15 Dec 2026)
+
+**Where it came from.** An Instagram post (account "engrprogrammer2494") titled "Rocket Landing
+(Falcon 9-style)", subtitled "Gimbal + Throttle: PID, LQR and MPC in MATLAB". It is one
+engineer's worked example: a booster comes down under power, steering with engine swivel and
+throttle, and four ways of controlling it are compared against the same crosswind gust.
+
+**What the post shows, in plain words.**
+
+- **The set-up.** A booster 600 m up, falling at 95 m/s, 45 m off its pad and tilted 2 degrees,
+  hit by an 18 m/s crosswind gust from 3 s to 8 s. It has to touch down slowly, upright and on
+  the pad.
+- **Four controllers, same test.**
+
+  | Controller | How it works | In the post's test |
+  | --- | --- | --- |
+  | None | Engine fixed straight, same braking burn | Drifts and misses the pad: nothing pushes it back |
+  | PID | Reacts to the error: how far off, how fast it is changing, and how long it has been off | Steers back using full swivel |
+  | LQR | Gains worked out by maths to balance accuracy against effort, re-tuned as the rocket gets lighter | Steers back |
+  | MPC | Plans the whole remaining flight to touchdown every moment, knowing its own limits (swivel range, throttle range) | Steers back, planning within the limits |
+
+- **One score for all of them.** A single number built from how far it missed, how fast it was
+  moving sideways and downwards at touchdown, and how tilted it was. Lower is better. Every
+  controller is tuned against that same score and the same disturbance, so the comparison is fair.
+- **A definition of a safe touchdown:** slow enough downwards, slow enough sideways, nearly
+  upright, and on the pad.
+
+**How it lines up with the physics core.** This is the same machinery the core already has.
+
+| In the post | In PROJECT-i's physics core today |
+| --- | --- |
+| Engine swivel makes torque: thrust x lever arm x sin(angle) | Same equation, built and tested (step 5) |
+| Propellant flow = thrust / (Isp x g0) | Same equation, checked against NASA Saturn V data (step 4) |
+| Same gust, different controllers, side by side | Built (step 7), but only P against PD |
+| One score for every controller | Planned: it is how the AI science agents will judge designs |
+| PID, LQR and MPC controllers | Only PD exists. Adding the "I" term for PID was flagged at step 6 |
+| Throttle controlled by the computer | Not built. Throttle is a fixed command today |
+| Air drag, and crosswind given as a wind speed | Not built. Atmosphere is on the core's Later list |
+| Coming down and touching the pad | Not built. No ground contact and no descent guidance |
+
+**How it could fit the game.**
+
+- **Tiers of flight computer.** The controller type becomes a property of the flight computer
+  part: a simple one (PID) available from the start in 2050, better ones (LQR, then MPC) bought or
+  researched. That matches the planned beginner presets and advanced tuning, and gives players a
+  reason to upgrade the computer, not just the engines.
+- **Powered landing as a goal.** Bringing a stage back and landing it is already on the core's
+  Later list as a skill-ceiling challenge. This post is a clear picture of what that test is.
+- **The score.** One honest number per landing is exactly what the AI science agents, and any
+  leaderboard, need.
+- **It teaches.** "Why did my rocket fall over?" answered by showing P-only, PID and MPC side by
+  side is the kind of thing this game can do that others cannot.
+
+**Honesty note.** The post's figures (thrust, specific impulse, drag coefficients, masses,
+gains) are one engineer's model values with no sources given. None is copied into the project;
+any real figure the game uses still has to be looked up and cited. The post's drawing resembles a
+real rocket; the game's ships stay its own designs.
+
+**Open questions for the owner.**
+
+1. Is powered landing wanted before the atmosphere work or after it? Without air, a landing can
+   be flown but there is no crosswind or drag, so it is a simpler problem than the post's.
+2. Are controller types something players buy, or something they research?
+3. Should the "I" term be added to the existing controller now, making it a full PID? It is a
+   small job and removes the small steady lean noted at step 6.
+
+**Status:** noted only. Nothing is scheduled or built. Added to the physics core's Later list.

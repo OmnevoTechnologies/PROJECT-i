@@ -366,6 +366,41 @@
       ],
       "notes": "Press coverage only. The owner first saw this as an Instagram post whose own last slide says it is 'not a revolution yet'.",
       "game_use": "Background for graphene as a factory materials tier. See docs/game-ideas.md, idea 6."
+    },
+    {
+      "id": "social-2026-rocket-landing-pid-lqr-mpc",
+      "file": null,
+      "url": null,
+      "type": "social-media-post",
+      "primary_source": false,
+      "title": "Rocket Landing (Falcon 9-style): Gimbal + Throttle: PID, LQR and MPC in MATLAB",
+      "authors": [
+        "Instagram account engrprogrammer2494"
+      ],
+      "institution": null,
+      "venue": "Instagram",
+      "date": "2026-12",
+      "rights": "Not copied. Described in words only.",
+      "topics": [
+        "flight-control",
+        "pid",
+        "lqr",
+        "mpc",
+        "powered-landing",
+        "gimbal",
+        "throttle",
+        "unverified"
+      ],
+      "research_tracks": [
+        "physics-core-flight-control"
+      ],
+      "key_findings": [
+        "Worked example of a planar powered landing steered by engine gimbal and throttle, comparing no control, cascade PID, gain-scheduled LQR and shrinking-horizon MPC.",
+        "All controllers face the same crosswind gust and are tuned against one touchdown score built from miss distance, sideways and vertical speed, and tilt.",
+        "Uses the same torque and mass-flow relations as the PROJECT-i physics core."
+      ],
+      "notes": "A hobbyist or educational post with no sources given. Its numbers (thrust, specific impulse, drag coefficients, masses, gains) are model values and must not be used as real-world figures. Seen by the owner as a screenshot; no link was captured.",
+      "game_use": "A picture of what a powered-landing test and a fair controller comparison look like. See docs/game-ideas.md, idea 10."
     }
   ]
 }

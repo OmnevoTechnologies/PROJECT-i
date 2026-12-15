@@ -188,6 +188,15 @@ staging events · sensor blending · orbital mechanics with multiple bodies · o
 engine reliability · flight computer presets (Stable / Responsive / Fuel-saver) · player-written
 plan scripts · Starship-style boost-back and tower catch as a skill-ceiling challenge.
 
+### Powered landing and more controller types (noted Dec 15; not scheduled)
+
+Bringing a ship down under power to a soft, upright touchdown on a pad, with the flight computer
+controlling throttle as well as engine swivel. Controller types beyond PD: PID, LQR (gains worked
+out by optimisation, re-tuned as mass changes) and MPC (plans ahead within the actuators'
+limits). Needs first: throttle under computer control, descent guidance, ground contact, and for
+a realistic test, the atmosphere and wind work. A single touchdown score lets controllers be
+compared fairly. See idea 10 in `../docs/game-ideas.md`.
+
 ### Ground machines (owner's decision, Dec 12; not scheduled)
 
 The game will have ground machines, "fully simulated like the ships". For the core that means,
