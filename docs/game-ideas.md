@@ -645,3 +645,64 @@ real rocket; the game's ships stay its own designs.
    small job and removes the small steady lean noted at step 6.
 
 **Status:** noted only. Nothing is scheduled or built. Added to the physics core's Later list.
+
+## 11. An AI assistant you talk to, with stores and a knowledge base (added 24 Dec 2026)
+
+**Source:** the owner's idea, from playing Starfield and having to ask a chatbot outside the game
+where to find a resource. A design note; nothing to verify.
+
+**The idea, in the owner's terms.**
+
+- **A voice assistant inside the game.** You speak to it as your character, through the
+  microphone already on the controller: "where can I find polymer?"
+- **It answers from what is known**, with a little history: where the thing is sold or found.
+- **It offers to act.** "Want me to set the coordinates?" On a yes, it sets them and marks the
+  place on the map, and you go there.
+- **The name.** "Jarvis" was only an example and cannot be used. The owner's own alternative was
+  "hey Adam".
+- **Stores**, where players upgrade and modify weapon systems, tools and suits.
+- **A knowledge base of the universe**: what humans and other species have discovered, geography,
+  places.
+
+**What follows (Claude's reading, to be confirmed).**
+
+- **The name is already there: Adom.** Adom is Omnevo's AI core and the game's data collector.
+  Making Adom the voice in the player's ear gives it a face in the game.
+- **It answers only from the game's own records.** The assistant looks things up in the
+  knowledge base; it does not make things up. If nothing is known it says so: "nobody in your
+  faction has found that yet." That keeps the project's honesty rule.
+- **It knows only what you are allowed to know:** what you or your faction have discovered, plus
+  what is public. It must not reveal classified technology (idea 5) or places nobody has found.
+  The knowledge base and the classification rules are one system.
+- **It acts through a short, fixed list of actions:** set a waypoint, mark the map, open a store
+  page, plot a route. It never flies the ship or spends money unless asked.
+- **The knowledge base grows by discovery.** Players exploring is what fills it in, which is
+  also the data Adom is meant to collect.
+- **Stores belong to the economy layer** that ideas 8 and 9 already point at.
+
+**Things to know before this is scheduled.**
+
+- **Each spoken question costs real money to answer** if it goes to a large AI model, and takes
+  a second or two. A two-level design keeps that under control: common requests ("where is X",
+  "set a waypoint") are handled directly from the data, and the AI model is used only for open
+  questions.
+- **It needs an internet connection** for the AI part. That fits an online game.
+- **Voice on console has rules.** Microphone audio is personal data. Console makers and privacy
+  law, for children especially, set requirements. Push-to-talk is the safer design than always
+  listening.
+- **It must also work by typing or menu**, for players with no microphone or who cannot speak.
+- **Which AI model, and what it costs per player, is a later decision.** It needs real figures
+  looked up, not guessed.
+- **It depends on things that do not exist yet:** a map, places to find, items, stores and the
+  knowledge base itself.
+
+**Open questions for the owner.**
+
+1. Is the assistant Adom?
+2. Push-to-talk, or always listening?
+3. Does it know everything in the game, or only what you and your faction have discovered?
+4. Does every player have it from the start in 2050, or is it earned or upgraded?
+5. Does a faction have its own, built on the faction's knowledge?
+6. Where does it sit in the step order?
+
+**Status:** noted only. Nothing is scheduled or built.
