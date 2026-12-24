@@ -702,12 +702,16 @@ where to find a resource. A design note; nothing to verify.
 | --- | --- |
 | Is the assistant Adom? | **Yes.** The in-game assistant is Adom |
 | Push-to-talk or always listening? | **Push-to-talk** |
+| What does it know? | **Only what you and your faction have discovered** |
 
 **Open questions for the owner.**
 
-1. Does it know everything in the game, or only what you and your faction have discovered?
-2. Does every player have it from the start in 2050, or is it earned or upgraded?
-3. Does a faction have its own, built on the faction's knowledge?
-4. Where does it sit in the step order?
+1. Does every player have it from the start in 2050, or is it earned or upgraded?
+2. Does a faction have its own, built on the faction's knowledge?
+3. Where does it sit in the step order?
+4. Does "what you have discovered" also include public knowledge: declassified technology
+   (idea 5) and what the game world already knows in 2050? Claude's suggestion is yes, or a new
+   player's Adom would know nothing at all.
+5. When a player leaves a faction, does their Adom forget what only the faction knew?
 
 **Status:** decisions recorded. Nothing is scheduled or built.
