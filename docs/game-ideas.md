@@ -696,13 +696,18 @@ where to find a resource. A design note; nothing to verify.
 - **It depends on things that do not exist yet:** a map, places to find, items, stores and the
   knowledge base itself.
 
+**Decisions (owner, 24 Dec 2026).**
+
+| Question | Decision |
+| --- | --- |
+| Is the assistant Adom? | **Yes.** The in-game assistant is Adom |
+| Push-to-talk or always listening? | **Push-to-talk** |
+
 **Open questions for the owner.**
 
-1. Is the assistant Adom?
-2. Push-to-talk, or always listening?
-3. Does it know everything in the game, or only what you and your faction have discovered?
-4. Does every player have it from the start in 2050, or is it earned or upgraded?
-5. Does a faction have its own, built on the faction's knowledge?
-6. Where does it sit in the step order?
+1. Does it know everything in the game, or only what you and your faction have discovered?
+2. Does every player have it from the start in 2050, or is it earned or upgraded?
+3. Does a faction have its own, built on the faction's knowledge?
+4. Where does it sit in the step order?
 
-**Status:** noted only. Nothing is scheduled or built.
+**Status:** decisions recorded. Nothing is scheduled or built.
