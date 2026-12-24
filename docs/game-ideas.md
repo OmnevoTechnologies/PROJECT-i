@@ -702,16 +702,31 @@ where to find a resource. A design note; nothing to verify.
 | --- | --- |
 | Is the assistant Adom? | **Yes.** The in-game assistant is Adom |
 | Push-to-talk or always listening? | **Push-to-talk** |
-| What does it know? | **Only what you and your faction have discovered** |
+| What does it know? | **Everything that is in the game.** (The owner first said "only what you and your faction have discovered", then changed it the same day) |
+
+**One conflict this creates (raised by Claude, not yet answered).** If Adom knows everything
+and tells any player who asks, then nothing can be kept secret: a rival could simply ask Adom for
+a faction's classified technology (idea 5), and exploration loses its point if Adom can name
+every place before anyone has been there. Claude's suggestion keeps the owner's decision and the
+earlier ones together:
+
+- Adom **knows** everything. That matches idea 5, where the operator and Adom always see
+  everything.
+- Adom **tells** a player everything about the game world: items, materials, stores, places,
+  how things work. This is the Starfield case, "where can I find polymer?", and it always gets
+  an answer.
+- The one thing Adom **will not tell** is another faction's classified technology.
+- Whether Adom also holds back places and things nobody has discovered yet is the owner's call.
+
+The earlier reading in this note, "it knows only what you are allowed to know", is replaced by
+the decision above.
 
 **Open questions for the owner.**
 
-1. Does every player have it from the start in 2050, or is it earned or upgraded?
-2. Does a faction have its own, built on the faction's knowledge?
-3. Where does it sit in the step order?
-4. Does "what you have discovered" also include public knowledge: declassified technology
-   (idea 5) and what the game world already knows in 2050? Claude's suggestion is yes, or a new
-   player's Adom would know nothing at all.
-5. When a player leaves a faction, does their Adom forget what only the faction knew?
+1. Does Adom keep other factions' classified technology to itself, as suggested above?
+2. Does Adom reveal places and things nobody has discovered yet?
+3. Does every player have it from the start in 2050, or is it earned or upgraded?
+4. Does a faction have its own, built on the faction's knowledge?
+5. Where does it sit in the step order?
 
 **Status:** decisions recorded. Nothing is scheduled or built.
