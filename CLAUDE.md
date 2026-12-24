@@ -20,6 +20,7 @@ Two workstreams share this repository: `physics-core/` and `game/`. Read this fi
 - In code, where a hyphen is not allowed, use `ProjectI`.
 - The AI core is **Adom**; the company is **Omnevo**.
 - Adom is also the assistant players talk to inside the game (owner, Dec 24), by push-to-talk.
+  Adom is the human factions' assistant; other factions can have their own, with other names.
 - The game's story starts in the year **2050** (owner, Dec 8). Technology that exists by then is
   available from the start; more advanced technology is researched in play.
 

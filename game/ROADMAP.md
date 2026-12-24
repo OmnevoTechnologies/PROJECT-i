@@ -148,9 +148,10 @@ Details and the owner's wording are in idea 3 of `../docs/game-ideas.md`.
 - Save and share ship designs; feed designs and flights to Adom.
 - Moon base, shared online world, warp and propulsion labs (see the design doc).
 - Ideas the owner has asked to keep, not yet scheduled: `../docs/game-ideas.md`.
-- An AI assistant the player talks to, stores, and a knowledge base of the universe (owner,
-  Dec 24): idea 11 of `../docs/game-ideas.md`. Depends on a map, items and places that do not
-  exist yet.
+- An AI assistant the player talks to (Adom for humans; each faction can have its own), stores,
+  and a knowledge base of the universe (owner, Dec 24): idea 11 of `../docs/game-ideas.md`. The
+  owner placed it **last in the step order for now**. Depends on a map, items and places that do
+  not exist yet.
 - Look and feel reference (owner, Dec 12): idea 7 of `../docs/game-ideas.md` describes a grounded,
   worn, panel-over-machinery look. The owner decided it is the look of **one faction**, not the
   whole game. Reference only; nothing is copied.

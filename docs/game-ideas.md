@@ -703,6 +703,9 @@ where to find a resource. A design note; nothing to verify.
 | Is the assistant Adom? | **Yes.** The in-game assistant is Adom |
 | Push-to-talk or always listening? | **Push-to-talk** |
 | What does it know? | **Everything that is in the game.** (The owner first said "only what you and your faction have discovered", then changed it the same day) |
+| Who has it, and when? | **Every player, from the start in 2050** |
+| Does each faction have its own? | **Yes.** Each faction can have its own assistant, with its own name and character. Adom is the humans' one: the owner likes that it sounds like a human name, "Adam and Eve for humans". Other factions can have different ones |
+| Where in the step order? | **Last, for now.** "We're still building the internals" |
 
 **One conflict this creates (raised by Claude, not yet answered).** If Adom knows everything
 and tells any player who asks, then nothing can be kept secret: a rival could simply ask Adom for
@@ -725,8 +728,7 @@ the decision above.
 
 1. Does Adom keep other factions' classified technology to itself, as suggested above?
 2. Does Adom reveal places and things nobody has discovered yet?
-3. Does every player have it from the start in 2050, or is it earned or upgraded?
-4. Does a faction have its own, built on the faction's knowledge?
-5. Where does it sit in the step order?
+3. With hundreds of factions, who names and shapes each faction's assistant: the faction's
+   founder, or the game?
 
 **Status:** decisions recorded. Nothing is scheduled or built.
