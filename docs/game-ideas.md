@@ -284,6 +284,7 @@ goes.
 | A different or better version | **Allowed.** Someone else may publish their own version that uses the technology, like a new patent, but not the same exact thing |
 | Theft and leaks | **Possible.** The game has conflict and war. Keeping a secret safe is the owner's job (an in-game encrypted device); it can be leaked or hacked |
 | Reward for declassifying | **None.** It becomes public record and that is all |
+| The in-game assistant | Adom knows everything but **never tells a player another faction's classified technology** (decided 25 Dec 2026; see idea 11) |
 
 **Open points raised by Claude (not yet answered).**
 
@@ -706,29 +707,71 @@ where to find a resource. A design note; nothing to verify.
 | Who has it, and when? | **Every player, from the start in 2050** |
 | Does each faction have its own? | **Yes.** Each faction can have its own assistant, with its own name and character. Adom is the humans' one: the owner likes that it sounds like a human name, "Adam and Eve for humans". Other factions can have different ones |
 | Where in the step order? | **Last, for now.** "We're still building the internals" |
+| Does Adom keep other factions' classified technology to itself? | **Yes** |
 
-**One conflict this creates (raised by Claude, not yet answered).** If Adom knows everything
-and tells any player who asks, then nothing can be kept secret: a rival could simply ask Adom for
-a faction's classified technology (idea 5), and exploration loses its point if Adom can name
-every place before anyone has been there. Claude's suggestion keeps the owner's decision and the
-earlier ones together:
+**What Adom knows and what Adom tells (settled by the owner, 25 Dec 2026).**
 
-- Adom **knows** everything. That matches idea 5, where the operator and Adom always see
-  everything.
+- Adom **knows** everything in the game. That matches idea 5, where the operator and Adom always
+  see everything.
 - Adom **tells** a player everything about the game world: items, materials, stores, places,
-  how things work. This is the Starfield case, "where can I find polymer?", and it always gets
-  an answer.
-- The one thing Adom **will not tell** is another faction's classified technology.
-- Whether Adom also holds back places and things nobody has discovered yet is the owner's call.
+  how things work. "Where can I find polymer?" always gets an answer.
+- Adom **does not tell** a player another faction's classified technology.
 
-The earlier reading in this note, "it knows only what you are allowed to know", is replaced by
-the decision above.
+This replaces the earlier reading in this note, "it knows only what you are allowed to know".
 
 **Open questions for the owner.**
 
-1. Does Adom keep other factions' classified technology to itself, as suggested above?
-2. Does Adom reveal places and things nobody has discovered yet?
-3. With hundreds of factions, who names and shapes each faction's assistant: the faction's
+1. Does Adom reveal places and things nobody has discovered yet?
+2. With hundreds of factions, who names and shapes each faction's assistant: the faction's
    founder, or the game?
 
 **Status:** decisions recorded. Nothing is scheduled or built.
+
+## 12. Atmospheric entry: getting down without burning up (added 25 Dec 2026)
+
+**Source:** the owner's thinking while looking at his ship in Starfield, about how hard and hot
+it is to come back into an atmosphere, and two ideas for making it easier.
+
+**The owner's two ideas.**
+
+1. **A door in the atmosphere.** Open some kind of portal or hole in the air that a ship can
+   pass through, as long as it does the atmosphere no harm.
+2. **Slow down first, and cool the skin.** Find a way to slow the vehicle before it meets the
+   air, and cool its surface on the way through.
+
+**What real physics says.**
+
+| Point | What is true | Source |
+| --- | --- | --- |
+| Can a ship slow down in space? | Yes. It turns round and fires its engines backwards. A rocket does not push against anything outside itself; it pushes against its own exhaust. The limit is propellant: shedding orbital speed takes about as much as gaining it did | Standard rocketry; the same rocket equation the physics core uses (step 4) |
+| Why ships use the air instead | The atmosphere does the braking for free, and the price is heat. A heat shield weighs far less than the propellant it replaces | Same |
+| Where the heat comes from | Mostly from the air being squeezed violently in front of the vehicle, not from rubbing against it | General aerospace knowledge; not looked up for this note |
+| Slowing down with engines in the air | Real and flown: boosters fire their engines during descent to slow down before landing | Idea 10 in this file |
+| A bigger, lighter brake | NASA's LOFTID flew a 6 m inflatable heat shield on 10 Nov 2022. It entered at 8 km/s, peaked at 9 g and a heat rate of 40 W/cm2, and was recovered. A wider shield slows the craft higher up, where the air is thin and heating is gentler | NASA technical reports on NTRS (LOFTID mission overview and aeroshell performance) |
+| Cooling the skin | Real research, called transpiration cooling: a porous skin "sweats" a gas or liquid that forms an insulating layer. SpaceX described it for Starship in 2019 and then mainly used ceramic tiles. Texas A&M and Canopy Aerospace were testing a 3D-printed porous material in 2025, with results described as preliminary | Texas A&M news release, 2025; Engadget, 2019 |
+| A door in the atmosphere | Not possible as a standing hole: air rushes back in at once. But there is real research on a close cousin, "energy deposition" or an "air spike": a laser or electrical discharge heats a thin line of air ahead of the vehicle, leaving a low-density channel to fly through. Lab and computer studies report large drag reductions. Nothing has shown it at flight scale, and how much of the energy actually reaches the air is poorly known | DTIC report; ONERA, 2015; Princeton review; NASA report on NTRS |
+
+Figures were confirmed through web searches on 25 Dec 2026; the papers themselves were not opened.
+
+**How it could fit the game.**
+
+- **Entry is a design choice with real trade-offs.** Carry propellant to slow down, carry a heat
+  shield, or both. The stats panel can show what each costs in mass and delta-v.
+- **A ladder of entry technology.** Available in 2050: heat shields, engine braking, inflatable
+  brakes. Researched: sweating skins. Far research, in the same honest spirit as warp: the
+  "air spike", which is the owner's door in the atmosphere in its real-science form.
+- **It needs the atmosphere work first.** Re-entry heating is already on the physics core's
+  Later list, after air and drag.
+- **Ship shape matters here.** A ship that looks good may not survive entry. That is a real
+  constraint the designer can show, not a rule imposed from outside.
+
+**A note on Starfield ships.** The owner offered to send pictures of his ship. They are welcome
+as a reference for what he likes, on the same terms as idea 7: the game's ships are its own
+designs, and their shapes have to work in the physics core.
+
+**Open questions for the owner.**
+
+1. Should entry heating be able to destroy a ship, or only damage it?
+2. Is the "air spike" a research goal players work towards, like warp?
+
+**Status:** noted only. Nothing is scheduled or built.
